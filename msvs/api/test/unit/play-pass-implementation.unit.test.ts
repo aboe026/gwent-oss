@@ -3,9 +3,10 @@ import { ObjectId } from 'mongodb'
 import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths'
 import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units'
 import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
+import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
 import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability'
 import GameStore from '../../src/database/stores/game-store'
-import { GameUnitOrigin, MoveReasonType } from '@gwent-oss/graphql-schema/database-typings'
+import { GameUnitOrigin, MoveReasonType, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
 import * as getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects'
 import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
@@ -40,10 +41,36 @@ describe('play-pass-implementation', () => {
         logPrefix,
       })
     })
-    it('returns objects if no error and round over but game not over', async () => {
+    it('returns objects if no error and round over but game not over and no new unit responses', async () => {
       await testPlayPassImplementation({
         logPrefix,
         roundOver: true,
+        monstersAbilityResponse: [],
+        summonAvengersResponse: [],
+      })
+    })
+    it('returns objects if no error and round over but game not over and single monster ability response', async () => {
+      await testPlayPassImplementation({
+        logPrefix,
+        roundOver: true,
+        monstersAbilityResponse: [TestUtil.getDbUnit({})],
+        summonAvengersResponse: [],
+      })
+    })
+    it('returns objects if no error and round over but game not over and single summon avenger response', async () => {
+      await testPlayPassImplementation({
+        logPrefix,
+        roundOver: true,
+        monstersAbilityResponse: [],
+        summonAvengersResponse: [TestUtil.getDbUnit({})],
+      })
+    })
+    it('returns objects if no error and round over but game not over and monster ability and summon avenger response', async () => {
+      await testPlayPassImplementation({
+        logPrefix,
+        roundOver: true,
+        monstersAbilityResponse: [TestUtil.getDbUnit({})],
+        summonAvengersResponse: [TestUtil.getDbUnit({})],
       })
     })
     it('returns objects if no error and round and game over', async () => {
@@ -58,36 +85,48 @@ describe('play-pass-implementation', () => {
     it('does not call newUnitIndirect if avengers is empty object', async () => {
       testSummonAvengers({
         avengers: {},
+        expected: [],
       })
     })
     it('calls to newUnitIndirect once if avengers is single object with single avengee', async () => {
+      const unit = TestUtil.getDbUnit({})
       testSummonAvengers({
         avengers: {
           [new ObjectId().toString()]: [
             {
               user: new ObjectId(),
-              unit: TestUtil.getDbGameUnit({}),
+              unit: TestUtil.getDbGameUnit({
+                id: unit._id,
+              }),
             },
           ],
         },
+        expected: [unit],
       })
     })
     it('calls to newUnitIndirect once if avengers is multiple objects with single avengee', async () => {
+      const unit1 = TestUtil.getDbUnit({})
+      const unit2 = TestUtil.getDbUnit({})
       testSummonAvengers({
         avengers: {
           [new ObjectId().toString()]: [
             {
               user: new ObjectId(),
-              unit: TestUtil.getDbGameUnit({}),
+              unit: TestUtil.getDbGameUnit({
+                id: unit1._id,
+              }),
             },
           ],
           [new ObjectId().toString()]: [
             {
               user: new ObjectId(),
-              unit: TestUtil.getDbGameUnit({}),
+              unit: TestUtil.getDbGameUnit({
+                id: unit2._id,
+              }),
             },
           ],
         },
+        expected: [unit1, unit2],
       })
     })
   })
@@ -98,6 +137,8 @@ async function testPlayPassImplementation({
   roundOver = false,
   gameOver = false,
   updatedGameEmpty,
+  monstersAbilityResponse,
+  summonAvengersResponse,
   error,
   errorCalls = [],
 }: {
@@ -105,11 +146,14 @@ async function testPlayPassImplementation({
   roundOver?: boolean
   gameOver?: boolean
   updatedGameEmpty?: boolean
+  monstersAbilityResponse?: UnitDbObject[]
+  summonAvengersResponse?: UnitDbObject[]
   error?: Error
   errorCalls?: string[][]
 }) {
   const game = TestUtil.getDbGame({})
   const userId = new ObjectId()
+  const unitEffects = [TestUtil.getDbEffect({})]
   const nextPlayerId = game.players[1].user
   const updatedGame = updatedGameEmpty
     ? undefined
@@ -129,8 +173,20 @@ async function testPlayPassImplementation({
   const setGameVictorsSpy = jest.spyOn(SetGameVictors, 'setGameVictors').mockImplementation()
   const setTurnForNextRoundSpy = jest.spyOn(SetTurnForNextRound, 'setTurnForNextRound').mockImplementation()
   const initializeNewRoundSpy = jest.spyOn(initializeNewRound, 'default').mockImplementation()
+  const monstersAbilitySpy = jest.spyOn(FactionMonstersAbility, 'attemptAbility')
+  if (monstersAbilityResponse) {
+    monstersAbilitySpy.mockResolvedValue(monstersAbilityResponse)
+  }
   const northernRealmsAbilitySpy = jest.spyOn(FactionNorthernRealmsAbility, 'attemptAbility').mockResolvedValue()
-  const summonAvengersSpy = jest.spyOn(PlayPassImplementation as any, 'summonAvengers').mockImplementation()
+  const summonAvengersSpy = jest.spyOn(PlayPassImplementation as any, 'summonAvengers')
+  if (summonAvengersResponse) {
+    summonAvengersSpy.mockResolvedValue(summonAvengersResponse)
+  }
+  const calculateEffectiveStrengthsSpy = jest
+    .spyOn(CalculateGameEffectiveStrengths, 'calculateEffectiveStrengths')
+    .mockImplementation()
+  const setGameStoresSpy = jest.spyOn(setGameScores, 'default').mockImplementation()
+  const getUnitEffectsSpy = jest.spyOn(getUnitEffects, 'default').mockResolvedValue(unitEffects)
   const setNextTurnForCurrentRoundSpy = jest
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
     .mockImplementation()
@@ -237,6 +293,18 @@ async function testPlayPassImplementation({
         ]
       : []
   )
+  expect(monstersAbilitySpy.mock.calls).toEqual(
+    monstersAbilityResponse
+      ? [
+          [
+            {
+              game,
+              logPrefix,
+            },
+          ],
+        ]
+      : []
+  )
   expect(northernRealmsAbilitySpy.mock.calls).toEqual(
     roundOver && !gameOver
       ? [
@@ -250,13 +318,40 @@ async function testPlayPassImplementation({
       : []
   )
   expect(summonAvengersSpy.mock.calls).toEqual(
-    roundOver && !gameOver
+    summonAvengersResponse
       ? [
           [
             {
               game,
               logPrefix,
               passingPlayerId: userId,
+            },
+          ],
+        ]
+      : []
+  )
+  const newUnits = [...(monstersAbilityResponse || []), ...(summonAvengersResponse || [])]
+  expect(calculateEffectiveStrengthsSpy.mock.calls).toEqual(
+    newUnits.length > 0
+      ? [
+          [
+            {
+              game,
+              units: newUnits,
+              effects: unitEffects,
+              logPrefix,
+            },
+          ],
+        ]
+      : []
+  )
+  expect(setGameStoresSpy.mock.calls).toEqual(newUnits.length > 0 ? [[game]] : [])
+  expect(getUnitEffectsSpy.mock.calls).toEqual(
+    newUnits.length > 0
+      ? [
+          [
+            {
+              units: newUnits,
             },
           ],
         ]
@@ -278,7 +373,7 @@ async function testPlayPassImplementation({
   expect(errorSpy.mock.calls).toEqual(errorCalls)
 }
 
-async function testSummonAvengers({ avengers }: { avengers?: ImpactsByUnitId }) {
+async function testSummonAvengers({ avengers, expected }: { avengers?: ImpactsByUnitId; expected: UnitDbObject[] }) {
   const passingPlayerId = new ObjectId()
   const game = TestUtil.getDbGame({
     players: [
@@ -307,23 +402,18 @@ async function testSummonAvengers({ avengers }: { avengers?: ImpactsByUnitId }) 
   const logPrefix = 'log-prefix'
   const previousRoundUnits = [TestUtil.getDbUnit({})]
   const unitEffects = [TestUtil.getDbEffect({})]
-  const avengedUnits = [TestUtil.getDbUnit({})]
   const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default').mockResolvedValue(previousRoundUnits)
   const getUnitEffectsSpy = jest.spyOn(getUnitEffects, 'default').mockResolvedValue(unitEffects)
   const avengeRemovedUnitsSpy = jest.spyOn(EffectAvenger, 'avengeRemovedUnits')
   if (avengers) {
     avengeRemovedUnitsSpy.mockResolvedValue({
-      avengedUnits,
+      avengedUnits: expected,
       impacts: avengers,
       undiscarded: {},
       unhanded: {},
     })
   }
   const newUnitIndirectSpy = jest.spyOn(UpdateHistory, 'newUnitIndirect').mockImplementation()
-  const calculateEffectiveStrengthsSpy = jest
-    .spyOn(CalculateGameEffectiveStrengths, 'calculateEffectiveStrengths')
-    .mockImplementation()
-  const setGameScoresSpy = jest.spyOn(setGameScores, 'default').mockImplementation()
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
 
@@ -333,7 +423,7 @@ async function testSummonAvengers({ avengers }: { avengers?: ImpactsByUnitId }) 
       logPrefix,
       passingPlayerId,
     })
-  ).resolves.toEqual(undefined)
+  ).resolves.toEqual(expected)
 
   expect(getRoundUnitsSpy.mock.calls).toEqual([
     [
@@ -402,16 +492,5 @@ async function testSummonAvengers({ avengers }: { avengers?: ImpactsByUnitId }) 
     }
   }
   expect(newUnitIndirectSpy.mock.calls).toEqual(newUnitIndirectCalls)
-  expect(calculateEffectiveStrengthsSpy.mock.calls).toEqual([
-    [
-      {
-        game,
-        units: [...previousRoundUnits, ...avengedUnits],
-        effects: unitEffects,
-        logPrefix,
-      },
-    ],
-  ])
-  expect(setGameScoresSpy.mock.calls).toEqual([[game]])
   expect(dateSpy.mock.calls).toEqual([[]])
 }

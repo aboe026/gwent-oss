@@ -74,78 +74,6 @@ describe('FactionNorthernRealmsAbility', () => {
           errorCalls: [[`${logPrefix} failed: ${message}: "${JSON.stringify(deck)}"`]],
         })
       })
-      it('throws error if no faction for nothern realms found', async () => {
-        const userId = new ObjectId()
-        const factionId = new ObjectId()
-        const message = `Could not find faction "${FactionKey.NorthernRealms}".`
-        await testAttemptAbility({
-          logPrefix,
-          game: TestUtil.getDbGame({
-            round: 2,
-            players: [
-              TestUtil.getDbGamePlayer({
-                user: userId,
-                deck: TestUtil.getDbGameDeck({
-                  from: TestUtil.getDbDeck({
-                    faction: factionId,
-                  }),
-                  undrawn: [TestUtil.getDbGameUnit({})],
-                }),
-                rounds: [
-                  TestUtil.getDbPlayerRound({
-                    result: RoundResult.Won,
-                  }),
-                  TestUtil.getDbPlayerRound({}),
-                ],
-              }),
-            ],
-          }),
-          expectedRoundWinnerId: userId,
-          factionsGetResponse: [],
-          error: Error(`${message}.`),
-          errorCalls: [[`${logPrefix} failed: ${message}`]],
-        })
-      })
-      it('throws error if more than one faction for nothern realms found', async () => {
-        const userId = new ObjectId()
-        const factionId = new ObjectId()
-        const factions = [
-          TestUtil.getDbFaction({
-            id: factionId,
-          }),
-          TestUtil.getDbFaction({
-            id: factionId,
-          }),
-        ]
-        const message = `Found more than 1 faction for "${FactionKey.NorthernRealms}"`
-        await testAttemptAbility({
-          logPrefix,
-          game: TestUtil.getDbGame({
-            round: 2,
-            players: [
-              TestUtil.getDbGamePlayer({
-                user: userId,
-                deck: TestUtil.getDbGameDeck({
-                  from: TestUtil.getDbDeck({
-                    faction: factionId,
-                  }),
-                  undrawn: [TestUtil.getDbGameUnit({})],
-                }),
-                rounds: [
-                  TestUtil.getDbPlayerRound({
-                    result: RoundResult.Won,
-                  }),
-                  TestUtil.getDbPlayerRound({}),
-                ],
-              }),
-            ],
-          }),
-          expectedRoundWinnerId: userId,
-          factionsGetResponse: factions,
-          error: Error(`${message}.`),
-          errorCalls: [[`${logPrefix} failed: ${message}: "${JSON.stringify(factions)}"`]],
-        })
-      })
     })
     describe('valid', () => {
       it('does not add move to history if northern realms faction but round not won', async () => {
@@ -199,7 +127,7 @@ describe('FactionNorthernRealmsAbility', () => {
             ],
           }),
           expectedRoundWinnerId: userId,
-          factionsGetResponse: [TestUtil.getDbFaction({})],
+          factionGetResponse: TestUtil.getDbFaction({}),
         })
       })
       it('does not move undrawn if no available but adds move to history without impact if northern realms faction and round won', async () => {
@@ -227,11 +155,9 @@ describe('FactionNorthernRealmsAbility', () => {
             ],
           }),
           expectedRoundWinnerId: userId,
-          factionsGetResponse: [
-            TestUtil.getDbFaction({
-              id: factionId,
-            }),
-          ],
+          factionGetResponse: TestUtil.getDbFaction({
+            id: factionId,
+          }),
           debugCalls: [
             [`${logPrefix} won round with Northern Realms faction, but no units in undrawn to randomly draw`],
           ],
@@ -268,11 +194,9 @@ describe('FactionNorthernRealmsAbility', () => {
             ],
           }),
           expectedRoundWinnerId: userId,
-          factionsGetResponse: [
-            TestUtil.getDbFaction({
-              id: factionId,
-            }),
-          ],
+          factionGetResponse: TestUtil.getDbFaction({
+            id: factionId,
+          }),
           getRandomNumberExpectedMax: 0,
           getRandomNumberResponse: 0,
           debugCalls: [
@@ -282,13 +206,13 @@ describe('FactionNorthernRealmsAbility', () => {
         })
       })
       it('logs to trace if enabled', async () => {
-        const factions = [TestUtil.getDbFaction({})]
+        const faction = TestUtil.getDbFaction({})
         const undrawn = TestUtil.getDbGameUnit({})
         const players = [
           TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               from: TestUtil.getDbDeck({
-                faction: factions[0]._id,
+                faction: faction._id,
               }),
               undrawn: [undrawn],
             }),
@@ -307,7 +231,7 @@ describe('FactionNorthernRealmsAbility', () => {
             players,
           }),
           expectedRoundWinnerId: players[0].user,
-          factionsGetResponse: factions,
+          factionGetResponse: faction,
           getRandomNumberExpectedMax: 0,
           getRandomNumberResponse: 0,
           traceEnabled: true,
@@ -316,7 +240,7 @@ describe('FactionNorthernRealmsAbility', () => {
           ],
           traceCalls: [
             [`${logPrefix} roundWinners: "${JSON.stringify(players)}"`],
-            [`${logPrefix} factions: "${JSON.stringify(factions)}"`],
+            [`${logPrefix} northernRealms: "${JSON.stringify(faction)}"`],
             [`${logPrefix} index: "0"`],
           ],
         })
@@ -328,7 +252,7 @@ describe('FactionNorthernRealmsAbility', () => {
 async function testAttemptAbility({
   game,
   logPrefix,
-  factionsGetResponse,
+  factionGetResponse,
   getRandomNumberResponse,
   error,
   getRandomNumberExpectedMax,
@@ -340,7 +264,7 @@ async function testAttemptAbility({
 }: {
   game: GameDbObject
   logPrefix: string
-  factionsGetResponse?: FactionDbObject[] | null
+  factionGetResponse?: FactionDbObject | null
   getRandomNumberResponse?: number
   error?: Error
   getRandomNumberExpectedMax?: number
@@ -351,9 +275,9 @@ async function testAttemptAbility({
   traceEnabled?: boolean
 }) {
   const ogGame = deepClone(game)
-  const factionsGetSpy = jest.spyOn(FactionStore, 'get')
-  if (factionsGetResponse) {
-    factionsGetSpy.mockResolvedValue(factionsGetResponse)
+  const factionsGetSpy = jest.spyOn(FactionStore, 'getByKey')
+  if (factionGetResponse) {
+    factionsGetSpy.mockResolvedValue(factionGetResponse)
   }
   const getRandomNumberSpy = jest.spyOn(utils, 'getRandomNumber')
   if (getRandomNumberResponse) {
@@ -383,11 +307,12 @@ async function testAttemptAbility({
   }
 
   expect(factionsGetSpy.mock.calls).toEqual(
-    factionsGetResponse
+    factionGetResponse
       ? [
           [
             {
-              keys: [FactionKey.NorthernRealms],
+              key: FactionKey.NorthernRealms,
+              logPrefix,
             },
           ],
         ]
@@ -409,10 +334,7 @@ async function testAttemptAbility({
     (player) => player.user.toString() === (expectedRoundWinnerId || '').toString()
   )
   const factionAbilityTriggered =
-    expectedRoundWinnerId &&
-    factionsGetResponse &&
-    factionsGetResponse.length > 0 &&
-    factionsGetResponse[0]._id.toString() === roundWinner?.deck.from?.faction.toString()
+    expectedRoundWinnerId && factionGetResponse?._id.toString() === roundWinner?.deck.from?.faction.toString()
   expect(dateSpy.mock.calls).toEqual(factionAbilityTriggered && !error ? [[]] : [])
   const undrawnMovedToHand = roundWinner?.deck.undrawn[getRandomNumberResponse || 0]
   expect(addMoveToPlayerSpy.mock.calls).toEqual(
@@ -446,7 +368,7 @@ async function testAttemptAbility({
               playerId: expectedRoundWinnerId,
               move: {
                 created,
-                faction: factionsGetResponse && factionsGetResponse[0]._id,
+                faction: factionGetResponse?._id,
                 type: MoveType.Faction,
                 impacts:
                   getRandomNumberResponse === undefined
