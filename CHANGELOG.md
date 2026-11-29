@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 - 2026-11-29
+
+### Added
+
+- Monsters faction ability ([#68](https://github.com/aboe026/gwent-oss/pull/68)) (Adam Boe)
+
 ## 0.28.1 - 2026-11-15
 
 ### Fixed
