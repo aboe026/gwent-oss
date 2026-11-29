@@ -238,7 +238,11 @@ describe('FactionNorthernRealmsAbility', () => {
           debugCalls: [
             [`${logPrefix} won round with Northern Realms faction, random undrawn "${undrawn.unit}" moved to hand.`],
           ],
-          traceCalls: [[`${logPrefix} roundWinners: "${JSON.stringify(players)}"`], [`${logPrefix} index: "0"`]],
+          traceCalls: [
+            [`${logPrefix} roundWinners: "${JSON.stringify(players)}"`],
+            [`${logPrefix} northernRealms: "${JSON.stringify(faction)}"`],
+            [`${logPrefix} index: "0"`],
+          ],
         })
       })
     })

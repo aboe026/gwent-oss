@@ -33,6 +33,7 @@ Existing problems in the codebase that need to be fixed.
 - have effect operators ("+1", "x2", etc) be enums?
 - automate check in build process to ensure package.json versions incremented (and all same)?
 - use INFO logging more? Like any time action successful (game created, unit played, etc)?
+  - potentially use emojis to more easily parse with eye?
 - remove need for classes just for log4js spying
   - have "getLogger" method
     - keeps loggers in memory by name

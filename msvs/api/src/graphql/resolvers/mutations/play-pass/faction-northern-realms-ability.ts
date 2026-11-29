@@ -56,6 +56,10 @@ export default class FactionNorthernRealmsAbility {
         key: FactionKey.NorthernRealms,
         logPrefix,
       })
+      if (FactionNorthernRealmsAbility.logger.isTraceEnabled()) {
+        FactionNorthernRealmsAbility.logger.trace(`${logPrefix} northernRealms: "${JSON.stringify(northernRealms)}"`)
+      }
+
       if (roundWinner.deck.from?.faction.toString() === northernRealms._id.toString()) {
         const factionMove: MoveFactionDbObject = {
           created: new Date(),
