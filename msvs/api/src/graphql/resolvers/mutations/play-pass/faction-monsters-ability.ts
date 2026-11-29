@@ -34,12 +34,18 @@ export default class FactionMonstersAbility {
       key: FactionKey.Monsters,
       logPrefix,
     })
+    if (FactionMonstersAbility.logger.isTraceEnabled()) {
+      FactionMonstersAbility.logger.trace(`${logPrefix} monsters: "${JSON.stringify(monsters)}"`)
+    }
 
     for (const player of game.players) {
       const deck = player.deck.from
+      if (FactionMonstersAbility.logger.isTraceEnabled()) {
+        FactionMonstersAbility.logger.trace(`${logPrefix} player "${player.user}" deck: "${JSON.stringify(deck)}"`)
+      }
       if (!deck) {
         const message = `Could not get deck for player "${player.user}"`
-        FactionMonstersAbility.logger.error(`${logPrefix} failed: ${message}: "${JSON.stringify(player)}"`)
+        FactionMonstersAbility.logger.error(`${logPrefix} failed: ${message}, "${JSON.stringify(player)}"`)
         throw Error(`${message}.`)
       }
       if (deck.faction.toString() === monsters._id.toString()) {
@@ -61,26 +67,44 @@ export default class FactionMonstersAbility {
         })
         if (FactionMonstersAbility.logger.isTraceEnabled()) {
           FactionMonstersAbility.logger.trace(
-            `previousRoundUnits for player "${player.user}": "${JSON.stringify(previousRoundUnits)}"`
+            `${logPrefix} player "${player.user}" previousRoundUnits: "${JSON.stringify(previousRoundUnits)}"`
           )
         }
         if (previousRoundUnits.length > 0) {
           const randomUnit = getRandomItem({
             items: previousRoundUnits,
           })
+          if (FactionMonstersAbility.logger.isTraceEnabled()) {
+            FactionMonstersAbility.logger.trace(
+              `${logPrefix} player "${player.user}" randomUnit: "${JSON.stringify(randomUnit)}"`
+            )
+          }
 
           FactionMonstersAbility.logger.debug(
             `${logPrefix} preserving unit "${randomUnit._id}" on battlefield for player "${player.user}".`
           )
           const previousRound = player.rounds[game.round - 2]
-          const randomGameUnit = [
+          const previousFieldUnits = [
             ...previousRound.close.units,
             ...previousRound.ranged.units,
             ...previousRound.siege.units,
-          ].find((unit) => unit.unit.toString() === randomUnit._id.toString())
+          ]
+          if (FactionMonstersAbility.logger.isTraceEnabled()) {
+            FactionMonstersAbility.logger.trace(
+              `${logPrefix} player "${player.user}" previousFieldUnits: "${JSON.stringify(previousFieldUnits)}"`
+            )
+          }
+          const randomGameUnit = previousFieldUnits.find((unit) => unit.unit.toString() === randomUnit._id.toString())
+          if (FactionMonstersAbility.logger.isTraceEnabled()) {
+            FactionMonstersAbility.logger.trace(
+              `${logPrefix} player "${player.user}" randomGameUnit: "${JSON.stringify(randomGameUnit)}"`
+            )
+          }
           if (!randomGameUnit) {
             const message = `Could not get game unit for random unit "${randomUnit._id}" from previous game units for player "${player.user}"`
-            FactionMonstersAbility.logger.error(`${logPrefix} failed: ${message}: "${JSON.stringify(player)}"`)
+            FactionMonstersAbility.logger.error(
+              `${logPrefix} failed: ${message}, "${JSON.stringify(previousFieldUnits)}"`
+            )
             throw Error(`${message}.`)
           }
 

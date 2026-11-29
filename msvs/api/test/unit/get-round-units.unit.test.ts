@@ -321,6 +321,152 @@ describe('get-round-units', () => {
       expected: [unit1, unit2, unit3, unit4, unit5],
     })
   })
+  it('calls to unit store if heroes and specials true', async () => {
+    const unit1 = TestUtil.getDbUnit({})
+    const unit2 = TestUtil.getDbUnit({})
+    const unit3 = TestUtil.getDbUnit({})
+    const unit4 = TestUtil.getDbUnit({})
+    const unit5 = TestUtil.getDbUnit({})
+    const userId = new ObjectId()
+    await testGetRoundUnits({
+      game: TestUtil.getDbGame({
+        round: 1,
+        players: [
+          TestUtil.getDbGamePlayer({
+            rounds: [
+              TestUtil.getDbPlayerRound({
+                close: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                  modifier: TestUtil.getDbFieldUnit({}),
+                }),
+                ranged: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                }),
+                siege: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                }),
+                weathers: [TestUtil.getDbWeatherUnit({})],
+              }),
+            ],
+          }),
+          TestUtil.getDbGamePlayer({
+            user: userId,
+            rounds: [
+              TestUtil.getDbPlayerRound({
+                close: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit1._id,
+                    }),
+                  ],
+                  modifier: TestUtil.getDbFieldUnit({
+                    id: unit5._id,
+                  }),
+                }),
+                ranged: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit2._id,
+                    }),
+                  ],
+                }),
+                siege: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit3._id,
+                    }),
+                  ],
+                }),
+                weathers: [
+                  TestUtil.getDbWeatherUnit({
+                    id: unit4._id,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      }),
+      playerId: userId,
+      heroes: true,
+      specials: true,
+      unitStoreGetResponse: [unit1, unit2, unit3, unit4, unit5],
+      expected: [unit1, unit2, unit3, unit4, unit5],
+    })
+  })
+  it('calls to unit store if heroes and specials false', async () => {
+    const unit1 = TestUtil.getDbUnit({})
+    const unit2 = TestUtil.getDbUnit({})
+    const unit3 = TestUtil.getDbUnit({})
+    const unit4 = TestUtil.getDbUnit({})
+    const unit5 = TestUtil.getDbUnit({})
+    const userId = new ObjectId()
+    await testGetRoundUnits({
+      game: TestUtil.getDbGame({
+        round: 1,
+        players: [
+          TestUtil.getDbGamePlayer({
+            rounds: [
+              TestUtil.getDbPlayerRound({
+                close: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                  modifier: TestUtil.getDbFieldUnit({}),
+                }),
+                ranged: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                }),
+                siege: TestUtil.getDbPlayerCombatRow({
+                  units: [TestUtil.getDbFieldUnit({})],
+                }),
+                weathers: [TestUtil.getDbWeatherUnit({})],
+              }),
+            ],
+          }),
+          TestUtil.getDbGamePlayer({
+            user: userId,
+            rounds: [
+              TestUtil.getDbPlayerRound({
+                close: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit1._id,
+                    }),
+                  ],
+                  modifier: TestUtil.getDbFieldUnit({
+                    id: unit5._id,
+                  }),
+                }),
+                ranged: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit2._id,
+                    }),
+                  ],
+                }),
+                siege: TestUtil.getDbPlayerCombatRow({
+                  units: [
+                    TestUtil.getDbFieldUnit({
+                      id: unit3._id,
+                    }),
+                  ],
+                }),
+                weathers: [
+                  TestUtil.getDbWeatherUnit({
+                    id: unit4._id,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      }),
+      playerId: userId,
+      heroes: false,
+      specials: false,
+      unitStoreGetResponse: [unit1, unit2, unit3, unit4, unit5],
+      expected: [unit1, unit2, unit3, unit4, unit5],
+    })
+  })
   it('does not retrieve unitBeingPlayed', async () => {
     const unit1 = TestUtil.getDbUnit({})
     const unit2 = TestUtil.getDbUnit({})
@@ -445,6 +591,8 @@ async function testGetRoundUnits({
   units,
   playerId,
   round,
+  heroes,
+  specials,
   unitStoreGetResponse,
   expected,
 }: {
@@ -453,6 +601,8 @@ async function testGetRoundUnits({
   units?: UnitDbObject[]
   playerId?: ObjectId
   round?: number
+  heroes?: boolean
+  specials?: boolean
   unitStoreGetResponse?: UnitDbObject[]
   expected: UnitDbObject[]
 }) {
@@ -468,6 +618,8 @@ async function testGetRoundUnits({
       round,
       unitBeingPlayed,
       units,
+      heroes,
+      specials,
     })
   ).resolves.toEqual(expected)
 
@@ -477,6 +629,8 @@ async function testGetRoundUnits({
           [
             {
               ids: unitStoreGetResponse.map((unit) => unit._id.toString()),
+              heroes,
+              specials,
             },
           ],
         ]

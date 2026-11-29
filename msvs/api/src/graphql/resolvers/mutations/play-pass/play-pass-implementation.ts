@@ -109,7 +109,7 @@ export default class PlayPassImplementation {
         if (newRoundUnits.length > 0) {
           CalculateGameEffectiveStrengths.calculateEffectiveStrengths({
             game,
-            units: [...avengedUnits, ...preservedUnits],
+            units: [...preservedUnits, ...avengedUnits],
             effects: await getUnitEffects({
               units: newRoundUnits,
             }),
