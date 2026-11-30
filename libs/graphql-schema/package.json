@@ -73,7 +73,7 @@
     "@graphql-codegen/typescript-mongodb": "4.0.2",
     "@graphql-codegen/typescript-operations": "5.1.0",
     "@graphql-codegen/typescript-resolvers": "5.1.7",
-    "@graphql-tools/schema": "11.0.9",
+    "@graphql-tools/schema": "11.0.10",
     "@parcel/watcher": "2.6.0",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",

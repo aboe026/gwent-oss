@@ -36,11 +36,11 @@
     "cross-env": "10.1.0",
     "graphql": "16.14.2",
     "graphql-request": "6.1.0",
-    "graphql-ws": "6.4.2",
+    "graphql-ws": "6.4.3",
     "mongodb": "7.5.0",
-    "testcafe": "3.7.7",
+    "testcafe": "3.7.8",
     "url-join": "4.0.1",
-    "ws": "8.23.0"
+    "ws": "8.23.1"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
