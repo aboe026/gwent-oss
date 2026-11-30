@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.1 - 2026-11-30
+
+### Fixed
+
+- Upgrade dependencies ([#69](https://github.com/aboe026/gwent-oss/pull/69)) (Adam Boe)
+
 ## 0.29.0 - 2026-11-29
 
 ### Added
