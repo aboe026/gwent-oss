@@ -1,5 +1,15 @@
 import { exec, ExecOptions } from 'child_process'
 
+/**
+ * Executes a command asynchronously in a new child process.
+ *
+ * @param config The configuration used to execute the command.
+ * @param config.command The command to run.
+ * @param config.options The options to pass when running the command.
+ * @param config.streamOutput Whether or not the output of the command should be live-streamed to the current process stdout/stderr.
+ * @param config.rejectStdErr Whether or not the promise should reject if the command receives any StdErr output.
+ * @returns The response from the executed command.
+ */
 export default function executeAsync({
   command,
   options,

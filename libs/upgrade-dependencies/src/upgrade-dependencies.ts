@@ -34,12 +34,22 @@ const DENY_LIST: string[] = [
 //
 ;(async () => {
   try {
+    let rootDir = process.argv[2]
+    if (rootDir) {
+      console.log(`Using provided root directory of "${rootDir}"`)
+    } else {
+      rootDir = process.cwd()
+      console.log(`Defaulting to process root directory of "${rootDir}"`)
+    }
     const { stdout } = await execa({
       command: 'yarn workspaces list --recursive --json',
+      options: {
+        cwd: rootDir,
+      },
     })
     for (const line of stdout.trim().split(/\r?\n/g)) {
       const workspace: YarnWorkspace = JSON.parse(line)
-      await upgradeDependencies(path.join(__dirname, '..', workspace.location, 'package.json'))
+      await upgradeDependencies(path.join(rootDir, workspace.location, 'package.json'))
     }
     console.log('Dependencies updated! Run "yarn install" to install new dependencies.')
   } catch (err) {
@@ -48,6 +58,11 @@ const DENY_LIST: string[] = [
   }
 })()
 
+/**
+ * Upgrade dependencies for a project in a workspace given a file path to its package.json.
+ *
+ * @param packageJsonFile The path on the filesystem to the projects package.json.
+ */
 async function upgradeDependencies(packageJsonFile: string): Promise<void> {
   const packageJson = await getFileJson<PackageJson>(packageJsonFile)
   if (!packageJson) {
@@ -57,6 +72,13 @@ async function upgradeDependencies(packageJsonFile: string): Promise<void> {
   await upgradePackages(packageJsonFile, packageJson, 'devDependencies')
 }
 
+/**
+ * Upgrade the packages for a project.
+ *
+ * @param packageJsonFile The path on the filesystem to the package.json file.
+ * @param packageJson The contents of the package.json file.
+ * @param key Which dependencies to update. Must be either "dependencies" or "devDependencies"
+ */
 async function upgradePackages(
   packageJsonFile: string,
   packageJson: PackageJson,

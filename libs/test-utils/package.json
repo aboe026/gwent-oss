@@ -9,13 +9,15 @@
     "build": "yarn g:tsc --build",
     "build-all": "yarn g:recurse @gwent-oss/test-utils run build",
     "clean": "yarn g:rimraf build",
+    "coverage-view": "yarn g:ts-node src/open-in-browser.ts",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
     "watch": "yarn g:tsc --watch"
   },
   "dependencies": {
     "@gwent-oss/graphql-schema": "workspace:*",
-    "mongodb": "7.5.0"
+    "mongodb": "7.5.0",
+    "open": "8.4.2"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
