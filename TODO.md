@@ -84,6 +84,9 @@ Existing problems in the codebase that need to be fixed.
 - figure out why "deck-resolver fromArray" unit tests sometimes fail on units created dates off by a millisecond
 - stop subscription reconnect attempts if auth times out
   - show login dialog?
+- why does chrome/edge create 2 subscriptions when firefox only creates 1? and why did it only become a problem recently? Related to browser changes to chrome/edge which prompted this issue: https://github.com/DevExpress/testcafe/issues/8573
+  - needed to add "structuredClone(payload)" to "subscription-resolver.ts" to fix and prevent modified payload objects from interefering with the additional subscription
+  - test with "Avenger summoned from discard pile gets removed from it on scorch" e2e test
 - Remove @map directive for ID types?
 - have playUnit mutation return more than just game, but info on deck changes (e.g. handed, discarded, fielded)
 - Switch DeckUnit to be same as Unit but single image instead of array
@@ -134,8 +137,6 @@ Existing problems in the codebase that need to be fixed.
 - have docker image get node version from .nvmrc?
 - Fold [deck-filter.ts](libs/graphql-schema/src/deck-filter.ts) into normal GraphQL schema (add sort and filter fields to units query)
 - had to convert [webpack.config.ts](msvs/ui/libs/client/webpack.config.ts) to be ESM because having separate `tsconfig.webpack.json` for it wouldn't work
-- fix upgrade-dependencies.ts not being part of the yarn workspace
-  - just move it to lib (update-yarn-dependencies)?
 - split builds from tests (e2e, unit/func?). Shortens builds time and allows for easier e2e re-run if flaky
   - how to "pass" images from main build to e2e job? Just save it in local docker registry, and not push it to the private one?
   - multiple checks in GitHub PR
@@ -218,4 +219,3 @@ Bugs found in external dependencies that have not been resolved (and require wor
 | TestCafe not working on TypeScript files                                                                                                                                                                                 | Need to run `yarn build` on e2e TypeScript files and have TestCafe run using the compiled javascript                                                                                                                        |                                                     |
 | TestCafe image not working with Yarn PnP                                                                                                                                                                                 | Need to run `yarn build-image` in [test/e2e](./test/e2e/) to build custom docker image to work with Yarn PnP.                                                                                                               | https://github.com/DevExpress/testcafe/issues/7419  |
 | TestCafe throws error `ERROR Cannot prepare tests due to the following error: The fixture of 'Shows about page without logging in' test (null) is not of expected type (non-null object).` when overriding context type. | Run script `remove-context-overrides` to remove declarations for `test` and `fixture` from built javascript.                                                                                                                |                                                     |
-| TestCafe hangs with chromium-based browsers (chrome, edge)                                                                                                                                                               | Use firefox browser for E2E tests (i.e. `BROWSER=firefox`)                                                                                                                                                                  | https://github.com/DevExpress/testcafe/issues/8573  |

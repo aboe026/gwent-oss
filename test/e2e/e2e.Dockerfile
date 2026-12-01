@@ -1,4 +1,4 @@
-FROM testcafe/testcafe:3.7.7
+FROM testcafe/testcafe:3.7.8
 
 USER root
 

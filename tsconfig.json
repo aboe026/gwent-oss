@@ -112,6 +112,7 @@
     { "path": "libs/graphql-schema" },
     { "path": "libs/lcov-dark-mode" },
     { "path": "libs/node-client" },
+    { "path": "libs/upgrade-dependencies" },
     { "path": "libs/utils" },
     { "path": "libs/validators" },
     { "path": "msvs/api" },

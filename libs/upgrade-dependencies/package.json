@@ -1,0 +1,23 @@
+{
+  "name": "@gwent-oss/upgrade-dependencies",
+  "version": "0.29.1",
+  "author": "Adam Boe",
+  "description": "Upgrade Yarn dependencies for the entire workspace.",
+  "main": "build/src/upgrade-dependencies.js",
+  "types": "build/src/upgrade-dependencies.d.ts",
+  "scripts": {
+    "build": "yarn g:tsc --build",
+    "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
+    "lint": "yarn g:lint",
+    "lint:fix": "yarn g:lint-fix",
+    "start": "yarn g:ts-node src/upgrade-dependencies.ts",
+    "watch": "yarn g:tsc --watch"
+  },
+  "dependencies": {
+    "@gwent-oss/node-utils": "workspace:*",
+    "replace-in-file": "7.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3"
+  }
+}
