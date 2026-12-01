@@ -84,6 +84,9 @@ Existing problems in the codebase that need to be fixed.
 - figure out why "deck-resolver fromArray" unit tests sometimes fail on units created dates off by a millisecond
 - stop subscription reconnect attempts if auth times out
   - show login dialog?
+- why does chrome/edge create 2 subscriptions when firefox only creates 1? and why did it only become a problem recently? Related to browser changes to chrome/edge which prompted this issue: https://github.com/DevExpress/testcafe/issues/8573
+  - needed to add "structuredClone(payload)" to "subscription-resolver.ts" to fix and prevent modified payload objects from interefering with the additional subscription
+  - test with "Avenger summoned from discard pile gets removed from it on scorch" e2e test
 - Remove @map directive for ID types?
 - have playUnit mutation return more than just game, but info on deck changes (e.g. handed, discarded, fielded)
 - Switch DeckUnit to be same as Unit but single image instead of array

@@ -108,7 +108,7 @@ export default class SubscriptionResolver {
         resolve: (payload: PassPlayedPayload, args: any, ctx: Context, info: any) => {
           return SubscriptionResolver.scopeToUser({
             ctx,
-            payload,
+            payload: structuredClone(payload),
             subscriptionName: 'passPlayed',
           })
         },
@@ -164,7 +164,7 @@ export default class SubscriptionResolver {
         resolve: (payload: UnitPlayedOnGamePayload, args: any, ctx: Context, info: any) => {
           return SubscriptionResolver.scopeToUser({
             ctx,
-            payload,
+            payload: structuredClone(payload),
             subscriptionName: 'unitPlayedOnGame',
             nestedDiscardPath: 'discarded',
             nestedUndiscardPath: 'undiscarded',
