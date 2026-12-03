@@ -12,6 +12,8 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
+- make e2e tests smarter about switching turns on pass so don't need to explicitly set it
+
 - ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
 - fix occurrences for some cards to be correct
 - update text on abilities to be clearer

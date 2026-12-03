@@ -11,7 +11,7 @@ describe('game-deck-resolver', () => {
         const deckUnit = TestUtil.getDeckUnit({})
         const gameDeck = TestUtil.getDbGameDeck({
           discard: [
-            TestUtil.getDbDeckUnit({
+            TestUtil.getDbGameUnit({
               id: deckUnit.unit.id,
             }),
           ],
@@ -121,7 +121,7 @@ describe('game-deck-resolver', () => {
         const deckUnit5 = TestUtil.getDeckUnit({})
         const gameDeck = TestUtil.getDbGameDeck({
           discard: [
-            TestUtil.getDbDeckUnit({
+            TestUtil.getDbGameUnit({
               id: deckUnit1.unit.id,
             }),
           ],
@@ -176,7 +176,7 @@ describe('game-deck-resolver', () => {
         })
         const gameDeck = TestUtil.getDbGameDeck({
           discard: [
-            TestUtil.getDbDeckUnit({
+            TestUtil.getDbGameUnit({
               id: deckUnit1.unit.id,
             }),
           ],

@@ -1,7 +1,8 @@
-import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units'
 import deepClone from '../util/deep-clone'
+import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units'
+import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
+import { GameUnitType } from '@gwent-oss/graphql-schema'
 import TestUtil from '../util/test-util'
-import { DeckUnitDbObject, GameDbObject, PlayerCombatRowDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('discard-round-units', () => {
   describe('discardRoundUnits', () => {
@@ -21,17 +22,16 @@ describe('discard-round-units', () => {
       })
       testDiscardRoundUnits({
         game: deepClone(game),
-        getRowFieldUnitsAsDeckUnitsResponses: [[], [], [], [], [], []],
         updatedGame: game,
       })
     })
     it('adds field units and discards', () => {
-      const deckUnit1 = TestUtil.getDbDeckUnit({})
-      const deckUnit2 = TestUtil.getDbDeckUnit({})
-      const deckUnit3 = TestUtil.getDbDeckUnit({})
-      const deckUnit4 = TestUtil.getDbDeckUnit({})
-      const deckUnit5 = TestUtil.getDbDeckUnit({})
-      const deckUnit6 = TestUtil.getDbDeckUnit({})
+      const fieldUnit1 = TestUtil.getDbFieldUnit({})
+      const fieldUnit2 = TestUtil.getDbFieldUnit({})
+      const fieldUnit3 = TestUtil.getDbFieldUnit({})
+      const fieldUnit4 = TestUtil.getDbFieldUnit({})
+      const fieldUnit5 = TestUtil.getDbFieldUnit({})
+      const fieldUnit6 = TestUtil.getDbFieldUnit({})
       const game = TestUtil.getDbGame({
         round: 1,
         players: [
@@ -39,25 +39,13 @@ describe('discard-round-units', () => {
             rounds: [
               TestUtil.getDbPlayerRound({
                 close: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit1.unit,
-                    }),
-                  ],
+                  units: [fieldUnit1],
                 }),
                 ranged: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit2.unit,
-                    }),
-                  ],
+                  units: [fieldUnit2],
                 }),
                 siege: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit3.unit,
-                    }),
-                  ],
+                  units: [fieldUnit3],
                 }),
               }),
             ],
@@ -67,25 +55,13 @@ describe('discard-round-units', () => {
             rounds: [
               TestUtil.getDbPlayerRound({
                 close: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit4.unit,
-                    }),
-                  ],
+                  units: [fieldUnit4],
                 }),
                 ranged: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit5.unit,
-                    }),
-                  ],
+                  units: [fieldUnit5],
                 }),
                 siege: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit6.unit,
-                    }),
-                  ],
+                  units: [fieldUnit6],
                 }),
               }),
             ],
@@ -95,27 +71,27 @@ describe('discard-round-units', () => {
       })
       testDiscardRoundUnits({
         game: deepClone(game),
-        getRowFieldUnitsAsDeckUnitsResponses: [
-          [deckUnit1],
-          [deckUnit2],
-          [deckUnit3],
-          [deckUnit4],
-          [deckUnit5],
-          [deckUnit6],
-        ],
         updatedGame: {
           ...game,
           players: [
             {
               ...game.players[0],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit1, deckUnit2, deckUnit3],
+                discard: [
+                  TestUtil.convertToDbGameUnit(fieldUnit1),
+                  TestUtil.convertToDbGameUnit(fieldUnit2),
+                  TestUtil.convertToDbGameUnit(fieldUnit3),
+                ],
               }),
             },
             {
               ...game.players[1],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit4, deckUnit5, deckUnit6],
+                discard: [
+                  TestUtil.convertToDbGameUnit(fieldUnit4),
+                  TestUtil.convertToDbGameUnit(fieldUnit5),
+                  TestUtil.convertToDbGameUnit(fieldUnit6),
+                ],
               }),
             },
           ],
@@ -124,19 +100,15 @@ describe('discard-round-units', () => {
     })
 
     it('adds weathers to discards', () => {
-      const deckUnit1 = TestUtil.getDbDeckUnit({})
-      const deckUnit2 = TestUtil.getDbDeckUnit({})
+      const weatherUnit1 = TestUtil.getDbWeatherUnit({})
+      const weatherUnit2 = TestUtil.getDbWeatherUnit({})
       const game = TestUtil.getDbGame({
         round: 1,
         players: [
           TestUtil.getDbGamePlayer({
             rounds: [
               TestUtil.getDbPlayerRound({
-                weathers: [
-                  TestUtil.getDbWeatherUnit({
-                    id: deckUnit1.unit,
-                  }),
-                ],
+                weathers: [weatherUnit1],
               }),
             ],
             deck: TestUtil.getDbGameDeck({}),
@@ -144,11 +116,7 @@ describe('discard-round-units', () => {
           TestUtil.getDbGamePlayer({
             rounds: [
               TestUtil.getDbPlayerRound({
-                weathers: [
-                  TestUtil.getDbWeatherUnit({
-                    id: deckUnit2.unit,
-                  }),
-                ],
+                weathers: [weatherUnit2],
               }),
             ],
             deck: TestUtil.getDbGameDeck({}),
@@ -157,20 +125,19 @@ describe('discard-round-units', () => {
       })
       testDiscardRoundUnits({
         game: deepClone(game),
-        getRowFieldUnitsAsDeckUnitsResponses: [[], [], [], [], [], []],
         updatedGame: {
           ...game,
           players: [
             {
               ...game.players[0],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit1],
+                discard: [TestUtil.convertToDbGameUnit(weatherUnit1, GameUnitType.Weather)],
               }),
             },
             {
               ...game.players[1],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit2],
+                discard: [TestUtil.convertToDbGameUnit(weatherUnit2, GameUnitType.Weather)],
               }),
             },
           ],
@@ -178,14 +145,14 @@ describe('discard-round-units', () => {
       })
     })
     it('adds field units and weathers to discards', () => {
-      const deckUnit1 = TestUtil.getDbDeckUnit({})
-      const deckUnit2 = TestUtil.getDbDeckUnit({})
-      const deckUnit3 = TestUtil.getDbDeckUnit({})
-      const deckUnit4 = TestUtil.getDbDeckUnit({})
-      const deckUnit5 = TestUtil.getDbDeckUnit({})
-      const deckUnit6 = TestUtil.getDbDeckUnit({})
-      const deckUnit7 = TestUtil.getDbDeckUnit({})
-      const deckUnit8 = TestUtil.getDbDeckUnit({})
+      const fieldUnit1 = TestUtil.getDbFieldUnit({})
+      const fieldUnit2 = TestUtil.getDbFieldUnit({})
+      const fieldUnit3 = TestUtil.getDbFieldUnit({})
+      const weatherUnit1 = TestUtil.getDbWeatherUnit({})
+      const fieldUnit4 = TestUtil.getDbFieldUnit({})
+      const fieldUnit5 = TestUtil.getDbFieldUnit({})
+      const fieldUnit6 = TestUtil.getDbFieldUnit({})
+      const weatherUnit2 = TestUtil.getDbWeatherUnit({})
       const game = TestUtil.getDbGame({
         round: 1,
         players: [
@@ -193,31 +160,15 @@ describe('discard-round-units', () => {
             rounds: [
               TestUtil.getDbPlayerRound({
                 close: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit1.unit,
-                    }),
-                  ],
+                  units: [fieldUnit1],
                 }),
                 ranged: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit2.unit,
-                    }),
-                  ],
+                  units: [fieldUnit2],
                 }),
                 siege: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit3.unit,
-                    }),
-                  ],
+                  units: [fieldUnit3],
                 }),
-                weathers: [
-                  TestUtil.getDbWeatherUnit({
-                    id: deckUnit4.unit,
-                  }),
-                ],
+                weathers: [weatherUnit1],
               }),
             ],
             deck: TestUtil.getDbGameDeck({}),
@@ -226,31 +177,15 @@ describe('discard-round-units', () => {
             rounds: [
               TestUtil.getDbPlayerRound({
                 close: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit5.unit,
-                    }),
-                  ],
+                  units: [fieldUnit4],
                 }),
                 ranged: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit6.unit,
-                    }),
-                  ],
+                  units: [fieldUnit5],
                 }),
                 siege: TestUtil.getDbPlayerCombatRow({
-                  units: [
-                    TestUtil.getDbFieldUnit({
-                      id: deckUnit7.unit,
-                    }),
-                  ],
+                  units: [fieldUnit6],
                 }),
-                weathers: [
-                  TestUtil.getDbWeatherUnit({
-                    id: deckUnit8.unit,
-                  }),
-                ],
+                weathers: [weatherUnit2],
               }),
             ],
             deck: TestUtil.getDbGameDeck({}),
@@ -259,27 +194,29 @@ describe('discard-round-units', () => {
       })
       testDiscardRoundUnits({
         game: deepClone(game),
-        getRowFieldUnitsAsDeckUnitsResponses: [
-          [deckUnit1],
-          [deckUnit2],
-          [deckUnit3],
-          [deckUnit5],
-          [deckUnit6],
-          [deckUnit7],
-        ],
         updatedGame: {
           ...game,
           players: [
             {
               ...game.players[0],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit1, deckUnit2, deckUnit3, deckUnit4],
+                discard: [
+                  TestUtil.convertToDbGameUnit(fieldUnit1),
+                  TestUtil.convertToDbGameUnit(fieldUnit2),
+                  TestUtil.convertToDbGameUnit(fieldUnit3),
+                  TestUtil.convertToDbGameUnit(weatherUnit1, GameUnitType.Weather),
+                ],
               }),
             },
             {
               ...game.players[1],
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit5, deckUnit6, deckUnit7, deckUnit8],
+                discard: [
+                  TestUtil.convertToDbGameUnit(fieldUnit4),
+                  TestUtil.convertToDbGameUnit(fieldUnit5),
+                  TestUtil.convertToDbGameUnit(fieldUnit6),
+                  TestUtil.convertToDbGameUnit(weatherUnit2, GameUnitType.Weather),
+                ],
               }),
             },
           ],
@@ -287,111 +224,10 @@ describe('discard-round-units', () => {
       })
     })
   })
-  describe('getRowFieldUnitsAsDeckUnits', () => {
-    it('returns empty array if no units or modifier', () => {
-      testGetRowFieldUnitsAsDeckUnits({
-        row: TestUtil.getDbPlayerCombatRow({}),
-        expected: [],
-      })
-    })
-    it('returns single item if single unit', () => {
-      const deckUnit = TestUtil.getDbDeckUnit({})
-      testGetRowFieldUnitsAsDeckUnits({
-        row: TestUtil.getDbPlayerCombatRow({
-          units: [
-            TestUtil.getDbFieldUnit({
-              id: deckUnit.unit,
-            }),
-          ],
-        }),
-        expected: [deckUnit],
-      })
-    })
-    it('returns single item if modifier', () => {
-      const deckUnit = TestUtil.getDbDeckUnit({})
-      testGetRowFieldUnitsAsDeckUnits({
-        row: TestUtil.getDbPlayerCombatRow({
-          modifier: TestUtil.getDbFieldUnit({
-            id: deckUnit.unit,
-          }),
-        }),
-        expected: [deckUnit],
-      })
-    })
-    it('returns multiple items if multiple units', () => {
-      const deckUnit1 = TestUtil.getDbDeckUnit({})
-      const deckUnit2 = TestUtil.getDbDeckUnit({})
-      testGetRowFieldUnitsAsDeckUnits({
-        row: TestUtil.getDbPlayerCombatRow({
-          units: [
-            TestUtil.getDbFieldUnit({
-              id: deckUnit1.unit,
-            }),
-            TestUtil.getDbFieldUnit({
-              id: deckUnit2.unit,
-            }),
-          ],
-        }),
-        expected: [deckUnit1, deckUnit2],
-      })
-    })
-    it('returns multiple items if single unit and modifier', () => {
-      const deckUnit1 = TestUtil.getDbDeckUnit({})
-      const deckUnit2 = TestUtil.getDbDeckUnit({})
-      testGetRowFieldUnitsAsDeckUnits({
-        row: TestUtil.getDbPlayerCombatRow({
-          units: [
-            TestUtil.getDbFieldUnit({
-              id: deckUnit1.unit,
-            }),
-          ],
-          modifier: TestUtil.getDbFieldUnit({
-            id: deckUnit2.unit,
-          }),
-        }),
-        expected: [deckUnit1, deckUnit2],
-      })
-    })
-  })
 })
 
-function testDiscardRoundUnits({
-  game,
-  getRowFieldUnitsAsDeckUnitsResponses,
-  updatedGame,
-}: {
-  game: GameDbObject
-  getRowFieldUnitsAsDeckUnitsResponses: DeckUnitDbObject[][]
-  updatedGame: GameDbObject
-}) {
-  const getRowFieldUnitsAsDeckUnitsSpy = jest.spyOn(DiscardRoundUnits as any, 'getRowFieldUnitsAsDeckUnits')
-  for (const getRowFieldUnitsAsDeckUnitsResponse of getRowFieldUnitsAsDeckUnitsResponses) {
-    getRowFieldUnitsAsDeckUnitsSpy.mockReturnValueOnce(getRowFieldUnitsAsDeckUnitsResponse)
-  }
-
+function testDiscardRoundUnits({ game, updatedGame }: { game: GameDbObject; updatedGame: GameDbObject }) {
   expect(DiscardRoundUnits.discardRoundUnits(game)).toEqual(undefined)
 
   expect(game).toEqual(updatedGame)
-
-  expect(getRowFieldUnitsAsDeckUnitsSpy.mock.calls).toEqual([
-    ...game.players
-      .map((player) => {
-        return [
-          [player.rounds[game.round - 1].close],
-          [player.rounds[game.round - 1].ranged],
-          [player.rounds[game.round - 1].siege],
-        ]
-      })
-      .flat(),
-  ])
-}
-
-function testGetRowFieldUnitsAsDeckUnits({
-  row,
-  expected,
-}: {
-  row: PlayerCombatRowDbObject
-  expected: DeckUnitDbObject[]
-}) {
-  expect(DiscardRoundUnits['getRowFieldUnitsAsDeckUnits'](row)).toEqual(expected)
 }

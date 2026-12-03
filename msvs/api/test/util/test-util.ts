@@ -266,6 +266,16 @@ export default class TestUtil {
     }
   }
 
+  static convertToDbGameUnit(
+    battlefieldUnit: DeckUnitDbObject | FieldUnitDbObject | WeatherUnitDbObject,
+    type: GameUnitType = GameUnitType.Field
+  ): GameUnitDbObject {
+    return {
+      ...battlefieldUnit,
+      type,
+    }
+  }
+
   static getGameUnitFromDbGameUnit({ gameUnit, unit }: { gameUnit: GameUnitDbObject; unit: Unit }): GameUnit {
     if (gameUnit.type === GameUnitType.Deck) {
       return TestUtil.getDeckUnit({
@@ -643,6 +653,7 @@ export default class TestUtil {
     updated = new Date(),
     round = 0,
     status = GameStatus.Decking,
+    startingLives = STARTING_LIVES,
   }: {
     id?: ObjectId | string
     created?: Date
@@ -653,10 +664,11 @@ export default class TestUtil {
     updated?: Date
     round?: number
     status?: GameStatus
+    startingLives?: number
   }): GameDbObject {
     return {
       config: {
-        lives: STARTING_LIVES,
+        lives: startingLives,
       },
       _id: id ? new ObjectId(id) : new ObjectId(),
       created: created || new Date(),
@@ -772,7 +784,7 @@ export default class TestUtil {
     redraws,
     undrawn,
   }: {
-    discard?: DeckUnitDbObject[]
+    discard?: GameUnitDbObject[]
     from?: DeckDbObject
     hand?: DeckUnitDbObject[]
     redraws?: RedrawDbObject[]

@@ -470,6 +470,8 @@ test('Hides unit on impact for opponent', async (t) => {
   })
 })
 
+// TODO: test if self Northern Realms and opponent not and tie that its not triggered
+
 test('No faction ability triggered if both self and opponent Northern Realms and tie', async (t) => {
   const unitName1 = 'Ves'
   const unitName2 = 'Siegfried of Denesle'

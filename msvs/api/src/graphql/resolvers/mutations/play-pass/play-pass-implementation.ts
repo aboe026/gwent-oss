@@ -6,6 +6,7 @@ import DiscardRoundUnits from './discard-round-units'
 import EffectAvenger from '../play-unit/effect-avenger'
 import FactionMonstersAbility from './faction-monsters-ability'
 import FactionNorthernRealmsAbility from './faction-northern-realms-ability'
+import FactionSkelligeAbility from './faction-skellige-ability'
 import {
   GameDbObject,
   GameUnitOrigin,
@@ -93,6 +94,10 @@ export default class PlayPassImplementation {
           game,
           logPrefix,
         })
+        const revivedUnits = await FactionSkelligeAbility.attemptAbility({
+          game,
+          logPrefix,
+        })
 
         await FactionNorthernRealmsAbility.attemptAbility({
           game,
@@ -105,11 +110,11 @@ export default class PlayPassImplementation {
           passingPlayerId: userId,
         })
 
-        const newRoundUnits = [...preservedUnits, ...avengedUnits]
+        const newRoundUnits = [...preservedUnits, ...revivedUnits, ...avengedUnits]
         if (newRoundUnits.length > 0) {
           CalculateGameEffectiveStrengths.calculateEffectiveStrengths({
             game,
-            units: [...preservedUnits, ...avengedUnits],
+            units: newRoundUnits,
             effects: await getUnitEffects({
               units: newRoundUnits,
             }),

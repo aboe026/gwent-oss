@@ -5,6 +5,7 @@ import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/d
 import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
 import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
 import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability'
+import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability'
 import GameStore from '../../src/database/stores/game-store'
 import { GameUnitOrigin, MoveReasonType, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
@@ -147,6 +148,7 @@ async function testPlayPassImplementation({
   gameOver?: boolean
   updatedGameEmpty?: boolean
   monstersAbilityResponse?: UnitDbObject[]
+  // TODO: test skellige revivedUnits
   summonAvengersResponse?: UnitDbObject[]
   error?: Error
   errorCalls?: string[][]
@@ -177,6 +179,7 @@ async function testPlayPassImplementation({
   if (monstersAbilityResponse) {
     monstersAbilitySpy.mockResolvedValue(monstersAbilityResponse)
   }
+  const skelligeAbilitySpy = jest.spyOn(FactionSkelligeAbility, 'attemptAbility').mockResolvedValue([])
   const northernRealmsAbilitySpy = jest.spyOn(FactionNorthernRealmsAbility, 'attemptAbility').mockResolvedValue()
   const summonAvengersSpy = jest.spyOn(PlayPassImplementation as any, 'summonAvengers')
   if (summonAvengersResponse) {
@@ -294,6 +297,18 @@ async function testPlayPassImplementation({
       : []
   )
   expect(monstersAbilitySpy.mock.calls).toEqual(
+    monstersAbilityResponse
+      ? [
+          [
+            {
+              game,
+              logPrefix,
+            },
+          ],
+        ]
+      : []
+  )
+  expect(skelligeAbilitySpy.mock.calls).toEqual(
     monstersAbilityResponse
       ? [
           [

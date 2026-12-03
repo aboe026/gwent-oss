@@ -69,7 +69,10 @@ export default class EffectScorch {
         EffectScorch.logger.error(`${logPrefix} failed: ${message}`)
         throw Error(message)
       }
-      player.deck.discard.push(newDeckUnit)
+      player.deck.discard.push({
+        ...newDeckUnit,
+        type: GameUnitType.Deck,
+      })
       discards[player.user.toString()] = [newDeckUnit]
     }
 
@@ -256,12 +259,11 @@ export default class EffectScorch {
         )}"`
       )
       player.deck.discard.push(
-        ...unitsScorched.map((unitsScorched) => {
-          const deckUnit: DeckUnitDbObject = {
-            artStyle: unitsScorched.artStyle,
-            unit: unitsScorched.unit,
+        ...unitsScorched.map((unitScorched) => {
+          return {
+            ...unitScorched,
+            type: GameUnitType.Field,
           }
-          return deckUnit
         })
       )
     }

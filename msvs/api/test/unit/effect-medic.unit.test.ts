@@ -22,7 +22,7 @@ describe('effect-medic', () => {
       const fieldUnit = TestUtil.getDbFieldUnit({})
       const player = TestUtil.getDbGamePlayer({
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -57,7 +57,7 @@ describe('effect-medic', () => {
       const player = TestUtil.getDbGamePlayer({
         reviving: true,
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -91,7 +91,7 @@ describe('effect-medic', () => {
       const fieldUnit = TestUtil.getDbFieldUnit({})
       const player = TestUtil.getDbGamePlayer({
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -137,7 +137,7 @@ describe('effect-medic', () => {
       const fieldUnit = TestUtil.getDbFieldUnit({})
       const player = TestUtil.getDbGamePlayer({
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -196,7 +196,7 @@ describe('effect-medic', () => {
       const player = TestUtil.getDbGamePlayer({
         reviving: true,
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -256,7 +256,7 @@ describe('effect-medic', () => {
       const player = TestUtil.getDbGamePlayer({
         reviving: true,
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({
@@ -305,7 +305,7 @@ describe('effect-medic', () => {
       const player = TestUtil.getDbGamePlayer({
         reviving: true,
         deck: TestUtil.getDbGameDeck({
-          discard: [TestUtil.getDbDeckUnit({})],
+          discard: [TestUtil.getDbGameUnit({})],
         }),
         rounds: [
           TestUtil.getDbPlayerRound({

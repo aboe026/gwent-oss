@@ -745,7 +745,7 @@ describe('effect-avenger', () => {
         players: [
           TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
-              discard: [discardUnit],
+              discard: [TestUtil.convertToDbGameUnit(discardUnit)],
             }),
             rounds: [TestUtil.getDbPlayerRound({})],
           }),
@@ -780,7 +780,7 @@ describe('effect-avenger', () => {
             ],
           },
           undiscarded: {
-            [game.players[0].user.toString()]: [discardUnit],
+            [game.players[0].user.toString()]: [TestUtil.convertToDbGameUnit(discardUnit)],
           },
           unhanded: {},
         },
@@ -1060,7 +1060,7 @@ describe('effect-avenger', () => {
         players: [
           TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
-              discard: [discardUnit],
+              discard: [TestUtil.convertToDbGameUnit(discardUnit)],
             }),
             rounds: [TestUtil.getDbPlayerRound({})],
           }),
@@ -1095,7 +1095,7 @@ describe('effect-avenger', () => {
             ],
           },
           undiscarded: {
-            [game.players[0].user.toString()]: [discardUnit],
+            [game.players[0].user.toString()]: [TestUtil.convertToDbGameUnit(discardUnit)],
           },
           unhanded: {},
         },
@@ -1376,7 +1376,7 @@ describe('effect-avenger', () => {
         players: [
           TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
-              discard: [discardUnit],
+              discard: [TestUtil.convertToDbGameUnit(discardUnit)],
             }),
             rounds: [TestUtil.getDbPlayerRound({})],
           }),
@@ -1411,7 +1411,7 @@ describe('effect-avenger', () => {
             ],
           },
           undiscarded: {
-            [game.players[0].user.toString()]: [discardUnit],
+            [game.players[0].user.toString()]: [TestUtil.convertToDbGameUnit(discardUnit)],
           },
           unhanded: {},
         },

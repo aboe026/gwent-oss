@@ -14,6 +14,7 @@ import {
   UserDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import EffectStore from '../../src/database/stores/effect-store'
+import { GameUnitType } from '@gwent-oss/graphql-schema'
 import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
 import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
 import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
@@ -351,7 +352,7 @@ describe('play-unit-validation', () => {
           players: [
             TestUtil.getDbGamePlayer({
               deck: TestUtil.getDbGameDeck({
-                discard: [deckUnit1, deckUnit2],
+                discard: [TestUtil.convertToDbGameUnit(deckUnit1), TestUtil.convertToDbGameUnit(deckUnit2)],
               }),
               reviving: true,
             }),
@@ -370,7 +371,7 @@ describe('play-unit-validation', () => {
           unitId: deckUnit1.unit.toString(),
           units: [unit],
           logPrefix,
-          expectedDeckUnit: deckUnit1,
+          expectedDeckUnit: TestUtil.convertToDbGameUnit(deckUnit1, GameUnitType.Field),
           validateCombatResponse: Combat.Close,
         })
       })
@@ -1155,7 +1156,7 @@ describe('play-unit-validation', () => {
           reviving: true,
           deck: TestUtil.getDbGameDeck({
             discard: [
-              TestUtil.getDbDeckUnit({
+              TestUtil.getDbGameUnit({
                 id: unit._id,
               }),
             ],
@@ -1177,7 +1178,7 @@ describe('play-unit-validation', () => {
           reviving: true,
           deck: TestUtil.getDbGameDeck({
             discard: [
-              TestUtil.getDbDeckUnit({
+              TestUtil.getDbGameUnit({
                 id: unit._id,
               }),
             ],
@@ -1195,7 +1196,7 @@ describe('play-unit-validation', () => {
         player: TestUtil.getDbGamePlayer({
           deck: TestUtil.getDbGameDeck({
             discard: [
-              TestUtil.getDbDeckUnit({
+              TestUtil.getDbGameUnit({
                 id: unit._id,
               }),
             ],
@@ -1212,7 +1213,7 @@ describe('play-unit-validation', () => {
           reviving: true,
           deck: TestUtil.getDbGameDeck({
             discard: [
-              TestUtil.getDbDeckUnit({
+              TestUtil.getDbGameUnit({
                 id: unit._id,
               }),
             ],
