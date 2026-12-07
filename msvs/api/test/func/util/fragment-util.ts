@@ -320,7 +320,7 @@ export function getGameFragment(): string {
 export function getGameDeckFragment(): string {
   return `
     discard {
-      ${getDeckUnitFragment()}
+      ${getGameUnitFragment()}
     }
     from {
       ${getDeckFragment()}
