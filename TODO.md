@@ -12,6 +12,7 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
+- does "Scorch" show in discard pile? Didn't seem to in "Avenging units can be revived" e2e test.
 - make e2e tests smarter about switching turns on pass so don't need to explicitly set it
 
 - ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
@@ -82,7 +83,9 @@ Existing problems in the codebase that need to be fixed.
   - seems to be browser specific due to autocomplete list taking autofocus
 - rename "redraw" mutation to "redrawUnit"? and "ready" to "readyGame"? Have mutation name convention by "verbNoun"? Or maybe "nounVerb"?
 - remove "renderXYZ" methods in favor of functional components always?
-- do not store yarn sdks in source?
+- refactor React code to use "useMemo" (better than "useEffect"?) with targeted dependency array for things that only change with prop/state changes
+  - increase performance by only performing calculations when things impacting those calcs change, and not on every re-render
+  - e.g. editing name when creating deck should not re-evaluate whether deck is valid, that should only happen when units added/removed
 - figure out why "deck-resolver fromArray" unit tests sometimes fail on units created dates off by a millisecond
 - stop subscription reconnect attempts if auth times out
   - show login dialog?

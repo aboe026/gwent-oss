@@ -238,7 +238,7 @@ test('Scorch removes unit from Monster faction ability eligibility', async (t) =
       handUnitNames: [unitName1],
     },
     opponent: {
-      faction: FactionKey.Skellige,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName2],
     },
   })

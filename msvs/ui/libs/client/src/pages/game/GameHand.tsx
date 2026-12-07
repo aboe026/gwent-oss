@@ -75,15 +75,13 @@ export default function GameHand({
   const [sortField, setSortField] = useState<SORT_FIELD>(SORT_FIELD.Strength)
   const [sortOrder, setSortOrder] = useState<SORT_ORDER>(SORT_ORDER.Asc)
   const gameDeck = useFragment(GameDeckFragmentDoc, gameDeckFragment)
-  const cards: (DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment)[] = []
-  if (deckCardsViewing === GameDeckCardType.Hand) {
-    cards.push(...useFragment(DeckUnitFragmentDoc, gameDeck?.hand || []))
-  } else if (deckCardsViewing === GameDeckCardType.Lost) {
-    cards.push(
-      ...useFragment(GameUnitFragmentDoc, gameDeck?.discard || []).map((gameUnit) => convertGameUnit(gameUnit))
-    )
-  } else {
-    cards.push(...useFragment(DeckUnitFragmentDoc, gameDeck?.undrawn || []))
+  let cards: (DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment)[] | undefined = undefined
+  if (deckCardsViewing === GameDeckCardType.Hand && gameDeck?.hand) {
+    cards = useFragment(DeckUnitFragmentDoc, gameDeck.hand)
+  } else if (deckCardsViewing === GameDeckCardType.Lost && gameDeck?.discard) {
+    cards = useFragment(GameUnitFragmentDoc, gameDeck.discard).map((gameUnit) => convertGameUnit(gameUnit))
+  } else if (deckCardsViewing === GameDeckCardType.Draw && gameDeck?.undrawn) {
+    cards = useFragment(DeckUnitFragmentDoc, gameDeck.undrawn)
   }
   const filtersActive = filterFieldsSelected.length + (filterName ? 1 : 0)
   const shouldReverseFields = filterFieldsReversed && filtersActive > 0

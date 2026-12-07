@@ -1,4 +1,5 @@
 import { getLogger } from 'log4js'
+import { ObjectId } from 'mongodb'
 
 import {
   Combat,
@@ -9,11 +10,10 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import FactionStore from '../../../../database/stores/faction-store'
-import { MoveType } from '@gwent-oss/graphql-schema'
 import { getRandomItem } from '@gwent-oss/utils'
+import { MoveType } from '@gwent-oss/graphql-schema'
 import UpdateHistory from '../util/update-history'
 import UnitStore from '../../../../database/stores/unit-store'
-import { ObjectId } from 'mongodb'
 
 /**
  * A class to handle the ability of the Skellige faction.

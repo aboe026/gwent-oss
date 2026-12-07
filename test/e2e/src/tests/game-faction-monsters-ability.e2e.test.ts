@@ -102,7 +102,7 @@ test('Adds history entry with no impacts if self with monsters and no eligible u
       faction: FactionKey.Monsters,
     },
     opponent: {
-      faction: FactionKey.Skellige,
+      faction: FactionKey.ScoiaTael,
     },
   })
   await gameManager.pass({})
@@ -140,7 +140,7 @@ test('Adds history entry with no impacts if opponent with monsters and no eligib
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
-      faction: FactionKey.Skellige,
+      faction: FactionKey.ScoiaTael,
     },
     opponent: {
       faction: FactionKey.Monsters,

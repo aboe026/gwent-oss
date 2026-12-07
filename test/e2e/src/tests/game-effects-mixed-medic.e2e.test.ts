@@ -684,12 +684,17 @@ test('Mustered units can muster revived muster if decoyed into hand', async (t) 
 
 test('Scorch unit can scorch itself on revival', async (t) => {
   const unitName1 = 'Clan Dimun Pirate'
-  const unitName2 = 'Birna Bran'
+  const unitName2 = 'Dennis Cranmer'
+  const unitName3 = 'Birna Bran'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
       faction: FactionKey.Skellige,
-      handUnitNames: [unitName1, unitName2],
+      handUnitNames: [unitName1, unitName3],
+    },
+    opponent: {
+      faction: FactionKey.ScoiaTael,
+      handUnitNames: [unitName2],
     },
   })
   await gameManager.deploy({
@@ -704,18 +709,21 @@ test('Scorch unit can scorch itself on revival', async (t) => {
       },
     ],
   })
+  await gameManager.deploy({ unitName: unitName2 })
   await gameManager.pass({})
-  await gameManager.pass({})
+  await gameManager.pass({
+    switchTurnsWith: gameManager.opponent.gamePlayer,
+  })
   await gameManager.pass({})
   await gameManager.initialize({})
 
   await gameManager.deploy({
-    unitName: unitName2,
+    unitName: unitName3,
     medicing: true,
   })
   await gameManager.deploy({
     unitName: unitName1,
-    revivedBy: unitName2,
+    revivedBy: unitName3,
     combat: Combat.Ranged,
     scorching: [
       {
@@ -730,13 +738,18 @@ test('Scorch unit can scorch itself on revival', async (t) => {
 
 test('Scorch unit can scorch another unit on revival', async (t) => {
   const unitName1 = 'Clan Dimun Pirate'
-  const unitName2 = 'Olaf'
-  const unitName3 = 'Birna Bran'
+  const unitName2 = 'Dennis Cranmer'
+  const unitName3 = 'Olaf'
+  const unitName4 = 'Birna Bran'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
       faction: FactionKey.Skellige,
-      handUnitNames: [unitName1, unitName2, unitName3],
+      handUnitNames: [unitName1, unitName3, unitName4],
+    },
+    opponent: {
+      faction: FactionKey.ScoiaTael,
+      handUnitNames: [unitName2],
     },
   })
   await gameManager.deploy({
@@ -751,28 +764,33 @@ test('Scorch unit can scorch another unit on revival', async (t) => {
       },
     ],
   })
-  await gameManager.pass({})
-  await gameManager.pass({})
-  await gameManager.pass({})
-  await gameManager.initialize({})
-
   await gameManager.deploy({
     unitName: unitName2,
+  })
+  await gameManager.pass({})
+  await gameManager.pass({
+    switchTurnsWith: gameManager.opponent.gamePlayer,
+  })
+  await gameManager.pass({})
+  await gameManager.deploy({
+    unitName: unitName3,
     eligibleCombats: [Combat.Close, Combat.Ranged],
     moraling: [],
   })
+  await gameManager.initialize({})
+
   await gameManager.deploy({
-    unitName: unitName3,
+    unitName: unitName4,
     medicing: true,
     effectiveStrength: 3,
   })
   await gameManager.deploy({
     unitName: unitName1,
-    revivedBy: unitName3,
+    revivedBy: unitName4,
     combat: Combat.Ranged,
     scorching: [
       {
-        name: unitName2,
+        name: unitName3,
         player: gameManager.self.gamePlayer,
         row: Combat.Close,
         strength: 12,
@@ -781,7 +799,7 @@ test('Scorch unit can scorch another unit on revival', async (t) => {
     moraling: [
       {
         effectiveStrength: 2,
-        name: unitName3,
+        name: unitName4,
         player: gameManager.self.gamePlayer,
         row: Combat.Close,
       },

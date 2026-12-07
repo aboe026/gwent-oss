@@ -470,7 +470,29 @@ test('Hides unit on impact for opponent', async (t) => {
   })
 })
 
-// TODO: test if self Northern Realms and opponent not and tie that its not triggered
+test('No faction ability triggered if self Northern Realms and tie', async (t) => {
+  const unitName1 = 'Ves'
+  const unitName2 = 'Mahakaman Defender'
+  const gameManager = await createGameManager({
+    label: `${getScenario(t)}-${t.ctx.start}`,
+    self: {
+      faction: FactionKey.NorthernRealms,
+      handUnitNames: [unitName1],
+    },
+    opponent: {
+      faction: FactionKey.ScoiaTael,
+      handUnitNames: [unitName2],
+    },
+  })
+  await gameManager.deploy({ unitName: unitName1 })
+  await gameManager.deploy({ unitName: unitName2 })
+  await gameManager.pass({})
+  await gameManager.initialize({})
+
+  await gameManager.pass({
+    switchTurnsWith: gameManager.opponent.gamePlayer,
+  })
+})
 
 test('No faction ability triggered if both self and opponent Northern Realms and tie', async (t) => {
   const unitName1 = 'Ves'

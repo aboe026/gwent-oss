@@ -132,6 +132,13 @@ test('Pass moves modifiers to lost piles', async (t) => {
 
   await gameManager.pass({
     switchTurnsWith: gameManager.opponent.gamePlayer,
+    factionAbilities: [
+      {
+        gamePlayer: gameManager.opponent.gamePlayer,
+        key: FactionKey.Skellige,
+        impacts: 0,
+      },
+    ],
   })
 })
 
@@ -145,7 +152,7 @@ test('Pass moves weathers to lost piles', async (t) => {
       handUnitNames: [unitName1],
     },
     opponent: {
-      faction: FactionKey.Skellige,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName2],
     },
   })

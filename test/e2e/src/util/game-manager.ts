@@ -172,24 +172,39 @@ export class GameManager {
       if (!deckUnit) {
         throw Error(`Could not find unit "Scorch" in hand.`)
       }
-      currentPlayer.deck.discard.push(deckUnit)
+      currentPlayer.deck.discard.push({
+        ...deckUnit,
+        __typename: 'DeckUnit',
+      })
     }
     if (scorching) {
       for (const scorchee of scorching) {
         let scorchedUnit: DeckUnit | FieldUnit | WeatherUnit
         if (scorchee.name === unitName && scorchee.player.name === currentPlayer.gamePlayer.name) {
-          scorchedUnit = unitToMove
+          if (combat) {
+            scorchedUnit = {
+              ...unitToMove,
+              row: combat,
+              __typename: 'FieldUnit',
+            }
+          } else if (weather) {
+            scorchedUnit = {
+              ...unitToMove,
+              __typename: 'WeatherUnit',
+            }
+          } else {
+            scorchedUnit = {
+              ...unitToMove,
+              __typename: 'DeckUnit',
+            }
+          }
         } else {
-          const scorchedFieldUnit = await currentPlayer.client.getFieldUnit({
+          scorchedUnit = await currentPlayer.client.getFieldUnit({
             gameId: this.gameId,
             combat: scorchee.row,
             name: scorchee.name,
             playerName: scorchee.player.name,
           })
-          scorchedUnit = {
-            artStyle: scorchedFieldUnit.artStyle,
-            unit: scorchedFieldUnit.unit,
-          }
         }
         const gameDeck = scorchee.player.name === this.self.gamePlayer.name ? this.self.deck : this.opponent.deck
         gameDeck.discard.push(scorchedUnit)
@@ -283,7 +298,7 @@ export class GameManager {
       let hand: (DeckUnit | FieldUnit | WeatherUnit)[] = this.self.deck.hand
       if (medicing === true) {
         hand = this.self.deck.discard
-          .filter((deckUnit) => !deckUnit.unit.hero && !deckUnit.unit.special)
+          .filter((discard) => !discard.unit.hero && !discard.unit.special)
           .map((discard) => E2eHelper.unwindGameUnit(discard))
       } else if (deckPartSelected === GameUnitOrigin.Discard) {
         hand = this.self.deck.discard
@@ -332,10 +347,10 @@ export class GameManager {
     })
 
     if (this.self.gamePlayer.passed && this.opponent.gamePlayer.passed) {
-      await this.moveFieldUnitsToDiscard({
+      await this.moveBattlefieldUnitsToDiscard({
         player: this.self,
       })
-      await this.moveFieldUnitsToDiscard({
+      await this.moveBattlefieldUnitsToDiscard({
         player: this.opponent,
       })
     }
@@ -618,53 +633,59 @@ export class GameManager {
     }
   }
 
-  private async moveFieldUnitsToDiscard({ player }: { player: GameManagerPlayer }) {
+  private async moveBattlefieldUnitsToDiscard({ player }: { player: GameManagerPlayer }) {
     const closeUnits = player.gamePlayer.close?.units || []
     const rangedUnits = player.gamePlayer.ranged?.units || []
     const siegeUnits = player.gamePlayer.siege?.units || []
+    const weatherUnitNames = player.gamePlayer.weathering || []
     const gameUnits = await player.client.getGameUnits({
       gameId: this.gameId,
       playerId: (await player.client.currentUser()).id,
     })
     for (const unit of closeUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Close,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
+      const gameUnit = gameUnits.splice(index, 1)[0]
       player.deck.discard.push(gameUnit)
-      gameUnits.splice(index, 1)
     }
     for (const unit of rangedUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Ranged,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
+      const gameUnit = gameUnits.splice(index, 1)[0]
       player.deck.discard.push(gameUnit)
-      gameUnits.splice(index, 1)
     }
     for (const unit of siegeUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Siege,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
+      const gameUnit = gameUnits.splice(index, 1)[0]
       player.deck.discard.push(gameUnit)
-      gameUnits.splice(index, 1)
+    }
+    for (const weatherUnitName of weatherUnitNames) {
+      const index = this.getGameUnitIndex({
+        name: weatherUnitName,
+        gameUnits,
+      })
+      const gameUnit = gameUnits.splice(index, 1)[0]
+      player.deck.discard.push(gameUnit)
     }
   }
 
-  private getFieldUnitIndex({
+  private getGameUnitIndex({
     name,
     combat,
     gameUnits,
   }: {
     name: string
-    combat: Combat
+    combat?: Combat
     gameUnits: GameUnit[]
   }): number {
     const index = gameUnits.findIndex((gameUnit) => {
@@ -674,11 +695,13 @@ export class GameManager {
           if (fieldUnit.row === combat) {
             return true
           }
+        } else {
+          return true
         }
       }
     })
     if (index < 0) {
-      throw Error(`Could not find GameUnit for "${toTitleCase(combat)}" unit "${name}"`)
+      throw Error(`Could not find GameUnit for unit "${name}"${combat ? ` in ${toTitleCase(combat)} combat` : ''}`)
     }
     return index
   }
