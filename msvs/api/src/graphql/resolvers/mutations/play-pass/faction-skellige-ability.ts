@@ -4,6 +4,7 @@ import { ObjectId } from 'mongodb'
 import {
   Combat,
   FactionKey,
+  FieldUnitDbObject,
   GameDbObject,
   MoveFactionDbObject,
   RoundResult,
@@ -11,9 +12,9 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import FactionStore from '../../../../database/stores/faction-store'
 import { getRandomItem } from '@gwent-oss/utils'
-import { MoveType } from '@gwent-oss/graphql-schema'
-import UpdateHistory from '../util/update-history'
+import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import UnitStore from '../../../../database/stores/unit-store'
+import UpdateHistory from '../util/update-history'
 
 /**
  * A class to handle the ability of the Skellige faction.
@@ -33,8 +34,8 @@ export default class FactionSkelligeAbility {
   static async attemptAbility({ game, logPrefix }: { game: GameDbObject; logPrefix: string }): Promise<UnitDbObject[]> {
     const revivedUnits: UnitDbObject[] = []
 
-    const mustBeLastRound = FactionSkelligeAbility.mustBeLastRound(game)
-    if (mustBeLastRound) {
+    const isRoundValid = FactionSkelligeAbility.isRoundValid(game)
+    if (isRoundValid) {
       const skellige = await FactionStore.getByKey({
         key: FactionKey.Skellige,
         logPrefix,
@@ -88,36 +89,46 @@ export default class FactionSkelligeAbility {
               `${logPrefix} reviving unit "${unitToRevive._id}" to battlefield for player "${player.user}".`
             )
             revivedIdsForPlayer.push(unitToRevive._id.toString())
-            revivedUnits.push(unitToRevive)
 
-            const gameUnitToRevive = previousDiscards.find(
-              (discard) => discard.unit.toString() === unitToRevive._id.toString()
-            )
-            if (!gameUnitToRevive) {
-              const message = `Could not get game unit for random unit "${unitToRevive._id}" to revive from lost pile for player "${player.user}"`
-              FactionSkelligeAbility.logger.error(
-                `${logPrefix} failed: ${message}, "${JSON.stringify(previousDiscards)}"`
-              )
-              throw Error(`${message}.`)
-            }
-
-            const currentRound = player.rounds[game.round - 1]
-            if ('row' in gameUnitToRevive && gameUnitToRevive.row === Combat.Close) {
-              currentRound.close.units.push(gameUnitToRevive)
-            }
-            if ('row' in gameUnitToRevive && gameUnitToRevive.row === Combat.Ranged) {
-              currentRound.ranged.units.push(gameUnitToRevive)
-            }
-            if ('row' in gameUnitToRevive && gameUnitToRevive.row === Combat.Siege) {
-              currentRound.siege.units.push(gameUnitToRevive)
-            }
             const discardIndex = previousDiscards.findIndex(
               (discard) => discard.unit.toString() === unitToRevive._id.toString()
             )
             if (discardIndex < 0) {
-              throw Error(`Could not find revived unit "${unitToRevive._id}" in previous discards`)
+              const message = `Could not find revived unit "${unitToRevive._id}" in previous discards`
+              FactionSkelligeAbility.logger.error(
+                `${logPrefix} failed: ${message}: "${JSON.stringify(previousDiscards)}"`
+              )
+              throw Error(`${message}.`)
             }
-            player.deck.discard.splice(discardIndex, 1)
+            const gameUnitToRevive = previousDiscards[discardIndex]
+
+            if (gameUnitToRevive.type === GameUnitType.Field) {
+              const currentRound = player.rounds[game.round - 1]
+              const gameUnitAsFieldUnit = gameUnitToRevive as FieldUnitDbObject
+              const fieldUnitToRevive: FieldUnitDbObject = {
+                artStyle: gameUnitAsFieldUnit.artStyle,
+                row: gameUnitAsFieldUnit.row,
+                unit: gameUnitAsFieldUnit.unit,
+                effectiveStrength: gameUnitAsFieldUnit.effectiveStrength,
+                effects: gameUnitAsFieldUnit.effects,
+              }
+              if (gameUnitAsFieldUnit.row === Combat.Close) {
+                currentRound.close.units.push(fieldUnitToRevive)
+              } else if (gameUnitAsFieldUnit.row === Combat.Ranged) {
+                currentRound.ranged.units.push(fieldUnitToRevive)
+              } else if (gameUnitAsFieldUnit.row === Combat.Siege) {
+                currentRound.siege.units.push(fieldUnitToRevive)
+              } else {
+                const message = `Invalid row "${gameUnitAsFieldUnit.row}" to revived with Skellige faction ability for unit "${gameUnitToRevive.unit}".`
+                FactionSkelligeAbility.logger.error(`${logPrefix} failed: ${message}`)
+                throw Error(message)
+              }
+              player.deck.discard.splice(discardIndex, 1)
+            } else {
+              const message = `Invalid GameUnit "${gameUnitToRevive.unit}" to revived with Skellige faction ability, not FieldUnit: "${gameUnitToRevive.type}".`
+              FactionSkelligeAbility.logger.error(`${logPrefix} failed: ${message}`)
+              throw Error(message)
+            }
 
             revivedUnits.push(unitToRevive)
 
@@ -147,7 +158,7 @@ export default class FactionSkelligeAbility {
       }
     } else {
       FactionSkelligeAbility.logger.debug(
-        `${logPrefix} game "${game._id}" round "${game.round}" is no the last, so not eligible to trigger Skellige faction ability`
+        `${logPrefix} game "${game._id}" round "${game.round}" is not eligible to trigger Skellige faction ability`
       )
     }
 
@@ -160,7 +171,7 @@ export default class FactionSkelligeAbility {
    * @param game The game to determine whether it can last past the current round.
    * @returns True if the game must be won in the current round, false otherwise.
    */
-  static mustBeLastRound(game: GameDbObject): boolean {
+  private static isRoundValid(game: GameDbObject): boolean {
     const startingLives = game.config.lives
 
     const playersLives: {

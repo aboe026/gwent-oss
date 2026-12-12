@@ -276,6 +276,12 @@ export default class TestUtil {
     }
   }
 
+  static unwindDbGameUnit<T>(gameUnit: GameUnitDbObject): T {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { type, ...baseUnit } = gameUnit
+    return baseUnit as T
+  }
+
   static getGameUnitFromDbGameUnit({ gameUnit, unit }: { gameUnit: GameUnitDbObject; unit: Unit }): GameUnit {
     if (gameUnit.type === GameUnitType.Deck) {
       return TestUtil.getDeckUnit({
