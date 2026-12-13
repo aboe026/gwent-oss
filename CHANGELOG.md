@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.0 - 2026-12-12
+
+### Added
+
+- Skellige faction ability ([#70](https://github.com/aboe026/gwent-oss/pull/70)) (Adam Boe)
+
 ## 0.29.1 - 2026-12-01
 
 ### Fixed

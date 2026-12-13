@@ -13,7 +13,6 @@ A list of things to be done in the future.
 Existing problems in the codebase that need to be fixed.
 
 - does "Scorch" show in discard pile? Didn't seem to in "Avenging units can be revived" e2e test.
-- make e2e tests smarter about switching turns on pass so don't need to explicitly set it
 
 - ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
 - fix occurrences for some cards to be correct
@@ -48,6 +47,8 @@ Existing problems in the codebase that need to be fixed.
 - "combats" and "effects" disappear from middle of deck editor after switching factions in chrome?
 - rename "undrawn" to "draw" (since its the draw pile?)
 - remove @gwent-oss/graphql-schema dependency from @gwent-oss/test-e2e once filters/sorting in schema
+- make e2e tests smarter about switching turns on pass so don't need to explicitly set it
+- add impact verification to all standalone effect and faction e2e tests
 - have node-client export class instead of function (attempted to but lost typings)
 - publish node-client as npm package
 - restrict/filter subscriptions to just active game?
