@@ -102,7 +102,7 @@ export default function GameRowUnit({
       }}
     >
       <UnitGameCard
-        deckUnit={{
+        gameUnit={{
           artStyle: gameUnitFragment.artStyle,
           unit: gameUnitFragment.unit,
         }}

@@ -45,6 +45,8 @@ Existing problems in the codebase that need to be fixed.
 - "combats" and "effects" disappear from middle of deck editor after switching factions in chrome?
 - rename "undrawn" to "draw" (since its the draw pile?)
 - remove @gwent-oss/graphql-schema dependency from @gwent-oss/test-e2e once filters/sorting in schema
+- make e2e tests smarter about switching turns on pass so don't need to explicitly set it
+- add impact verification to all standalone effect and faction e2e tests
 - have node-client export class instead of function (attempted to but lost typings)
 - publish node-client as npm package
 - restrict/filter subscriptions to just active game?
@@ -80,7 +82,9 @@ Existing problems in the codebase that need to be fixed.
   - seems to be browser specific due to autocomplete list taking autofocus
 - rename "redraw" mutation to "redrawUnit"? and "ready" to "readyGame"? Have mutation name convention by "verbNoun"? Or maybe "nounVerb"?
 - remove "renderXYZ" methods in favor of functional components always?
-- do not store yarn sdks in source?
+- refactor React code to use "useMemo" (better than "useEffect"?) with targeted dependency array for things that only change with prop/state changes
+  - increase performance by only performing calculations when things impacting those calcs change, and not on every re-render
+  - e.g. editing name when creating deck should not re-evaluate whether deck is valid, that should only happen when units added/removed
 - figure out why "deck-resolver fromArray" unit tests sometimes fail on units created dates off by a millisecond
 - stop subscription reconnect attempts if auth times out
   - show login dialog?

@@ -8,9 +8,11 @@ import {
   EffectKey,
   Faction,
   FactionKey,
+  FieldUnit,
   MoveReasonType,
   GameUnitOrigin,
   UnitStats,
+  WeatherUnit,
 } from '@gwent-oss/node-client'
 import Confirm from '../components/confirm'
 import DeckEditor from '../components/deck-editor'
@@ -855,7 +857,7 @@ export default class GamePage {
   }: {
     self: GamePlayerExpected
     opponent: GamePlayerExpected
-    hand?: string[] | DeckUnit[]
+    hand?: (string | DeckUnit | FieldUnit | WeatherUnit)[]
     redraws?: RedrawPair[]
     turnOrder?: string[] | boolean
     moves?: (HistoryMove | HistoryPass)[][]

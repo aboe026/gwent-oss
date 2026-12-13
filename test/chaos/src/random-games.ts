@@ -12,6 +12,7 @@ import createGwentOssClient, {
   GameStatus,
   GwentOssClient,
   User,
+  WeatherUnit,
 } from '@gwent-oss/node-client'
 import env from './env'
 import { getRandomItem, getRandomNumber, RandomizeDeckUnits, randomizeOrder, toTitleCase } from '@gwent-oss/utils'
@@ -319,7 +320,7 @@ async function playRound({
         rowsAvailableToModify.push(Combat.Siege)
       }
       let modifiersInHand = 0
-      const playableHand: DeckUnit[] = []
+      const playableHand: (DeckUnit | FieldUnit | WeatherUnit)[] = []
 
       const playerBattlefieldUnits: FieldUnit[] = []
       for (const row of [round?.close, round?.ranged, round?.siege]) {

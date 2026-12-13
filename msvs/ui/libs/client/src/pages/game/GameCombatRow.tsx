@@ -407,7 +407,7 @@ function GameRowUnit({
       }}
     >
       <UnitGameCard
-        deckUnit={{
+        gameUnit={{
           artStyle: fieldUnit.artStyle,
           unit: fieldUnit.unit,
         }}

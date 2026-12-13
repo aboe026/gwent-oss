@@ -5,6 +5,7 @@ import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/d
 import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
 import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
 import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability'
+import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability'
 import GameStore from '../../src/database/stores/game-store'
 import { GameUnitOrigin, MoveReasonType, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
@@ -46,6 +47,7 @@ describe('play-pass-implementation', () => {
         logPrefix,
         roundOver: true,
         monstersAbilityResponse: [],
+        skelligeAbilityResponse: [],
         summonAvengersResponse: [],
       })
     })
@@ -54,6 +56,16 @@ describe('play-pass-implementation', () => {
         logPrefix,
         roundOver: true,
         monstersAbilityResponse: [TestUtil.getDbUnit({})],
+        skelligeAbilityResponse: [],
+        summonAvengersResponse: [],
+      })
+    })
+    it('returns objects if no error and round over but game not over and single skellige ability response', async () => {
+      await testPlayPassImplementation({
+        logPrefix,
+        roundOver: true,
+        monstersAbilityResponse: [],
+        skelligeAbilityResponse: [TestUtil.getDbUnit({})],
         summonAvengersResponse: [],
       })
     })
@@ -62,14 +74,16 @@ describe('play-pass-implementation', () => {
         logPrefix,
         roundOver: true,
         monstersAbilityResponse: [],
+        skelligeAbilityResponse: [],
         summonAvengersResponse: [TestUtil.getDbUnit({})],
       })
     })
-    it('returns objects if no error and round over but game not over and monster ability and summon avenger response', async () => {
+    it('returns objects if no error and round over but game not over and monster ability and skellige ability and summon avenger response', async () => {
       await testPlayPassImplementation({
         logPrefix,
         roundOver: true,
         monstersAbilityResponse: [TestUtil.getDbUnit({})],
+        skelligeAbilityResponse: [TestUtil.getDbUnit({})],
         summonAvengersResponse: [TestUtil.getDbUnit({})],
       })
     })
@@ -138,6 +152,7 @@ async function testPlayPassImplementation({
   gameOver = false,
   updatedGameEmpty,
   monstersAbilityResponse,
+  skelligeAbilityResponse,
   summonAvengersResponse,
   error,
   errorCalls = [],
@@ -147,6 +162,7 @@ async function testPlayPassImplementation({
   gameOver?: boolean
   updatedGameEmpty?: boolean
   monstersAbilityResponse?: UnitDbObject[]
+  skelligeAbilityResponse?: UnitDbObject[]
   summonAvengersResponse?: UnitDbObject[]
   error?: Error
   errorCalls?: string[][]
@@ -176,6 +192,10 @@ async function testPlayPassImplementation({
   const monstersAbilitySpy = jest.spyOn(FactionMonstersAbility, 'attemptAbility')
   if (monstersAbilityResponse) {
     monstersAbilitySpy.mockResolvedValue(monstersAbilityResponse)
+  }
+  const skelligeAbilitySpy = jest.spyOn(FactionSkelligeAbility, 'attemptAbility')
+  if (skelligeAbilityResponse) {
+    skelligeAbilitySpy.mockResolvedValue(skelligeAbilityResponse)
   }
   const northernRealmsAbilitySpy = jest.spyOn(FactionNorthernRealmsAbility, 'attemptAbility').mockResolvedValue()
   const summonAvengersSpy = jest.spyOn(PlayPassImplementation as any, 'summonAvengers')
@@ -305,6 +325,18 @@ async function testPlayPassImplementation({
         ]
       : []
   )
+  expect(skelligeAbilitySpy.mock.calls).toEqual(
+    skelligeAbilityResponse
+      ? [
+          [
+            {
+              game,
+              logPrefix,
+            },
+          ],
+        ]
+      : []
+  )
   expect(northernRealmsAbilitySpy.mock.calls).toEqual(
     roundOver && !gameOver
       ? [
@@ -330,7 +362,11 @@ async function testPlayPassImplementation({
         ]
       : []
   )
-  const newUnits = [...(monstersAbilityResponse || []), ...(summonAvengersResponse || [])]
+  const newUnits = [
+    ...(monstersAbilityResponse || []),
+    ...(skelligeAbilityResponse || []),
+    ...(summonAvengersResponse || []),
+  ]
   expect(calculateEffectiveStrengthsSpy.mock.calls).toEqual(
     newUnits.length > 0
       ? [

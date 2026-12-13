@@ -10,6 +10,7 @@ import {
   DeckUnitFragmentDoc,
   EffectKey,
   FieldUnitEffectFragmentDoc,
+  FieldUnitFragment,
   FragmentType,
   GameDeckDocument,
   GameDeckFragmentDoc,
@@ -36,6 +37,7 @@ import {
   UnitFragmentDoc,
   useFragment,
   User,
+  WeatherUnitFragment,
 } from '@gwent-oss/graphql-schema/apollo-typings'
 import addToCacheList from '../../util/add-to-cache-list'
 import Centered from '../../components/Centered'
@@ -256,7 +258,7 @@ export default function GamePage() {
               let newHand = [...previous.gameDeck.hand]
               const newDiscard = [...previous.gameDeck.discard]
               let newUndrawn = [...previous.gameDeck.undrawn]
-              let unitDeployed: DeckUnitFragment | undefined = undefined
+              let unitDeployed: DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment | undefined = undefined
               // ensure unit just played removed from hand (or discard if being revived)
               const handUnitIndex = previous.gameDeck.hand.findIndex((deckUnit) => {
                 return deckUnit.unit.id === variables?.unit
@@ -524,7 +526,7 @@ function ExistingGame({
     ) || []
   const discardedUnitIds =
     useFragment(GameDeckFragmentDoc, gameDeckProps.deck)?.discard.map(
-      (discardedUnit) => useFragment(UnitFragmentDoc, useFragment(DeckUnitFragmentDoc, discardedUnit).unit).id
+      (discardedUnit) => getUnitFromGameUnit(useFragment(GameUnitFragmentDoc, discardedUnit))?.id
     ) || []
   const selectedCardInHand = !!(
     self &&

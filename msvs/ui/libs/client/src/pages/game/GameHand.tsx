@@ -8,14 +8,18 @@ import {
   DeckUnitFragment,
   DeckUnitFragmentDoc,
   EffectKey,
+  FieldUnitFragment,
   GameDeckFragmentDoc,
   GamePlayerFragment,
   GameStatus,
+  GameUnitFragmentDoc,
   FragmentType,
   UnitEffectFragmentDoc,
   UnitFragmentDoc,
   useFragment,
+  WeatherUnitFragment,
 } from '@gwent-oss/graphql-schema/apollo-typings'
+import { convertGameUnit } from '../../util/game-unit-util'
 import {
   FILTERS,
   FILTER_FIELD,
@@ -71,13 +75,14 @@ export default function GameHand({
   const [sortField, setSortField] = useState<SORT_FIELD>(SORT_FIELD.Strength)
   const [sortOrder, setSortOrder] = useState<SORT_ORDER>(SORT_ORDER.Asc)
   const gameDeck = useFragment(GameDeckFragmentDoc, gameDeckFragment)
-  const deckCards =
-    deckCardsViewing === GameDeckCardType.Hand
-      ? gameDeck?.hand
-      : deckCardsViewing === GameDeckCardType.Lost
-        ? gameDeck?.discard
-        : gameDeck?.undrawn
-  const cards = useFragment(DeckUnitFragmentDoc, deckCards)
+  let cards: (DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment)[] | undefined = undefined
+  if (deckCardsViewing === GameDeckCardType.Hand && gameDeck?.hand) {
+    cards = useFragment(DeckUnitFragmentDoc, gameDeck.hand)
+  } else if (deckCardsViewing === GameDeckCardType.Lost && gameDeck?.discard) {
+    cards = useFragment(GameUnitFragmentDoc, gameDeck.discard).map((gameUnit) => convertGameUnit(gameUnit))
+  } else if (deckCardsViewing === GameDeckCardType.Draw && gameDeck?.undrawn) {
+    cards = useFragment(DeckUnitFragmentDoc, gameDeck.undrawn)
+  }
   const filtersActive = filterFieldsSelected.length + (filterName ? 1 : 0)
   const shouldReverseFields = filterFieldsReversed && filtersActive > 0
   const filteredCards = (cards || []).filter((card) =>
@@ -233,10 +238,10 @@ export default function GameHand({
               </button>
             </Centered>
           ) : (
-            sortedUnits.map((deckUnit, index) => (
+            sortedUnits.map((gameUnit, index) => (
               <GameHandUnit
                 cardSelected={cardSelected}
-                deckUnit={deckUnit}
+                gameUnit={gameUnit}
                 gameStatus={gameStatus}
                 playUnitLoading={playUnitLoading}
                 redrawsLeft={redrawsLeft}
@@ -291,7 +296,7 @@ export default function GameHand({
  */
 function GameHandUnit({
   cardSelected,
-  deckUnit,
+  gameUnit,
   gameStatus,
   isTurn,
   index,
@@ -304,7 +309,7 @@ function GameHandUnit({
   sortedUnits,
 }: {
   cardSelected: UnitForPlayer | undefined
-  deckUnit: DeckUnitFragment
+  gameUnit: DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment
   gameStatus: GameStatus
   isTurn: boolean
   index: number
@@ -314,9 +319,9 @@ function GameHandUnit({
   self: GamePlayerFragment
   setCardSelected: Dispatch<SetStateAction<UnitForPlayer | undefined>>
   setFullUnits: Dispatch<SetStateAction<FullUnitCards | undefined>>
-  sortedUnits: DeckUnitFragment[]
+  sortedUnits: (DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment)[]
 }) {
-  const unit = useFragment(UnitFragmentDoc, deckUnit.unit)
+  const unit = useFragment(UnitFragmentDoc, gameUnit.unit)
   const cardSelectedUnit = useFragment(UnitFragmentDoc, cardSelected?.unitFragment.unit)
   const selected = cardSelectedUnit?.id === unit.id && cardSelected?.playerName === self.user.name
   const notSelected = cardSelectedUnit?.id && !selected && selectedCardInHand
@@ -346,7 +351,7 @@ function GameHandUnit({
             selected
               ? undefined
               : {
-                  unitFragment: deckUnit,
+                  unitFragment: gameUnit,
                   playerName: self.user.name,
                 }
           )
@@ -355,7 +360,7 @@ function GameHandUnit({
     >
       <UnitGameCard
         cursor={cursor}
-        deckUnit={deckUnit}
+        gameUnit={gameUnit}
         selected={selected}
         dotted={dotted}
         dottedTitle={dottedTitle}
@@ -371,7 +376,7 @@ function GameHandUnit({
             }),
           })
           setCardSelected({
-            unitFragment: deckUnit,
+            unitFragment: gameUnit,
             playerName: self.user.name,
           })
         }}
@@ -397,7 +402,7 @@ function isFilteredIn({
   name,
   reverse,
 }: {
-  deckUnit: DeckUnitFragment
+  deckUnit: DeckUnitFragment | FieldUnitFragment | WeatherUnitFragment
   fieldsSelected: FILTER_FIELD[]
   name: string
   reverse?: boolean

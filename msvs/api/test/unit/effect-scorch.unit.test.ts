@@ -14,6 +14,7 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import deepClone from '../util/deep-clone'
+import { GameUnitType } from '@gwent-oss/graphql-schema'
 import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
 import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
 import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids'
@@ -609,7 +610,7 @@ describe('effect-scorch', () => {
               ...origGame.players[0],
               deck: {
                 ...origGame.players[0].deck,
-                discard: [newDeckUnit],
+                discard: [TestUtil.convertToDbGameUnit(newDeckUnit, GameUnitType.Deck)],
               },
             },
             origGame.players[1],
@@ -852,11 +853,7 @@ describe('effect-scorch', () => {
           ...origPlayer,
           deck: {
             ...origPlayer.deck,
-            discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch.unit,
-              }),
-            ],
+            discard: [TestUtil.convertToDbGameUnit(fieldUnitToScorch)],
           },
         },
         expected: [
@@ -898,11 +895,7 @@ describe('effect-scorch', () => {
           ...origPlayer,
           deck: {
             ...origPlayer.deck,
-            discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch.unit,
-              }),
-            ],
+            discard: [TestUtil.convertToDbGameUnit(fieldUnitToScorch)],
           },
         },
         expected: [
@@ -944,11 +937,7 @@ describe('effect-scorch', () => {
           ...origPlayer,
           deck: {
             ...origPlayer.deck,
-            discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch.unit,
-              }),
-            ],
+            discard: [TestUtil.convertToDbGameUnit(fieldUnitToScorch)],
           },
         },
         expected: [
@@ -995,12 +984,8 @@ describe('effect-scorch', () => {
           deck: {
             ...origPlayer.deck,
             discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch1.unit,
-              }),
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch2.unit,
-              }),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch1),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch2),
             ],
           },
         },
@@ -1057,12 +1042,8 @@ describe('effect-scorch', () => {
           deck: {
             ...origPlayer.deck,
             discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch1.unit,
-              }),
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch2.unit,
-              }),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch1),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch2),
             ],
           },
         },
@@ -1119,12 +1100,8 @@ describe('effect-scorch', () => {
           deck: {
             ...origPlayer.deck,
             discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch1.unit,
-              }),
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch2.unit,
-              }),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch1),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch2),
             ],
           },
         },
@@ -1191,15 +1168,9 @@ describe('effect-scorch', () => {
           deck: {
             ...origPlayer.deck,
             discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch1.unit,
-              }),
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch2.unit,
-              }),
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch3.unit,
-              }),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch1),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch2),
+              TestUtil.convertToDbGameUnit(fieldUnitToScorch3),
             ],
           },
         },
@@ -1256,11 +1227,7 @@ describe('effect-scorch', () => {
           ...origPlayer,
           deck: {
             ...origPlayer.deck,
-            discard: [
-              TestUtil.getDbDeckUnit({
-                id: fieldUnitToScorch.unit,
-              }),
-            ],
+            discard: [TestUtil.convertToDbGameUnit(fieldUnitToScorch)],
           },
         },
         expected: [

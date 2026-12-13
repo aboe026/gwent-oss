@@ -682,7 +682,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -1094,8 +1094,8 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({}),
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({}),
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -1517,7 +1517,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -1914,7 +1914,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -2326,8 +2326,8 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({}),
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({}),
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -2749,7 +2749,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -3146,7 +3146,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -3558,8 +3558,8 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({}),
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({}),
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -3981,7 +3981,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -4364,7 +4364,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -4617,8 +4617,8 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({}),
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({}),
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],
@@ -4864,7 +4864,7 @@ describe('battlefield-updates', () => {
           const self = TestUtil.getDbGamePlayer({
             deck: TestUtil.getDbGameDeck({
               discard: [
-                TestUtil.getDbDeckUnit({
+                TestUtil.getDbGameUnit({
                   id: newDeckUnit.unit,
                 }),
               ],

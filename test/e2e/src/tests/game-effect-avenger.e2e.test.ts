@@ -529,39 +529,48 @@ test('Single avenger for opponent summoned after round ends', async (t) => {
 
 test('Multiple avengers for self summoned after round ends', async (t) => {
   const unitName1 = 'Cow'
-  const unitName2 = 'Kambi'
-  const unitName3 = 'Bovine Defense Force'
-  const unitName4 = 'Hemdall'
+  const unitName2 = 'Dennis Cranmer'
+  const unitName3 = 'Kambi'
+  const unitName4 = 'Bovine Defense Force'
+  const unitName5 = 'Hemdall'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
       faction: FactionKey.Skellige,
-      handUnitNames: [unitName1, unitName2],
+      handUnitNames: [unitName1, unitName3],
+    },
+    opponent: {
+      faction: FactionKey.ScoiaTael,
+      handUnitNames: [unitName2],
     },
   })
   await gameManager.deploy({
     unitName: unitName1,
     combat: Combat.Ranged,
   })
-  await gameManager.pass({})
   await gameManager.deploy({
     unitName: unitName2,
+  })
+  await gameManager.deploy({
+    unitName: unitName3,
     combat: Combat.Close,
   })
+  await gameManager.pass({})
   await gameManager.initialize({})
 
   await gameManager.pass({
+    switchTurnsWith: gameManager.opponent.gamePlayer,
     avenging: [
       {
         effectiveStrength: 11,
-        name: unitName4,
+        name: unitName5,
         newUnitPlayer: gameManager.self.gamePlayer,
         row: Combat.Close,
         turn: gameManager.self.gamePlayer,
       },
       {
         effectiveStrength: 8,
-        name: unitName3,
+        name: unitName4,
         newUnitPlayer: gameManager.self.gamePlayer,
         row: Combat.Close,
         turn: gameManager.self.gamePlayer,
@@ -570,12 +579,12 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
   })
   await GamePage.toggleImpacts({
     round: gameManager.round,
-    unitName: unitName3,
+    unitName: unitName4,
     userName: gameManager.self.gamePlayer.name,
   })
   await GamePage.toggleImpacts({
     round: gameManager.round,
-    unitName: unitName4,
+    unitName: unitName5,
     userName: gameManager.self.gamePlayer.name,
   })
   await GamePage.verifyImpacts({
@@ -583,7 +592,7 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
       {
         effectKey: EffectKey.Avenger,
         round: gameManager.round,
-        unitName: unitName3,
+        unitName: unitName4,
         userName: gameManager.self.gamePlayer.name,
         impacts: [
           {
@@ -595,11 +604,11 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
       {
         effectKey: EffectKey.Avenger,
         round: gameManager.round,
-        unitName: unitName4,
+        unitName: unitName5,
         userName: gameManager.self.gamePlayer.name,
         impacts: [
           {
-            unitName: unitName2,
+            unitName: unitName3,
             username: gameManager.self.gamePlayer.name,
           },
         ],
@@ -609,7 +618,7 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
   await GamePage.selectImpactCard({
     move: {
       round: gameManager.round,
-      unitName: unitName3,
+      unitName: unitName4,
       userName: gameManager.self.gamePlayer.name,
     },
     impact: {
@@ -629,7 +638,7 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
       {
         effectKey: EffectKey.Avenger,
         round: gameManager.round,
-        unitName: unitName3,
+        unitName: unitName4,
         userName: gameManager.self.gamePlayer.name,
         impacts: [
           {
@@ -644,11 +653,11 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
   await GamePage.selectImpactCard({
     move: {
       round: gameManager.round,
-      unitName: unitName4,
+      unitName: unitName5,
       userName: gameManager.self.gamePlayer.name,
     },
     impact: {
-      unitName: unitName2,
+      unitName: unitName3,
       userName: gameManager.self.gamePlayer.name,
     },
   })
@@ -657,47 +666,24 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
       playerName: gameManager.self.gamePlayer.name,
       round: gameManager.round - 1,
       row: Combat.Close,
-      unitName: unitName2,
+      unitName: unitName3,
       dotted: true,
     },
     impacts: [
       {
         effectKey: EffectKey.Avenger,
         round: gameManager.round,
-        unitName: unitName4,
+        unitName: unitName5,
         userName: gameManager.self.gamePlayer.name,
         impacts: [
           {
-            unitName: unitName2,
+            unitName: unitName3,
             username: gameManager.self.gamePlayer.name,
             dotted: true,
           },
         ],
       },
     ],
-  })
-  await GamePage.selectHistoryUnit({
-    playerName: gameManager.self.gamePlayer.name,
-    round: gameManager.round,
-    row: Combat.Close,
-    unitName: unitName3,
-    targetUser: gameManager.self.gamePlayer.name,
-    reason: MoveReasonType.Summon,
-  })
-  await gameManager.verify({
-    highlightedHistory: {
-      playerName: gameManager.self.gamePlayer.name,
-      round: gameManager.round,
-      row: Combat.Close,
-      unitName: unitName3,
-      targetUser: gameManager.self.gamePlayer.name,
-      reason: MoveReasonType.Summon,
-    },
-    highlightedBattlefieldCard: {
-      row: Combat.Close,
-      unitName: unitName3,
-      userName: gameManager.self.gamePlayer.name,
-    },
   })
   await GamePage.selectHistoryUnit({
     playerName: gameManager.self.gamePlayer.name,
@@ -722,13 +708,37 @@ test('Multiple avengers for self summoned after round ends', async (t) => {
       userName: gameManager.self.gamePlayer.name,
     },
   })
+  await GamePage.selectHistoryUnit({
+    playerName: gameManager.self.gamePlayer.name,
+    round: gameManager.round,
+    row: Combat.Close,
+    unitName: unitName5,
+    targetUser: gameManager.self.gamePlayer.name,
+    reason: MoveReasonType.Summon,
+  })
+  await gameManager.verify({
+    highlightedHistory: {
+      playerName: gameManager.self.gamePlayer.name,
+      round: gameManager.round,
+      row: Combat.Close,
+      unitName: unitName5,
+      targetUser: gameManager.self.gamePlayer.name,
+      reason: MoveReasonType.Summon,
+    },
+    highlightedBattlefieldCard: {
+      row: Combat.Close,
+      unitName: unitName5,
+      userName: gameManager.self.gamePlayer.name,
+    },
+  })
 })
 
 test('Multiple avengers for self and opponent summoned after round ends', async (t) => {
   const unitName1 = 'Cow'
   const unitName2 = 'Kambi'
-  const unitName3 = 'Bovine Defense Force'
-  const unitName4 = 'Hemdall'
+  const unitName3 = 'Blueboy Lugos'
+  const unitName4 = 'Bovine Defense Force'
+  const unitName5 = 'Hemdall'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
@@ -737,7 +747,7 @@ test('Multiple avengers for self and opponent summoned after round ends', async 
     },
     opponent: {
       faction: FactionKey.Skellige,
-      handUnitNames: [unitName1, unitName2],
+      handUnitNames: [unitName1, unitName2, unitName3],
     },
   })
   await gameManager.deploy({
@@ -757,6 +767,9 @@ test('Multiple avengers for self and opponent summoned after round ends', async 
     combat: Combat.Close,
   })
   await gameManager.pass({})
+  await gameManager.deploy({
+    unitName: unitName3,
+  })
   await gameManager.initialize({})
 
   await gameManager.pass({
@@ -764,28 +777,28 @@ test('Multiple avengers for self and opponent summoned after round ends', async 
     avenging: [
       {
         effectiveStrength: 11,
-        name: unitName4,
+        name: unitName5,
         newUnitPlayer: gameManager.self.gamePlayer,
         row: Combat.Close,
         turn: gameManager.opponent.gamePlayer,
       },
       {
         effectiveStrength: 11,
-        name: unitName4,
+        name: unitName5,
         newUnitPlayer: gameManager.opponent.gamePlayer,
         row: Combat.Close,
         turn: gameManager.opponent.gamePlayer,
       },
       {
         effectiveStrength: 8,
-        name: unitName3,
+        name: unitName4,
         newUnitPlayer: gameManager.self.gamePlayer,
         row: Combat.Close,
         turn: gameManager.opponent.gamePlayer,
       },
       {
         effectiveStrength: 8,
-        name: unitName3,
+        name: unitName4,
         newUnitPlayer: gameManager.opponent.gamePlayer,
         row: Combat.Close,
         turn: gameManager.opponent.gamePlayer,

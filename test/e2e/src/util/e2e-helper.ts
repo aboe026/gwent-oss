@@ -6,10 +6,13 @@ import {
   DeckUnit,
   EffectKey,
   FactionKey,
+  FieldUnit,
   GameDeck,
+  GameUnit,
   MoveReasonType,
   GameUnitOrigin,
   User,
+  WeatherUnit,
 } from '@gwent-oss/node-client'
 import { CombatRow, CombatUnit, GamePlayerExpected, HistoryMove, HistoryPass } from '../page-objects/game-page'
 import LoginPage from '../page-objects/login-page'
@@ -428,7 +431,7 @@ export class E2eHelper {
     impacts,
   }: {
     player: GamePlayerExpected
-    newDeckUnit: DeckUnit
+    newDeckUnit: DeckUnit | FieldUnit | WeatherUnit
     effectiveStrength?: number
     row?: Combat
     hero?: boolean
@@ -826,6 +829,18 @@ export class E2eHelper {
     }
     for (const loser of losers) {
       loser.losses = (loser.losses || 0) + 1
+    }
+  }
+
+  static unwindGameUnit(gameUnit: GameUnit): DeckUnit | FieldUnit | WeatherUnit {
+    if (gameUnit.__typename === 'DeckUnit') {
+      return gameUnit as DeckUnit
+    } else if (gameUnit.__typename === 'FieldUnit') {
+      return gameUnit as FieldUnit
+    } else if (gameUnit.__typename === 'WeatherUnit') {
+      return gameUnit as WeatherUnit
+    } else {
+      throw Error(`Could not determine type of GameUnit: "${JSON.stringify(gameUnit)}"`)
     }
   }
 }

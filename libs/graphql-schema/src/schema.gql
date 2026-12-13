@@ -203,7 +203,7 @@ type GameConfig {
 
 type GameDeck @entity {
   "The units which have been sent to the graveyard"
-  discard: [DeckUnit!]! @column(overrideType: "Array<DeckUnitDbObject>")
+  discard: [GameUnit!]! @column(overrideType: "Array<GameUnitDbObject>")
   "A snapshot of the user deck when it was selected for the game"
   from: Deck @column(overrideType: "DeckDbObject")
   "The currently playable units"

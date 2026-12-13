@@ -186,7 +186,10 @@ export default class ApiClient {
         `Could not find instance "${instance}" of unit "${name}" in combat "${combat}" for game "${gameId}" for user "${playerName}"`
       )
     }
-    return fieldUnit
+    return {
+      ...fieldUnit,
+      __typename: 'FieldUnit',
+    }
   }
 
   async addDeck({ faction, leaderName, name, unitNames }: AddDeckInput): Promise<Deck> {

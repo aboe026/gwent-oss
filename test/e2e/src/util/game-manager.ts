@@ -22,6 +22,7 @@ import {
   GameUnit,
   GameUnitOrigin,
   MoveReasonType,
+  WeatherUnit,
 } from '@gwent-oss/node-client'
 import E2eUtil from './e2e-util'
 import { ensureUnitsInHand, setTurnOrder } from '@gwent-oss/test-utils'
@@ -36,6 +37,7 @@ import GamePage, {
   HistoryPass,
   RoundScores,
 } from '../page-objects/game-page'
+import { GameUnitType } from '@gwent-oss/graphql-schema'
 import LoginPage from '../page-objects/login-page'
 import { PlayerTurn } from '../components/game-player-info'
 import { RedrawPair } from '../components/redraw-units'
@@ -153,7 +155,7 @@ export class GameManager {
     weather?: boolean
     verify?: boolean
     deckPartSelected?: GameUnitOrigin
-  }): Promise<DeckUnit> {
+  }): Promise<DeckUnit | FieldUnit | WeatherUnit> {
     const isSelfTurn = this.self.gamePlayer.turn === PlayerTurn.Current
     const currentPlayer = isSelfTurn ? this.self : this.opponent
     const otherPlayer = isSelfTurn ? this.opponent : this.self
@@ -170,24 +172,39 @@ export class GameManager {
       if (!deckUnit) {
         throw Error(`Could not find unit "Scorch" in hand.`)
       }
-      currentPlayer.deck.discard.push(deckUnit)
+      currentPlayer.deck.discard.push({
+        ...deckUnit,
+        __typename: 'DeckUnit',
+      })
     }
     if (scorching) {
       for (const scorchee of scorching) {
-        let scorchedUnit: DeckUnit
+        let scorchedUnit: DeckUnit | FieldUnit | WeatherUnit
         if (scorchee.name === unitName && scorchee.player.name === currentPlayer.gamePlayer.name) {
-          scorchedUnit = unitToMove
+          if (combat) {
+            scorchedUnit = {
+              ...unitToMove,
+              row: combat,
+              __typename: 'FieldUnit',
+            }
+          } else if (weather) {
+            scorchedUnit = {
+              ...unitToMove,
+              __typename: 'WeatherUnit',
+            }
+          } else {
+            scorchedUnit = {
+              ...unitToMove,
+              __typename: 'DeckUnit',
+            }
+          }
         } else {
-          const scorchedFieldUnit = await currentPlayer.client.getFieldUnit({
+          scorchedUnit = await currentPlayer.client.getFieldUnit({
             gameId: this.gameId,
             combat: scorchee.row,
             name: scorchee.name,
             playerName: scorchee.player.name,
           })
-          scorchedUnit = {
-            artStyle: scorchedFieldUnit.artStyle,
-            unit: scorchedFieldUnit.unit,
-          }
         }
         const gameDeck = scorchee.player.name === this.self.gamePlayer.name ? this.self.deck : this.opponent.deck
         gameDeck.discard.push(scorchedUnit)
@@ -278,9 +295,11 @@ export class GameManager {
       }
     }
     if (this.shouldVerify || verify) {
-      let hand = this.self.deck.hand
+      let hand: (DeckUnit | FieldUnit | WeatherUnit)[] = this.self.deck.hand
       if (medicing === true) {
-        hand = this.self.deck.discard.filter((deckUnit) => !deckUnit.unit.hero && !deckUnit.unit.special)
+        hand = this.self.deck.discard
+          .filter((discard) => !discard.unit.hero && !discard.unit.special)
+          .map((discard) => E2eHelper.unwindGameUnit(discard))
       } else if (deckPartSelected === GameUnitOrigin.Discard) {
         hand = this.self.deck.discard
       } else if (deckPartSelected === GameUnitOrigin.Undrawn) {
@@ -295,7 +314,7 @@ export class GameManager {
         deckPartSelected: deckPartSelected ? deckPartSelected : medicing ? GameUnitOrigin.Discard : GameUnitOrigin.Hand,
       })
     }
-    return unitToMove
+    return revivedBy ? E2eHelper.unwindGameUnit(unitToMove) : unitToMove
   }
 
   async pass({
@@ -328,10 +347,10 @@ export class GameManager {
     })
 
     if (this.self.gamePlayer.passed && this.opponent.gamePlayer.passed) {
-      await this.moveFieldUnitsToDiscard({
+      await this.moveBattlefieldUnitsToDiscard({
         player: this.self,
       })
-      await this.moveFieldUnitsToDiscard({
+      await this.moveBattlefieldUnitsToDiscard({
         player: this.opponent,
       })
     }
@@ -476,7 +495,7 @@ export class GameManager {
             const newDeck = await factionPlayer.client.getGameDeck(this.gameId)
             if (newDeck.hand.length !== previousHands.length + factionAbility.impacts) {
               throw Error(
-                `New deck has "${newDeck.hand.length}" units in hand when "${previousHands.length - factionAbility.impacts}" expected`
+                `New deck has "${newDeck.hand.length}" units in hand when "${previousHands.length + factionAbility.impacts}" expected`
               )
             }
             if (newDeck.undrawn.length !== previousUndrawns.length - factionAbility.impacts) {
@@ -506,6 +525,52 @@ export class GameManager {
                 number: factionAbility.impacts,
               },
               origin: GameUnitOrigin.Undrawn,
+            })
+          } else if (factionAbility.key === FactionKey.Skellige) {
+            factionAbility.gamePlayer.discard = (factionAbility.gamePlayer.discard || 0) - factionAbility.impacts
+            const factionPlayer =
+              factionAbility.gamePlayer.name === currentPlayer.gamePlayer.name ? currentPlayer : otherPlayer
+            const previousDiscards = factionPlayer.deck.discard
+            const newDeck = await factionPlayer.client.getGameDeck(this.gameId)
+            if (newDeck.discard.length !== previousDiscards.length - factionAbility.impacts) {
+              throw Error(
+                `New deck has "${newDeck.discard.length}" units in discard when "${previousDiscards.length - factionAbility.impacts}" expected`
+              )
+            }
+            if (newDeck.discard.length !== previousDiscards.length - factionAbility.impacts) {
+              throw Error(
+                `New deck has "${newDeck.discard.length}" units in discard when "${previousDiscards.length - factionAbility.impacts}" expected`
+              )
+            }
+            const discardsRevived = previousDiscards.filter(
+              (previousDiscard) => !newDeck.discard.some((discard) => discard.unit.id === previousDiscard.unit.id)
+            )
+            if (discardsRevived.length !== factionAbility.impacts) {
+              throw Error(`Expected "${factionAbility.impacts}" discards revived but found "${discardsRevived.length}"`)
+            }
+            factionPlayer.deck.discard = newDeck.discard
+            for (const discardRevived of discardsRevived) {
+              if (discardRevived.__typename === 'FieldUnit') {
+                E2eHelper.addUnitToGamePlayer({
+                  player: factionPlayer.gamePlayer,
+                  row: discardRevived.row,
+                  unitName: discardRevived.unit.name,
+                  strength: discardRevived.unit.strength || 0,
+                })
+              } else {
+                throw Error(
+                  `Invalid discard "${discardRevived.unit.name}", type "${discardRevived.__typename}" not required "${GameUnitType.Field}"`
+                )
+              }
+            }
+
+            this.moves[this.moves.length - 1].push({
+              userName: factionAbility.gamePlayer.name,
+              unitName: 'Skellige',
+              impacts: {
+                factionKey: FactionKey.Skellige,
+                number: factionAbility.impacts,
+              },
             })
           }
         }
@@ -549,9 +614,9 @@ export class GameManager {
     }
 
     if (this.shouldVerify || verify) {
-      let hand = this.self.deck.hand
+      let hand: (DeckUnit | FieldUnit | WeatherUnit)[] = this.self.deck.hand
       if (deckPartSelected === GameUnitOrigin.Discard) {
-        hand = this.self.deck.discard
+        hand = this.self.deck.discard.map((discard) => E2eHelper.unwindGameUnit(discard))
       } else if (deckPartSelected === GameUnitOrigin.Undrawn) {
         hand = this.self.deck.undrawn
       }
@@ -568,62 +633,59 @@ export class GameManager {
     }
   }
 
-  private async moveFieldUnitsToDiscard({ player }: { player: GameManagerPlayer }) {
+  private async moveBattlefieldUnitsToDiscard({ player }: { player: GameManagerPlayer }) {
     const closeUnits = player.gamePlayer.close?.units || []
     const rangedUnits = player.gamePlayer.ranged?.units || []
     const siegeUnits = player.gamePlayer.siege?.units || []
+    const weatherUnitNames = player.gamePlayer.weathering || []
     const gameUnits = await player.client.getGameUnits({
       gameId: this.gameId,
       playerId: (await player.client.currentUser()).id,
     })
     for (const unit of closeUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Close,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
-      player.deck.discard.push({
-        artStyle: gameUnit.artStyle,
-        unit: gameUnit.unit,
-      })
-      gameUnits.splice(index, 1)
+      const gameUnit = gameUnits.splice(index, 1)[0]
+      player.deck.discard.push(gameUnit)
     }
     for (const unit of rangedUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Ranged,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
-      player.deck.discard.push({
-        artStyle: gameUnit.artStyle,
-        unit: gameUnit.unit,
-      })
-      gameUnits.splice(index, 1)
+      const gameUnit = gameUnits.splice(index, 1)[0]
+      player.deck.discard.push(gameUnit)
     }
     for (const unit of siegeUnits) {
-      const index = this.getFieldUnitIndex({
+      const index = this.getGameUnitIndex({
         name: unit.name,
         combat: Combat.Siege,
         gameUnits,
       })
-      const gameUnit = gameUnits[index]
-      player.deck.discard.push({
-        artStyle: gameUnit.artStyle,
-        unit: gameUnit.unit,
+      const gameUnit = gameUnits.splice(index, 1)[0]
+      player.deck.discard.push(gameUnit)
+    }
+    for (const weatherUnitName of weatherUnitNames) {
+      const index = this.getGameUnitIndex({
+        name: weatherUnitName,
+        gameUnits,
       })
-      gameUnits.splice(index, 1)
+      const gameUnit = gameUnits.splice(index, 1)[0]
+      player.deck.discard.push(gameUnit)
     }
   }
 
-  private getFieldUnitIndex({
+  private getGameUnitIndex({
     name,
     combat,
     gameUnits,
   }: {
     name: string
-    combat: Combat
+    combat?: Combat
     gameUnits: GameUnit[]
   }): number {
     const index = gameUnits.findIndex((gameUnit) => {
@@ -633,11 +695,13 @@ export class GameManager {
           if (fieldUnit.row === combat) {
             return true
           }
+        } else {
+          return true
         }
       }
     })
     if (index < 0) {
-      throw Error(`Could not find GameUnit for "${toTitleCase(combat)}" unit "${name}"`)
+      throw Error(`Could not find GameUnit for unit "${name}"${combat ? ` in ${toTitleCase(combat)} combat` : ''}`)
     }
     return index
   }
@@ -658,13 +722,13 @@ export class GameManager {
     redraws?: RedrawPair[]
     turnOrder?: string[] | boolean
   }) {
-    let deckPart: DeckUnit[]
+    let deckPart: (DeckUnit | FieldUnit | WeatherUnit)[]
     if (deckPartSelected === GameUnitOrigin.Hand) {
       deckPart = this.self.deck.hand
     } else if (deckPartSelected === GameUnitOrigin.Undrawn) {
       deckPart = this.self.deck.undrawn
     } else if (deckPartSelected === GameUnitOrigin.Discard) {
-      deckPart = this.self.deck.discard
+      deckPart = this.self.deck.discard.map((discard) => E2eHelper.unwindGameUnit(discard))
     } else {
       throw Error(
         `Invalid deckPartShown "${deckPartSelected}", must be one of "${JSON.stringify([GameUnitOrigin.Discard, GameUnitOrigin.Hand, GameUnitOrigin.Undrawn])}"`
