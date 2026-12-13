@@ -40,7 +40,7 @@
     "test-e2e": "cd test/e2e && yarn start",
     "test-func": "yarn g:jest --test-type=func --runInBand --setupFilesAfterEnv=./msvs/api/test/func/util/setup.ts",
     "test-unit": "yarn g:jest --test-type=unit",
-    "upgrade-dependencies": "cd libs/upgrade-dependencies && yarn start $PROJECT_CWD",
+    "upgrade-dependencies": "cd libs/upgrade-dependencies && yarn upgrade $PROJECT_CWD",
     "watch": "yarn workspaces foreach --worktree --parallel --interlaced --jobs unlimited run watch"
   },
   "devDependencies": {

@@ -10,7 +10,7 @@
     "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
-    "start": "yarn g:ts-node src/upgrade-dependencies.ts",
+    "upgrade": "yarn g:ts-node src/upgrade-dependencies.ts",
     "watch": "yarn g:tsc --watch"
   },
   "dependencies": {
