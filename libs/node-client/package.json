@@ -24,7 +24,7 @@
     "@gwent-oss/utils": "workspace:*",
     "graphql": "16.14.2",
     "graphql-request": "6.1.0",
-    "graphql-tag": "2.12.7"
+    "graphql-tag": "2.13.0"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "6.3.0",

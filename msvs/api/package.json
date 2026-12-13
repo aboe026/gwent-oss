@@ -21,7 +21,7 @@
     "watch-tsc": "yarn build --watch"
   },
   "dependencies": {
-    "@apollo/server": "5.5.2",
+    "@apollo/server": "5.5.4",
     "@as-integrations/express5": "1.1.2",
     "@graphql-tools/schema": "11.0.10",
     "@gwent-oss/constants": "workspace:*",
@@ -41,11 +41,11 @@
     "express-session": "1.19.0",
     "graphql": "16.14.2",
     "graphql-subscriptions": "3.1.0",
-    "graphql-ws": "6.4.3",
+    "graphql-ws": "6.5.0",
     "log4js": "6.9.1",
     "mongodb": "7.5.0",
     "semver": "7.8.6",
-    "ws": "8.23.1"
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "@gwent-oss/test-utils": "workspace:*",
