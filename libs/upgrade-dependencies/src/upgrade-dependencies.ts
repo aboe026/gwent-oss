@@ -5,6 +5,8 @@ import execa from './execute-async'
 import { getFileJson } from '@gwent-oss/node-utils'
 
 const DENY_LIST: string[] = [
+  '@apollo/server', // 6.0 requires graphql 17 and switched to ESM, need to switch to ESM to be able to use
+  '@as-integrations/express5', // 2.0 requires @apollo/server 6
   '@graphql-codegen/add', // 7.0 switched to ESM, need to switch to ESM to be able to use
   '@graphql-codegen/cli',
   '@graphql-codegen/client-preset',
