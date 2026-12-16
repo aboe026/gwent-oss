@@ -1,6 +1,6 @@
+import { Combat, FactionKey } from '@gwent-oss/node-client'
 import createGameManager from '../util/game-manager'
 import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import { FactionKey } from '@gwent-oss/node-client'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()
@@ -156,7 +156,7 @@ test('Win loss loss ends in defeat', async (t) => {
 
 test('Win loss tie ends in tie', async (t) => {
   const unitName1 = 'Dennis Cranmer'
-  const unitName2 = 'Vreemde'
+  const unitName2 = 'Toruviel'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
@@ -164,7 +164,7 @@ test('Win loss tie ends in tie', async (t) => {
       handUnitNames: [unitName1],
     },
     opponent: {
-      faction: FactionKey.NilfgaardianEmpire,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName2],
     },
   })
@@ -176,7 +176,7 @@ test('Win loss tie ends in tie', async (t) => {
   })
   // round 2
   await gameManager.pass({})
-  await gameManager.deploy({ unitName: unitName2 })
+  await gameManager.deploy({ unitName: unitName2, combat: Combat.Ranged })
   await gameManager.pass({
     switchTurnsWith: gameManager.opponent.gamePlayer,
   })
@@ -264,7 +264,7 @@ test('Loss win loss ends in defeat', async (t) => {
 })
 
 test('Loss win tie ends in tie', async (t) => {
-  const unitName1 = 'Vreemde'
+  const unitName1 = 'Toruviel'
   const unitName2 = 'Dennis Cranmer'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
@@ -273,13 +273,13 @@ test('Loss win tie ends in tie', async (t) => {
       handUnitNames: [unitName2],
     },
     opponent: {
-      faction: FactionKey.NilfgaardianEmpire,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName1],
     },
   })
   // round 1
   await gameManager.pass({})
-  await gameManager.deploy({ unitName: unitName1 })
+  await gameManager.deploy({ unitName: unitName1, combat: Combat.Ranged })
   await gameManager.pass({
     switchTurnsWith: gameManager.opponent.gamePlayer,
   })

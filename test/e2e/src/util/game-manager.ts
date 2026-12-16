@@ -371,11 +371,35 @@ export class GameManager {
       const losers: GamePlayerExpected[] = []
       if (this.self.gamePlayer.score !== undefined && this.opponent.gamePlayer.score !== undefined) {
         if (this.self.gamePlayer.score === this.opponent.gamePlayer.score) {
-          losers.push(...[this.self.gamePlayer, this.opponent.gamePlayer])
+          const nilfgaardianWinner = factionAbilities?.find(
+            (factionAbility) => factionAbility.key === FactionKey.NilfgaardianEmpire && factionAbility.impacts > 0
+          )?.gamePlayer
+          if (nilfgaardianWinner) {
+            losers.push(
+              nilfgaardianWinner.name === this.self.gamePlayer.name ? this.opponent.gamePlayer : this.self.gamePlayer
+            )
+          } else {
+            losers.push(...[this.self.gamePlayer, this.opponent.gamePlayer])
+          }
         } else if (this.self.gamePlayer.score > this.opponent.gamePlayer.score) {
           losers.push(this.opponent.gamePlayer)
         } else {
           losers.push(this.self.gamePlayer)
+        }
+      }
+
+      if (factionAbilities) {
+        for (const factionAbility of factionAbilities) {
+          if (factionAbility.key === FactionKey.NilfgaardianEmpire) {
+            this.moves[this.moves.length - 1].push({
+              userName: factionAbility.gamePlayer.name,
+              unitName: 'Nilfgaardian Empire',
+              impacts: {
+                factionKey: FactionKey.NilfgaardianEmpire,
+                number: factionAbility.impacts,
+              },
+            })
+          }
         }
       }
 
@@ -770,7 +794,7 @@ export class GameManager {
     if (this.victors && this.self.roundScores && this.opponent.roundScores) {
       for (let i = 0; i < this.round; i++) {
         roundScores.push({
-          creator: this.self.roundScores[i] || 0,
+          self: this.self.roundScores[i] || 0,
           opponent: this.opponent.roundScores[i] || 0,
         })
       }
@@ -856,10 +880,11 @@ export default async function createGameManager({
   const firstPlayerId = opponentFirst ? opponentUser.id : selfUser.id
   const secondPlayerId = opponentFirst ? selfUser.id : opponentUser.id
   const moves: (HistoryMove | HistoryPass)[][] = [[]]
-  if (
+  const singleScoiatael =
     (selfFaction === FactionKey.ScoiaTael && opponentFaction !== FactionKey.ScoiaTael) ||
     (opponentFaction === FactionKey.ScoiaTael && selfFaction !== FactionKey.ScoiaTael)
-  ) {
+  const bothScoiatael = selfFaction === FactionKey.ScoiaTael && opponentFaction === FactionKey.ScoiaTael
+  if (singleScoiatael) {
     if (ready !== false) {
       const scoiataelClient = selfFaction === FactionKey.ScoiaTael ? selfClient : opponentClient
       await scoiataelClient.setOrder({
@@ -883,6 +908,26 @@ export default async function createGameManager({
       mongoDatabaseName: env.MONGO_DB,
       userIds: [firstPlayerId, secondPlayerId],
     })
+    if (bothScoiatael) {
+      moves[0].push({
+        round: 1,
+        unitName: "Scoia'tael",
+        userName: selfUser.name,
+        impacts: {
+          factionKey: FactionKey.ScoiaTael,
+          number: 0,
+        },
+      })
+      moves[0].push({
+        round: 1,
+        unitName: "Scoia'tael",
+        userName: opponentUser.name,
+        impacts: {
+          factionKey: FactionKey.ScoiaTael,
+          number: 0,
+        },
+      })
+    }
   }
 
   let updatedGame: Game

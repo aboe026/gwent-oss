@@ -577,7 +577,7 @@ export default class GamePage {
       await t.expect(GamePage.elements.SummaryVictors.innerText).eql(victors.join('\n'))
       const expectedRounds: string[] = []
       for (let i = 0; i < rounds.length; i++) {
-        expectedRounds.push(`Round "${i + 1}" self "${rounds[i].creator}" opponent "${rounds[i].opponent}"`)
+        expectedRounds.push(`Round "${i + 1}" self "${rounds[i].self}" opponent "${rounds[i].opponent}"`)
       }
       const actualRounds: string[] = []
       if (!self.name) {
@@ -611,16 +611,38 @@ export default class GamePage {
       await t.expect(actualRounds).eql(expectedRounds)
       for (let i = 0; i < rounds.length; i++) {
         const round = rounds[i]
-        await t.expect(selfRounds.nth(i).hasClass(HTML_CLASSES.GameSummaryRoundWon)).eql(round.creator > round.opponent)
+        const selfWonRound = Boolean(
+          round.self > round.opponent ||
+          (round.self === round.opponent && self.nilfgaardianEmpire && !opponent.nilfgaardianEmpire)
+        )
+        const selfLostRound = Boolean(
+          round.self < round.opponent ||
+          (round.self === round.opponent &&
+            ((!opponent.nilfgaardianEmpire && !self.nilfgaardianEmpire) ||
+              (opponent.nilfgaardianEmpire && !self.nilfgaardianEmpire)))
+        )
+        await t
+          .expect(selfRounds.nth(i).hasClass(HTML_CLASSES.GameSummaryRoundWon))
+          .eql(selfWonRound, `Round ${i} self won expected to be ${selfWonRound}`)
         await t
           .expect(selfRounds.nth(i).hasClass(HTML_CLASSES.GameSummaryRoundLost))
-          .eql(round.creator <= round.opponent)
+          .eql(selfLostRound, `Round ${i} self loss expected to be ${selfLostRound}`)
+        const opponentWonRound = Boolean(
+          round.opponent > round.self ||
+          (round.opponent === round.self && opponent.nilfgaardianEmpire && !self.nilfgaardianEmpire)
+        )
+        const opponentLostRound = Boolean(
+          round.opponent < round.self ||
+          (round.opponent === round.self &&
+            ((!opponent.nilfgaardianEmpire && !self.nilfgaardianEmpire) ||
+              (self.nilfgaardianEmpire && !opponent.nilfgaardianEmpire)))
+        )
         await t
           .expect(opponentRounds.nth(i).hasClass(HTML_CLASSES.GameSummaryRoundWon))
-          .eql(round.opponent > round.creator)
+          .eql(opponentWonRound, `Round ${i} opponent won expected to be ${opponentWonRound}`)
         await t
           .expect(opponentRounds.nth(i).hasClass(HTML_CLASSES.GameSummaryRoundLost))
-          .eql(round.opponent <= round.creator)
+          .eql(opponentLostRound, `Round ${i} opponent won expected to be ${opponentLostRound}`)
       }
     } else if (self.ready && opponent.ready) {
       await t.expect(GamePage.elements.BattlefieldSelf.exists).ok()
@@ -930,6 +952,7 @@ export default class GamePage {
         ranged: self.ranged,
         siege: self.siege,
         weathering: self.weathering,
+        nilfgaardianEmpire: self.faction?.key === FactionKey.NilfgaardianEmpire,
       },
       opponent: {
         name: opponent.name,
@@ -940,6 +963,7 @@ export default class GamePage {
         ranged: opponent.ranged,
         siege: opponent.siege,
         weathering: opponent.weathering,
+        nilfgaardianEmpire: opponent.faction?.key === FactionKey.NilfgaardianEmpire,
       },
       redraws,
       turnOrder,
@@ -1787,7 +1811,7 @@ export interface HistoryPass {
 }
 
 export interface RoundScores {
-  creator: number
+  self: number
   opponent: number
 }
 
@@ -1835,6 +1859,7 @@ interface CenterPlayer {
   ranged?: CombatRow
   siege?: CombatRow
   weathering?: string[]
+  nilfgaardianEmpire?: boolean
 }
 
 interface CombatAndRow {

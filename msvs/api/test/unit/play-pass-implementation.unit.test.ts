@@ -4,6 +4,7 @@ import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutatio
 import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units'
 import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
 import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
+import FactionNilfgaardianEmpireAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-nilfgaardian-empire-ability'
 import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability'
 import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability'
 import GameStore from '../../src/database/stores/game-store'
@@ -184,6 +185,9 @@ async function testPlayPassImplementation({
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
   const isRoundOverSpy = jest.spyOn(IsRoundOver, 'isRoundOver').mockReturnValue(roundOver)
   const setRoundResultsSpy = jest.spyOn(SetRoundResults, 'setRoundResults').mockImplementation()
+  const nilfgaardianEmpireAbilitySpy = jest
+    .spyOn(FactionNilfgaardianEmpireAbility, 'attemptAbility')
+    .mockResolvedValue()
   const discardRoundUnitsSpy = jest.spyOn(DiscardRoundUnits, 'discardRoundUnits').mockImplementation()
   const isGameOverSpy = jest.spyOn(IsGameOver, 'isGameOver').mockReturnValue(gameOver)
   const setGameVictorsSpy = jest.spyOn(SetGameVictors, 'setGameVictors').mockImplementation()
@@ -254,6 +258,18 @@ async function testPlayPassImplementation({
     ],
   ])
   expect(setRoundResultsSpy.mock.calls).toEqual(
+    roundOver
+      ? [
+          [
+            {
+              game,
+              logPrefix,
+            },
+          ],
+        ]
+      : []
+  )
+  expect(nilfgaardianEmpireAbilitySpy.mock.calls).toEqual(
     roundOver
       ? [
           [

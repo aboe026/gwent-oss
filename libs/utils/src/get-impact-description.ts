@@ -68,7 +68,7 @@ export default function getImpactDescription({
   if (factionKey === FactionKey.Monsters) {
     return 'remained on battlefield from last round'
   } else if (factionKey === FactionKey.NilfgaardianEmpire) {
-    return 'won the round instead of sharing a draw'
+    return 'lost the round instead of sharing a draw'
   } else if (factionKey === FactionKey.NorthernRealms) {
     return 'handed from draw pile'
   } else if (factionKey === FactionKey.ScoiaTael) {

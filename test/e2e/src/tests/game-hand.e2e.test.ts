@@ -573,11 +573,11 @@ test('Avenger summoned from discard pile gets removed from it on round end', asy
   const unitName1 = 'Cow'
   const unitName2 = 'Scorch'
   const unitName3 = 'Bovine Defense Force'
-  const unitName4 = 'Siege Technician'
+  const unitName4 = 'Havekar Healer'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
-      faction: FactionKey.NilfgaardianEmpire,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName1, unitName4],
     },
     opponent: {
@@ -769,12 +769,12 @@ test('Avenger summoned from hand gets removed from it on round end', async (t) =
   const unitName1 = 'Cow'
   const unitName2 = 'Scorch'
   const unitName3 = 'Bovine Defense Force'
-  const unitName4 = 'Siege Technician'
+  const unitName4 = 'Havekar Healer'
   const unitName5 = 'Decoy'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
-      faction: FactionKey.NilfgaardianEmpire,
+      faction: FactionKey.ScoiaTael,
       handUnitNames: [unitName1, unitName4, unitName5],
     },
     opponent: {

@@ -401,6 +401,13 @@ test('Speed Run', async (t) => {
   await gameManager.verify({})
   await gameManager.pass({
     victors: [username2],
+    factionAbilities: [
+      {
+        gamePlayer: gameManager.opponent.gamePlayer,
+        key: FactionKey.NilfgaardianEmpire,
+        impacts: 1,
+      },
+    ],
   })
 
   await GamePage.summaryGoToGames()
@@ -1039,9 +1046,16 @@ test('Scenic Route', async (t) => {
   await GamesPage.selectGame(0)
   gamePlayer1.passed = true
   gamePlayer2.passed = false
-  const victors = [gamePlayer2.name, gamePlayer1.name]
+  const victors = [gamePlayer1.name]
   await gameManager.pass({
     victors,
+    factionAbilities: [
+      {
+        gamePlayer: gameManager.opponent.gamePlayer,
+        key: FactionKey.NilfgaardianEmpire,
+        impacts: 1,
+      },
+    ],
   })
 
   await GamePage.summaryGoToGames()
