@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.31.0 - 2026-12-16
+
+### Added
+
+- Nilfgaardian Empire faction ability ([#72](https://github.com/aboe026/gwent-oss/pull/72)) (Adam Boe)
+
+### Fixed
+
+- Game summary round color highlights ([#72](https://github.com/aboe026/gwent-oss/pull/72)) (Adam Boe)
+
 ## 0.30.1 - 2026-12-13
 
 ### Fixed
