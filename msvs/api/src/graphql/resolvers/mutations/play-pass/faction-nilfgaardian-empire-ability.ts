@@ -33,7 +33,9 @@ export default class FactionNilfgaardianEmpireAbility {
       }
     }
     if (FactionNilfgaardianEmpireAbility.logger.isTraceEnabled()) {
-      FactionNilfgaardianEmpireAbility.logger.trace(`${logPrefix} roundDrawers: "${JSON.stringify(roundDrawers)}"`)
+      FactionNilfgaardianEmpireAbility.logger.trace(
+        `${logPrefix} round "${game.round}" roundDrawers: "${JSON.stringify(roundDrawers)}"`
+      )
     }
     if (roundDrawers.length > 0) {
       const nilfgaardianEmpire = await FactionStore.getByKey({
@@ -42,7 +44,7 @@ export default class FactionNilfgaardianEmpireAbility {
       })
       if (FactionNilfgaardianEmpireAbility.logger.isTraceEnabled()) {
         FactionNilfgaardianEmpireAbility.logger.trace(
-          `${logPrefix} nilfgaardianEmpire: "${JSON.stringify(nilfgaardianEmpire)}"`
+          `${logPrefix} round "${game.round}" nilfgaardianEmpire: "${JSON.stringify(nilfgaardianEmpire)}"`
         )
       }
 
@@ -50,7 +52,9 @@ export default class FactionNilfgaardianEmpireAbility {
         const deck = player.deck.from
         if (!deck) {
           const message = `Could not get deck for player "${player.user}"`
-          FactionNilfgaardianEmpireAbility.logger.error(`${logPrefix} failed: ${message}, "${JSON.stringify(player)}"`)
+          FactionNilfgaardianEmpireAbility.logger.error(
+            `${logPrefix} round "${game.round}" failed: ${message}, "${JSON.stringify(player)}"`
+          )
           throw Error(`${message}.`)
         }
         return deck.faction.toString() === nilfgaardianEmpire._id.toString()
@@ -66,7 +70,7 @@ export default class FactionNilfgaardianEmpireAbility {
           }
           if (nilfgaardianEmpirePlayers.length === 1) {
             FactionNilfgaardianEmpireAbility.logger.debug(
-              `${logPrefix} single player in draw with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`
+              `${logPrefix} single player in draw for round "${game.round}" with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`
             )
             for (const player of roundDrawers) {
               if (player.user.toString() === nilfgaardianEmpirePlayer.user.toString()) {
@@ -80,7 +84,7 @@ export default class FactionNilfgaardianEmpireAbility {
             }
           } else {
             FactionNilfgaardianEmpireAbility.logger.debug(
-              `${logPrefix} multiple players in draw with Nilfgaardian Empire faction, not triggering ability.`
+              `${logPrefix} multiple players in draw for round "${game.round}" with Nilfgaardian Empire faction, not triggering ability.`
             )
           }
           UpdateHistory.addMoveToPlayer({
@@ -92,9 +96,13 @@ export default class FactionNilfgaardianEmpireAbility {
         }
       } else {
         FactionNilfgaardianEmpireAbility.logger.debug(
-          `${logPrefix} no player in draw used Nilfgaardian Empire faction, so cannot trigger Nilfgaardian Empire faction ability.`
+          `${logPrefix} no player in draw for round "${game.round}" used Nilfgaardian Empire faction, so cannot trigger Nilfgaardian Empire faction ability.`
         )
       }
+    } else {
+      FactionNilfgaardianEmpireAbility.logger.debug(
+        `${logPrefix} no players in draw for round "${game.round}", so cannot trigger Nilfgaardian Empire faction ability.`
+      )
     }
   }
 }

@@ -9,10 +9,11 @@ import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-his
 
 describe('FactionNilfgaardianEmpireAbility', () => {
   const logPrefix = 'log-prefix'
+  const round = 1
 
   it('does not trigger if the round is not a draw', async () => {
     const game = TestUtil.getDbGame({
-      round: 1,
+      round,
       players: [
         TestUtil.getDbGamePlayer({
           deck: TestUtil.getDbGameDeck({
@@ -34,7 +35,12 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       logPrefix,
       expectedResults: [RoundResult.Won, RoundResult.Lost],
       traceEnabled: true,
-      traceCalls: [[`${logPrefix} roundDrawers: "[]"`]],
+      traceCalls: [[`${logPrefix} round "${round}" roundDrawers: "[]"`]],
+      debugCalls: [
+        [
+          `${logPrefix} no players in draw for round "${game.round}", so cannot trigger Nilfgaardian Empire faction ability.`,
+        ],
+      ],
     })
   })
 
@@ -48,7 +54,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: new ObjectId() }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [firstPlayer, secondPlayer] })
+    const game = TestUtil.getDbGame({ round, players: [firstPlayer, secondPlayer] })
     const faction = TestUtil.getDbFaction({ id: factionId })
 
     await testAttemptAbility({
@@ -61,12 +67,12 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       expectedImpacts: [{ user: secondPlayer.user }],
       debugCalls: [
         [
-          `${logPrefix} single player in draw with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
+          `${logPrefix} single player in draw for round "${round}" with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
         ],
       ],
       traceCalls: [
-        [`${logPrefix} roundDrawers: "${JSON.stringify([firstPlayer, secondPlayer])}"`],
-        [`${logPrefix} nilfgaardianEmpire: "${JSON.stringify(faction)}"`],
+        [`${logPrefix} round "${round}" roundDrawers: "${JSON.stringify([firstPlayer, secondPlayer])}"`],
+        [`${logPrefix} round "${round}" nilfgaardianEmpire: "${JSON.stringify(faction)}"`],
       ],
     })
   })
@@ -81,7 +87,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: new ObjectId() }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [firstPlayer, secondPlayer] })
+    const game = TestUtil.getDbGame({ round, players: [firstPlayer, secondPlayer] })
 
     await testAttemptAbility({
       game,
@@ -92,7 +98,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       expectedImpacts: [{ user: secondPlayer.user }],
       debugCalls: [
         [
-          `${logPrefix} single player in draw with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
+          `${logPrefix} single player in draw for round "${round}" with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
         ],
       ],
     })
@@ -108,7 +114,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: new ObjectId() }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [firstPlayer, secondPlayer] })
+    const game = TestUtil.getDbGame({ round, players: [firstPlayer, secondPlayer] })
 
     await testAttemptAbility({
       game,
@@ -118,7 +124,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       expectedFactionPlayers: [],
       debugCalls: [
         [
-          `${logPrefix} no player in draw used Nilfgaardian Empire faction, so cannot trigger Nilfgaardian Empire faction ability.`,
+          `${logPrefix} no player in draw for round "${round}" used Nilfgaardian Empire faction, so cannot trigger Nilfgaardian Empire faction ability.`,
         ],
       ],
     })
@@ -134,7 +140,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: factionId }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [firstPlayer, secondPlayer] })
+    const game = TestUtil.getDbGame({ round, players: [firstPlayer, secondPlayer] })
 
     await testAttemptAbility({
       game,
@@ -143,8 +149,12 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       expectedResults: [RoundResult.Drew, RoundResult.Drew],
       expectedFactionPlayers: [firstPlayer.user, secondPlayer.user],
       debugCalls: [
-        [`${logPrefix} multiple players in draw with Nilfgaardian Empire faction, not triggering ability.`],
-        [`${logPrefix} multiple players in draw with Nilfgaardian Empire faction, not triggering ability.`],
+        [
+          `${logPrefix} multiple players in draw for round "${round}" with Nilfgaardian Empire faction, not triggering ability.`,
+        ],
+        [
+          `${logPrefix} multiple players in draw for round "${round}" with Nilfgaardian Empire faction, not triggering ability.`,
+        ],
       ],
     })
   })
@@ -163,7 +173,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: factionId }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Won })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [drawer, otherDrawer, outsidePlayer] })
+    const game = TestUtil.getDbGame({ round, players: [drawer, otherDrawer, outsidePlayer] })
 
     await testAttemptAbility({
       game,
@@ -174,7 +184,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       expectedImpacts: [{ user: otherDrawer.user }],
       debugCalls: [
         [
-          `${logPrefix} single player in draw with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
+          `${logPrefix} single player in draw for round "${round}" with Nilfgaardian Empire faction, triggering ability and giving that player win and other players in draw as lost.`,
         ],
       ],
     })
@@ -187,7 +197,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({}),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [drawer] })
+    const game = TestUtil.getDbGame({ round, players: [drawer] })
     const message = `Could not get deck for player "${userId}"`
 
     await testAttemptAbility({
@@ -195,7 +205,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       logPrefix,
       factionGetResponse: TestUtil.getDbFaction({}),
       error: Error(`${message}.`),
-      errorCalls: [[`${logPrefix} failed: ${message}, "${JSON.stringify(drawer)}"`]],
+      errorCalls: [[`${logPrefix} round "${round}" failed: ${message}, "${JSON.stringify(drawer)}"`]],
     })
   })
 
@@ -205,7 +215,7 @@ describe('FactionNilfgaardianEmpireAbility', () => {
       deck: TestUtil.getDbGameDeck({ from: TestUtil.getDbDeck({ faction: new ObjectId() }) }),
       rounds: [TestUtil.getDbPlayerRound({ result: RoundResult.Drew })],
     })
-    const game = TestUtil.getDbGame({ round: 1, players: [drawer] })
+    const game = TestUtil.getDbGame({ round, players: [drawer] })
 
     await testAttemptAbility({
       game,
