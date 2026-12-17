@@ -58,12 +58,8 @@ const config: any = {
     },
     test: {
       before: async (t: E2ETestController<E2eCtx, E2eCtx>) => {
-        logMemoryUsage(`START ${t.test.name}`)
         t.ctx.start = new Date().getTime()
         await t.resizeWindow(env.WINDOW_WIDTH, env.WINDOW_HEIGHT)
-      },
-      after: async (t: E2ETestController<E2eCtx, E2eCtx>) => {
-        logMemoryUsage(`END ${t.test.name}`)
       },
     },
   },
