@@ -22,6 +22,15 @@ if (env.IGNORE_CERTIFICATE_ERRORS) {
   }
 }
 
+const logMemoryUsage = (label = '') => {
+  const usage = process.memoryUsage()
+  const toGB = (value: any) => (value / 1024 ** 3).toFixed(2)
+
+  console.log(
+    `[Memory Usage] RSS: ${toGB(usage.rss)} GB | Heap: ${toGB(usage.heapUsed)}/${toGB(usage.heapTotal)} GB | External: ${toGB(usage.external)} GB | ArrayBuffers: ${toGB(usage.arrayBuffers)} GB | ${label}`
+  )
+}
+
 const config: any = {
   browsers: [browser],
   concurrency: env.CONCURRENCY,
@@ -49,8 +58,12 @@ const config: any = {
     },
     test: {
       before: async (t: E2ETestController<E2eCtx, E2eCtx>) => {
+        logMemoryUsage(`START ${t.test.name}`)
         t.ctx.start = new Date().getTime()
         await t.resizeWindow(env.WINDOW_WIDTH, env.WINDOW_HEIGHT)
+      },
+      after: async (t: E2ETestController<E2eCtx, E2eCtx>) => {
+        logMemoryUsage(`END ${t.test.name}`)
       },
     },
   },
@@ -75,5 +88,9 @@ if (process.env.START_APP === 'true') {
   config.appCommand = 'yarn start-app'
   config.appInitDelay = 10000
 }
+
+setInterval(() => {
+  logMemoryUsage('Periodic')
+}, 30000)
 
 module.exports = config
