@@ -1,5 +1,5 @@
 import { Document, Filter, ObjectId, UpdateFilter, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { FactionDbObject, FactionKey, UnitStats } from '@gwent-oss/graphql-schema/database-typings'
 import PresentableError from '../../util/presentable-error.js'
@@ -10,7 +10,7 @@ import Store from './store.js'
  */
 export default class FactionStore extends Store {
   static readonly COLLECTION_NAME = 'factions'
-  private static logger = getLogger('FactionStore')
+  private static logger = log4js.getLogger('FactionStore')
 
   /**
    * Adds a Faction to the database.

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
@@ -13,7 +13,7 @@ import { validateUsername } from '@gwent-oss/validators'
  * A class for executing the usernameAvailable GraphQL Query.
  */
 export default class UsernameAvailableQuery {
-  private static logger = getLogger('UsernameAvailableQuery')
+  private static logger = log4js.getLogger('UsernameAvailableQuery')
 
   /**
    * Checks whether or not a username is available to use.

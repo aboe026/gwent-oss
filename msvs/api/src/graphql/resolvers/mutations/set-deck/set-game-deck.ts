@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
@@ -10,7 +10,7 @@ import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
  * The class for setting the deck on a game.
  */
 export default class SetGameDeck {
-  private static logger = getLogger('SetGameDeck')
+  private static logger = log4js.getLogger('SetGameDeck')
 
   /**
    * Sets the deck on a game, randomizing the starting hand for the user.

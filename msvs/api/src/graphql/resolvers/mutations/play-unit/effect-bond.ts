@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -18,7 +18,7 @@ import { ImpactsByUnitId } from '../../resolver-util.js'
  * A class for determining the impact the Bond effect has on units effectiveStrength.
  */
 export default class EffectBond {
-  private static logger = getLogger('EffectBond')
+  private static logger = log4js.getLogger('EffectBond')
 
   /**
    * Gets a list of the IDs of the supplied units which have a Bond effect ability.

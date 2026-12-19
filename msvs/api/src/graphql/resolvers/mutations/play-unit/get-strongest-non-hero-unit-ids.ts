@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { FieldUnitDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
@@ -6,7 +6,7 @@ import { FieldUnitDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/datab
  * A class for retrieving the strongest non-hero Unit ids in a given list of FieldUnit.
  */
 export default class GetStrongestNonHeroUnitIds {
-  private static logger = getLogger('GetStrongestNonHeroUnitIds')
+  private static logger = log4js.getLogger('GetStrongestNonHeroUnitIds')
 
   /**
    * Retrieves the strongest non-hero units from a list of FieldUnit database documents.

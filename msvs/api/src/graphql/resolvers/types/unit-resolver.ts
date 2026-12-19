@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Combat, Effect, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -24,7 +24,7 @@ import Verifier from '../../../util/verifier.js'
  * A class to convert Unit database objects to their GraphQL equivalent.
  */
 export default class UnitResolver {
-  private static logger = getLogger('UnitResolver')
+  private static logger = log4js.getLogger('UnitResolver')
 
   /**
    * Converts a single Unit database object to a single Unit GraphQL object.

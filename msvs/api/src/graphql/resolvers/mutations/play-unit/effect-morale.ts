@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -18,7 +18,7 @@ import { ImpactsByUnitId } from '../../resolver-util.js'
  * A class for determining the impact the Morale effect has on units effectiveStrength.
  */
 export default class EffectMorale {
-  private static logger = getLogger('EffectMorale')
+  private static logger = log4js.getLogger('EffectMorale')
 
   /**
    * Applies Morale effect to eligible units, increasing their effectiveStrenth by 1 for each Morale effecting them.

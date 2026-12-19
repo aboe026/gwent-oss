@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -17,7 +17,7 @@ import PresentableError from '../util/presentable-error.js'
  * A class to enforce permission requirements when performing GraphQL operations (Mutations/Queries).
  */
 export default class Permissions {
-  private static logger = getLogger('Permissions')
+  private static logger = log4js.getLogger('Permissions')
 
   /**
    * Check if a user is authenticated (has logged in).

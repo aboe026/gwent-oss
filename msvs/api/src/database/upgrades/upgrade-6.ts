@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import AdminDb from './admin-db.js'
 import DbConnector from '../db-connector.js'
@@ -10,7 +10,7 @@ import Upgrade from './upgrade.js'
  * Updates the Feature Compatibility Version (FCV) of the MongoDB instance to be "9.0".
  */
 export default class Upgrade6 extends Upgrade {
-  static logger = getLogger('Upgrade5')
+  static logger = log4js.getLogger('Upgrade5')
 
   /**
    * Run these upgrade operations against the database.

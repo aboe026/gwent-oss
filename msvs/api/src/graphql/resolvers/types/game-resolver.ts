@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Game, GamePlayer, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -14,7 +14,7 @@ import Verifier from '../../../util/verifier.js'
  * A class to convert Game database objects to their GraphQL equivalent.
  */
 export default class GameResolver {
-  private static logger = getLogger('GameResolver')
+  private static logger = log4js.getLogger('GameResolver')
 
   /**
    * Converts a single Game database object to a single Game GraphQL object.

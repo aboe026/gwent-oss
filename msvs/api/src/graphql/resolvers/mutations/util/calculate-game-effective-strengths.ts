@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { addListsToMap } from '@gwent-oss/utils'
@@ -29,7 +29,7 @@ import PresentableError from '../../../../util/presentable-error.js'
  * function calls from the default exported function calculateEffectiveStrengths
  */
 export default class CalculateGameEffectiveStrengths {
-  private static logger = getLogger('CalculateGameEffectiveStrengths')
+  private static logger = log4js.getLogger('CalculateGameEffectiveStrengths')
 
   /**
    * Set the effective strengths for all units played in the current round of a game, taking into account unit effects and leader abilities present.

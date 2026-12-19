@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Dlc, Faction, FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -12,7 +12,7 @@ import Verifier from '../../../util/verifier.js'
  * A class to convert Faction database objects to their GraphQL equivalent.
  */
 export default class FactionResolver {
-  private static logger = getLogger('FactionResolver')
+  private static logger = log4js.getLogger('FactionResolver')
 
   /**
    * Converts a single Faction database object to a single Faction GraphQL object.

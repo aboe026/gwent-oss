@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { sleep } from '@gwent-oss/utils'
 import Upgrade from './upgrades/upgrade.js'
@@ -8,7 +8,7 @@ import UpgradeStore from './stores/upgrade-store.js'
  * A class which handles upgrades to the MongoDB database.
  */
 export default class DbUpgrader {
-  private static logger = getLogger('DbUpgrader')
+  private static logger = log4js.getLogger('DbUpgrader')
   private static running = false // whether or not the database upgrader is currently running upgrades. Ensures no multiple runs in same process.
   private lockTimeoutSeconds: number // maximum amount of time to wait for aquiring lock
   private lockRefreshSeconds: number // how long to wait between lock aquisition attempts

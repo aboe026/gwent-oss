@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import DeckResolver from './deck-resolver.js'
 import DeckUnitResolver from './deck-unit-resolver.js'
@@ -9,7 +9,7 @@ import { GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
  * A class to convert GameDeck database objects to their GraphQL equivalent.
  */
 export default class GameDeckResolver {
-  private static logger = getLogger('GameDeckResolver')
+  private static logger = log4js.getLogger('GameDeckResolver')
 
   /**
    * Converts a single GameDeck database object to a single GameDeck GraphQL object.

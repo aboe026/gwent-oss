@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { DeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import DeckStore from '../../../../database/stores/deck-store.js'
@@ -10,7 +10,7 @@ import { ValidatedAddDeck } from './add-deck-validation.js'
  * A class for implementing the addDeck GraphQL Mutation.
  */
 export default class AddDeckImplementation {
-  private static logger = getLogger('AddDeck')
+  private static logger = log4js.getLogger('AddDeck')
 
   /**
    * Add a Deck for a user, saving it to the database.

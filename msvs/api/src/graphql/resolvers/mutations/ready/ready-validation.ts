@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -12,7 +12,7 @@ import ResolverUtil from '../../resolver-util.js'
  * A class for validating the ready GraphQL Mutation.
  */
 export default class ReadyValidation {
-  private static logger = getLogger('ReadyValidation')
+  private static logger = log4js.getLogger('ReadyValidation')
 
   /**
    * Validates the inputs for marking a game as ready.

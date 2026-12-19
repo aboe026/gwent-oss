@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import CalculateGameEffectiveStrengths from '../util/calculate-game-effective-strengths.js'
@@ -36,7 +36,7 @@ import { ValidatedPlayPass } from './play-pass-validation.js'
  * A class for implementing the playPass GraphQL Mutation.
  */
 export default class PlayPassImplementation {
-  private static logger = getLogger('PlayPassImplementation')
+  private static logger = log4js.getLogger('PlayPassImplementation')
 
   /**
    * Pass the rest of the round for a user, saving the impact that has on the game to the database.

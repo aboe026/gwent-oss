@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import EventManager from '../../../event-manager.js'
@@ -18,7 +18,7 @@ import { PubSubEvents } from '@gwent-oss/constants'
  * A class used to set the turn order on a game.
  */
 export default class SetGameTurnOrder {
-  private static logger = getLogger('SetGameTurnOrder')
+  private static logger = log4js.getLogger('SetGameTurnOrder')
 
   /**
    * Sets the player turn order for a game.

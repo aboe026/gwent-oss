@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -18,7 +18,7 @@ import { ValidateDeck } from '@gwent-oss/validators'
  * A class for validating the addDeck GraphQL Mutation.
  */
 export default class AddDeckValidation {
-  private static logger = getLogger('AddDeckValidation')
+  private static logger = log4js.getLogger('AddDeckValidation')
 
   /**
    * Validates the inputs for adding a new deck.

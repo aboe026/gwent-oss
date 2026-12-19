@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Faction,
@@ -28,7 +28,7 @@ import ResolverUtil from '../resolver-util.js'
  * A class to convert Move database objects to their GraphQL equivalent.
  */
 export default class MoveResolver {
-  private static logger = getLogger('MoveResolver')
+  private static logger = log4js.getLogger('MoveResolver')
 
   /**
    * Converts a single Move database object to a single Move GraphQL object.

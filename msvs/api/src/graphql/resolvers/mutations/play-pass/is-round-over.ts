@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
@@ -6,7 +6,7 @@ import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
  * A class to determine if the current round of a game is over or not.
  */
 export default class IsRoundOver {
-  private static logger = getLogger('IsRoundOver')
+  private static logger = log4js.getLogger('IsRoundOver')
   /**
    * Whether or not the current round is over.
    *

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Combat, MutationPlayUnitArgs } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -25,7 +25,7 @@ import UnitStore from '../../../../database/stores/unit-store.js'
  * A class for validating the playUnit GraphQL Mutation.
  */
 export default class PlayUnitValidation {
-  private static logger = getLogger('PlayUnitValidation')
+  private static logger = log4js.getLogger('PlayUnitValidation')
 
   /**
    * Validates the inputs for playing a unit in a game.

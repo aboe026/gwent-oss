@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, RedrawDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -9,7 +9,7 @@ import PresentableError from '../../../../util/presentable-error.js'
  * A class to redraw a unit for a game Deck.
  */
 export default class RedrawUnit {
-  private static logger = getLogger('RedrawUnit')
+  private static logger = log4js.getLogger('RedrawUnit')
 
   /**
    * Redraw a unit in a game deck with a random one from the discard pile.

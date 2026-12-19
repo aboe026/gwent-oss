@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GraphQLResolveInfo } from 'graphql'
 import { MutationAddUserArgs } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -11,7 +11,7 @@ import { validatePassword, validateUsername } from '@gwent-oss/validators'
  * A class for validating the addUser GraphQL Mutation.
  */
 export default class AddUserValidation {
-  private static logger = getLogger('AddUserValidation')
+  private static logger = log4js.getLogger('AddUserValidation')
 
   /**
    * Validates the inputs for adding a new user.

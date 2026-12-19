@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -20,7 +20,7 @@ import UpdateHistory from '../util/update-history.js'
  * A class to handle the ability of the Skellige faction.
  */
 export default class FactionSkelligeAbility {
-  private static logger = getLogger('FactionSkelligeAbility')
+  private static logger = log4js.getLogger('FactionSkelligeAbility')
 
   /**
    * If applicable, trigger the faction ability for Skellige and revive 2 random units from the graveyard at the start of the last round.

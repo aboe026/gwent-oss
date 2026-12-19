@@ -32,7 +32,7 @@ const config: CodegenConfig = {
       plugins: [
         {
           add: {
-            content: "import gql from 'graphql-tag';\nexport const typeDefs = gql`",
+            content: "import { gql } from 'graphql-tag';\nexport const typeDefs = gql`",
           },
         },
         {

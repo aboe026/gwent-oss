@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -14,7 +14,7 @@ import UnitStore from '../../../database/stores/unit-store.js'
  * A class for executing the units GraphQL Query.
  */
 export default class UnitsQuery {
-  private static logger = getLogger('UnitsQuery')
+  private static logger = log4js.getLogger('UnitsQuery')
 
   /**
    * Gets all Units a user can build a Deck with.

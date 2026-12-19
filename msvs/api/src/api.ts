@@ -6,11 +6,11 @@ import { createServer, Server } from 'http'
 import { Disposable } from 'graphql-ws'
 import express, { Express, Request, Response } from 'express'
 import { expressMiddleware } from '@as-integrations/express5'
-import { getLogger } from 'log4js'
 import { GraphQLFormattedError } from 'graphql'
 import { json } from 'body-parser'
+import log4js from 'log4js'
 import MongoStore from 'connect-mongo'
-import { printSchema } from 'graphql/utilities'
+import { printSchema } from 'graphql/utilities/index.js'
 import session, { CookieOptions } from 'express-session'
 import { unwrapResolverError } from '@apollo/server/errors'
 import { useServer } from 'graphql-ws/use/ws'
@@ -35,7 +35,7 @@ import WebSocketAuth from './auth/websocket-auth.js'
  * A class to handle startup and configuration of the API server.
  */
 export default class Api {
-  private static logger = getLogger('Api')
+  private static logger = log4js.getLogger('Api')
   private static app: Express
   private static apolloServer: ApolloServer
   private static httpServer: Server

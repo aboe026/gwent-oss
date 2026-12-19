@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { DeckUnitDbObject, GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import GameStore from '../../../../database/stores/game-store.js'
@@ -10,7 +10,7 @@ import { ValidatedRedraw } from './redraw-validation.js'
  * A class for implemeting the redraw GraphQL Mutation.
  */
 export default class RedrawImplementation {
-  private static logger = getLogger('RedrawImplementation')
+  private static logger = log4js.getLogger('RedrawImplementation')
 
   /**
    * Redraw a Unit of a Game for a random Unit from their undrawn Units, saving the new game deck to the database.

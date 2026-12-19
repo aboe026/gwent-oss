@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -22,7 +22,7 @@ import UnitStore from '../../../../database/stores/unit-store.js'
  * A class to modify the battlefield if avenger units are removed from the battlefield.
  */
 export default class EffectAvenger {
-  private static logger = getLogger('EffectAvenger')
+  private static logger = log4js.getLogger('EffectAvenger')
 
   /**
    * Potentially summon units if avengers are being removed from the battlefield.

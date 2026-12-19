@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
 
@@ -6,7 +6,7 @@ import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-ty
  * A class for retrieving an effect with a specific key from a list of effect database objects.
  */
 export default class GetEffectWithKey {
-  private static logger = getLogger('GetEffectWithKey')
+  private static logger = log4js.getLogger('GetEffectWithKey')
 
   /**
    * Gets an effect with a specific key from a list of database effect objects, if it exists.

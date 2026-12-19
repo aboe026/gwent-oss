@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -23,7 +23,7 @@ import UnitStore from '../../../../database/stores/unit-store.js'
  * A class to transform Berserker units when Mardroeme is played.
  */
 export default class EffectMardroeme {
-  private static logger = getLogger('EffectMardroeme')
+  private static logger = log4js.getLogger('EffectMardroeme')
 
   /**
    * Transform any Berserkers into Vildkaarls if a Mardroeme effect is in their row.

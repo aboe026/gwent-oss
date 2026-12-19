@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import env from '../env.js'
 import { getFileContents } from '@gwent-oss/node-utils'
@@ -7,7 +7,7 @@ import { getFileContents } from '@gwent-oss/node-utils'
  * A class to help with Session management.
  */
 export default class SessionUtil {
-  private static logger = getLogger('SessionUtil')
+  private static logger = log4js.getLogger('SessionUtil')
 
   /**
    * Gets the session secret configured for the instance.

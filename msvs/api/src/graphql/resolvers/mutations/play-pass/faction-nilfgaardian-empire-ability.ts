@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   FactionKey,
@@ -15,7 +15,7 @@ import UpdateHistory from '../util/update-history.js'
  * A class to handle the ability of the Nilfgaardian Empire faction.
  */
 export default class FactionNilfgaardianEmpireAbility {
-  private static logger = getLogger('FactionNilfgaardianEmpireAbility')
+  private static logger = log4js.getLogger('FactionNilfgaardianEmpireAbility')
 
   /**
    * If applicable, trigger the faction ability for Nilfgaardian Empire and make a single Nilfgaardian Empire player win a round that ended in a draw.

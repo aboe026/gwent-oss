@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { AppInfo } from '@gwent-oss/node-utils'
 import { Application } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -12,7 +12,7 @@ import pkgJson from '../../../../package.json' with { type: 'json' }
  * A class for executing the application GraphQL Query.
  */
 export default class ApplicationQuery {
-  private static logger = getLogger('ApplicationQuery')
+  private static logger = log4js.getLogger('ApplicationQuery')
 
   /**
    * Gets information about the running Application.

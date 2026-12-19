@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import GameStore from '../../../../database/stores/game-store.js'
@@ -10,7 +10,7 @@ import { ValidatedReady } from './ready-validation.js'
  * A class for implementing the ready GraphQL Mutation.
  */
 export default class ReadyImplementation {
-  private static logger = getLogger('ReadyImplementation')
+  private static logger = log4js.getLogger('ReadyImplementation')
 
   /**
    * Mark a Game as ready for a User, saving the impact that has on the game to the database.

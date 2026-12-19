@@ -1,7 +1,7 @@
 import { Document, Filter, FindOptions, ObjectId, WithoutId } from 'mongodb'
 
 import { DeckDbObject, UnitStats } from '@gwent-oss/graphql-schema/database-typings'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import Store from './store.js'
 
 /**
@@ -9,7 +9,7 @@ import Store from './store.js'
  */
 export default class DeckStore extends Store {
   static readonly COLLECTION_NAME = 'decks'
-  private static logger = getLogger('DeckStore')
+  private static logger = log4js.getLogger('DeckStore')
 
   /**
    * Adds a deck for a user to the database.

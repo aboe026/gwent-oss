@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { DeckUnitDbObject, GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -16,7 +16,7 @@ import { UnitPlayedFromDeckPayload } from '../../subscription-resolver.js'
  * A class for resolving the playUnit GraphQL Mutation.
  */
 export default class PlayUnitResolution {
-  private static logger = getLogger('PlayUnitResolution')
+  private static logger = log4js.getLogger('PlayUnitResolution')
 
   /**
    * Resolve a game after a unit has been played, passing it back on the request and publishing it for subscriptions.

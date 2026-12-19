@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -10,7 +10,7 @@ import Verifier from '../../../util/verifier.js'
  * A class to convert User database objects to their GraphQL equivalent.
  */
 export default class UserResolver {
-  private static logger = getLogger('UserResolver')
+  private static logger = log4js.getLogger('UserResolver')
 
   /**
    * Converts a single User database object to a single User GraphQL object.

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -26,7 +26,7 @@ import PresentableError from '../../../../util/presentable-error.js'
  * A class to update the Move history on a Game.
  */
 export default class UpdateHistory {
-  private static logger = getLogger('UpdateHistory')
+  private static logger = log4js.getLogger('UpdateHistory')
 
   /**
    * Add Moves in a Game with due to the deployment of a new unit to the battlefield.

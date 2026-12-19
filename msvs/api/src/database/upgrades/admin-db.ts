@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import DbConnector from '../db-connector.js'
 
@@ -7,7 +7,7 @@ import DbConnector from '../db-connector.js'
  */
 export default class AdminDb {
   static readonly DATABASE_NAME = 'admin'
-  private static logger = getLogger('AdminDb')
+  private static logger = log4js.getLogger('AdminDb')
 
   /**
    * Get the version of MongoDB that is installed on the instance interacting with.

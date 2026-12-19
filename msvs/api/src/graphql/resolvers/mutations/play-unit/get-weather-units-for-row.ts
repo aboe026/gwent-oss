@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Combat, GameDbObject, UnitDbObject, WeatherUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -8,7 +8,7 @@ import PresentableError from '../../../../util/presentable-error.js'
  * A class for getting the Units for any weather units active for a specific row in a players round.
  */
 export default class GetWeatherUnitsForRow {
-  private static logger = getLogger('GetWeatherUnitsForRow')
+  private static logger = log4js.getLogger('GetWeatherUnitsForRow')
 
   /**
    * Gets all potential Weather units for all players in a Gaem for a particular combat row.

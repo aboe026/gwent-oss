@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
@@ -8,7 +8,7 @@ import PresentableError from '../../../../util/presentable-error.js'
  * A class to mark a player as ready for a game.
  */
 export default class MarkPlayerReady {
-  private static logger = getLogger('MarkPlayerReady')
+  private static logger = log4js.getLogger('MarkPlayerReady')
 
   /**
    * Mark a player as ready for a game, so a battle can commence.

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -22,7 +22,7 @@ import ResolverUtil from '../resolver-util.js'
  * A class to convert GamePlayer database objects to their GraphQL equivalent.
  */
 export default class GamePlayerResolver {
-  private static logger = getLogger('GamePlayerResolver')
+  private static logger = log4js.getLogger('GamePlayerResolver')
   /**
    * Converts a single GamePlayer database object to a single GamePlayer GraphQL object.
    *

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import GameStore from '../../../../database/stores/game-store.js'
@@ -10,7 +10,7 @@ import { ValidatedSetDeck } from './set-deck-validation.js'
  * A class for implementing the setDeck GraphQL Mutation.
  */
 export default class SetDeckImplementation {
-  private static logger = getLogger('SetDeckImplementation')
+  private static logger = log4js.getLogger('SetDeckImplementation')
 
   /**
    * Save the deck for a game to the database.

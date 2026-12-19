@@ -1,14 +1,4 @@
-import {
-  buildSchema,
-  graphql,
-  getIntrospectionQuery,
-  GraphQLObjectType,
-  GraphQLType,
-  getNamedType,
-  isScalarType,
-  isObjectType,
-  isUnionType,
-} from 'graphql'
+import graphql from 'graphql'
 import fs from 'fs/promises'
 import path from 'path'
 
@@ -24,10 +14,10 @@ import path from 'path'
       encoding: 'utf-8',
     }
   )
-  const schema = buildSchema(schemaContents)
-  const introspectionResult = await graphql({
+  const schema = graphql.buildSchema(schemaContents)
+  const introspectionResult = await graphql.graphql({
     schema,
-    source: getIntrospectionQuery(),
+    source: graphql.getIntrospectionQuery(),
   })
   if (!introspectionResult.data) {
     throw Error(`Failed to introspect schema: "${JSON.stringify(introspectionResult.errors)}"`)
@@ -68,7 +58,7 @@ async function generateOperations({
   operationType,
   outputDir,
 }: {
-  rootType: GraphQLObjectType
+  rootType: graphql.GraphQLObjectType
   operationType: 'query' | 'mutation'
   outputDir: string
 }) {
@@ -96,24 +86,24 @@ async function generateOperations({
   }
 }
 
-function buildSelectionSet({ type, depth = 0 }: { type: GraphQLType; depth?: number }): string {
-  const namedType = getNamedType(type)
+function buildSelectionSet({ type, depth = 0 }: { type: graphql.GraphQLType; depth?: number }): string {
+  const namedType = graphql.getNamedType(type)
   const indent = '  '.repeat(depth + 2)
   const blockIndent = '  '.repeat(depth + 1)
 
-  if (isScalarType(namedType)) return ''
+  if (graphql.isScalarType(namedType)) return ''
 
-  if (isObjectType(namedType)) {
+  if (graphql.isObjectType(namedType)) {
     const fields = Object.values(namedType.getFields()).map((field) => {
-      const fieldType = getNamedType(field.type)
-      if (isScalarType(fieldType)) return `${indent}${field.name}`
+      const fieldType = graphql.getNamedType(field.type)
+      if (graphql.isScalarType(fieldType)) return `${indent}${field.name}`
       const nested = buildSelectionSet({ type: field.type, depth: depth + 1 })
       return `${indent}${field.name} ${nested}`
     })
     return `{\n${fields.join('\n')}\n${blockIndent}}`
   }
 
-  if (isUnionType(namedType)) {
+  if (graphql.isUnionType(namedType)) {
     const unionSelections = namedType.getTypes().map((member) => {
       const nested = buildSelectionSet({ type: member, depth: depth + 1 })
       return `${indent}... on ${member.name} ${nested}`

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDeck, QueryGameDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -11,7 +11,7 @@ import ResolverUtil from '../resolver-util.js'
  * A class for executing the gameDeck GraphQL Query.
  */
 export default class GameDeckQuery {
-  private static logger = getLogger('GameDeckQuery')
+  private static logger = log4js.getLogger('GameDeckQuery')
 
   /**
    * Gets the GameDeck that has potentially been set for a Game.

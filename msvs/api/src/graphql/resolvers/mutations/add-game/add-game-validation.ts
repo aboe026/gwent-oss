@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -16,7 +16,7 @@ import UserStore from '../../../../database/stores/user-store.js'
  * A class for validating the addGame GraphQL Mutation.
  */
 export default class AddGameValidation {
-  private static logger = getLogger('AddGameValidation')
+  private static logger = log4js.getLogger('AddGameValidation')
 
   /**
    * Validates the inputs for adding a new game.

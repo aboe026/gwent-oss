@@ -1,10 +1,10 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 /**
  * A class to help with CORS (Cross-Origin Resource Sharing) functionality.
  */
 export default class CorsUtil {
-  private static logger = getLogger('CorsUtil')
+  private static logger = log4js.getLogger('CorsUtil')
 
   /**
    * Resolves the given CORS origin to be used to enforce CORS policy.

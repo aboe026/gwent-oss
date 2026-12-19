@@ -1,5 +1,5 @@
-import { getLogger } from 'log4js'
 import { IncomingMessage } from 'http'
+import log4js from 'log4js'
 import MongoStore from 'connect-mongo'
 import { parse } from 'cookie'
 import { SessionData } from 'express-session'
@@ -14,7 +14,7 @@ import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
  * A class for handling authentication for WebSockets.
  */
 export default class WebSocketAuth {
-  private static logger = getLogger('WebSocketAuth')
+  private static logger = log4js.getLogger('WebSocketAuth')
 
   /**
    * Attempt to authenticate a WebSocket.

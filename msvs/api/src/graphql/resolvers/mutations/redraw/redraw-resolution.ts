@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { DeckUnit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckUnitDbObject, GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -14,7 +14,7 @@ import { UnitRedrawnPayload } from '../../subscription-resolver.js'
  * A class for resolving the redraw GraphQL Mutation.
  */
 export default class RedrawResolution {
-  private static logger = getLogger('RedrawResolution')
+  private static logger = log4js.getLogger('RedrawResolution')
 
   /**
    * Resolve a game with a unit redrawn, passing it back on the request and publishing it for subscriptions.

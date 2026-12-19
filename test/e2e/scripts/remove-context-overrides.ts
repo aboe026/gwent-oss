@@ -1,8 +1,8 @@
-import { replaceInFile } from 'replace-in-file'
+import rif from 'replace-in-file'
 
 //
 ;(async () => {
-  await replaceInFile({
+  await rif.replaceInFile({
     files: 'build/src/tests/*.e2e.test.js',
     from: /const (fixture|test) = .*/g,
     to: '',

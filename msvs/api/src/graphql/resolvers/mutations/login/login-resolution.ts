@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -8,7 +8,7 @@ import UserResolver from '../../types/user-resolver.js'
  * A class for resolving the login GraphQL Mutation.
  */
 export default class LoginResolution {
-  private static logger = getLogger('LoginResolution')
+  private static logger = log4js.getLogger('LoginResolution')
 
   /**
    * Resolve a newly logged in user, passing it back on the request.

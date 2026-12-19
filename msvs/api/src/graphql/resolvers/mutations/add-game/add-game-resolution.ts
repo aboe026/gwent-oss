@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import EventManager from '../../../event-manager.js'
@@ -13,7 +13,7 @@ import UserResolver from '../../types/user-resolver.js'
  * A class for resolving the addGame GraphQL Mutation.
  */
 export default class AddGameResolution {
-  private static logger = getLogger('AddGameResolution')
+  private static logger = log4js.getLogger('AddGameResolution')
 
   /**
    * Resolve a newly added game for a user, passing it back on the request and publishing it for subscriptions.

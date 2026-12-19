@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -30,7 +30,7 @@ import { validatePositiveInteger } from '@gwent-oss/validators'
  * Adds resources required to create decks.
  */
 export default class Upgrade2 extends Upgrade {
-  static logger = getLogger('Upgrade2')
+  static logger = log4js.getLogger('Upgrade2')
 
   /**
    * Run these upgrade operations against the database.

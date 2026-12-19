@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -20,7 +20,7 @@ import { PlayerWeatherUnit } from './get-weather-units-for-row.js'
  * A class for determining the impact the Weather effect has on units effectiveStrength.
  */
 export default class EffectWeather {
-  private static logger = getLogger('EffectWeather')
+  private static logger = log4js.getLogger('EffectWeather')
 
   /**
    * Applies potential weathering unit to battlefield, adding it unless a Clear Weather which removes all weathers.

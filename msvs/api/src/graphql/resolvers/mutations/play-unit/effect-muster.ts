@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -21,7 +21,7 @@ import UnitStore from '../../../../database/stores/unit-store.js'
  * A class to Muster units to the battlefield.
  */
 export default class EffectMuster {
-  private static logger = getLogger('EffectMuster')
+  private static logger = log4js.getLogger('EffectMuster')
 
   /**
    * Potentially muster Units to the battlefield due to a new unit deployment.

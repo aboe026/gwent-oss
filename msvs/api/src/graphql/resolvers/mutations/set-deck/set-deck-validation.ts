@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -13,7 +13,7 @@ import ResolverUtil from '../../resolver-util.js'
  * A class for validating the setDeck GraphQL Mutation.
  */
 export default class SetDeckValidation {
-  private static logger = getLogger('SetDeckValidation')
+  private static logger = log4js.getLogger('SetDeckValidation')
 
   /**
    * Validates the inputs for setting a deck for a game.

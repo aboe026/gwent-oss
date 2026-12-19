@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -13,7 +13,7 @@ import ResolverUtil from '../../resolver-util.js'
  * A class for validating the playPass GraphQL Mutation.
  */
 export default class PlayPassValidation {
-  private static logger = getLogger('PlayPassValidation')
+  private static logger = log4js.getLogger('PlayPassValidation')
 
   /**
    * Validates the inputs for a user to pass in a game.

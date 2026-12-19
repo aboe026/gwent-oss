@@ -1,5 +1,5 @@
 import { Document, Filter, ObjectId, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { DlcDbObject, DlcKey } from '@gwent-oss/graphql-schema/database-typings'
 import Store from './store.js'
@@ -9,7 +9,7 @@ import Store from './store.js'
  */
 export default class DlcStore extends Store {
   static readonly COLLECTION_NAME = 'dlcs'
-  private static logger = getLogger('DlcStore')
+  private static logger = log4js.getLogger('DlcStore')
 
   /**
    * Adds a DLC to the database.

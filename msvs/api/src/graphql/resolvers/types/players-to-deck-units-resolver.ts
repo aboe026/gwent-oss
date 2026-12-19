@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import DeckUnitResolver from './deck-unit-resolver.js'
 import { PlayersToDeckUnitDbObjects, PlayersToDeckUnits } from '../mutations/util/players-to-deck-units.js'
@@ -7,7 +7,7 @@ import { PlayersToDeckUnitDbObjects, PlayersToDeckUnits } from '../mutations/uti
  * A class to resolved the DeckUnits of PlayersToDeckUnitDbObjects.
  */
 export default class PlayersToDeckUnitsResolver {
-  private static logger = getLogger('PlayersToDeckUnitsResolver')
+  private static logger = log4js.getLogger('PlayersToDeckUnitsResolver')
 
   /**
    * Resolves the DeckUnit cards in a PlayersToDeckUnitDbObjects object.

@@ -1,5 +1,5 @@
 import express, { Express } from 'express'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import path from 'path'
 
 import { AppInfo, fileExists } from '@gwent-oss/node-utils'
@@ -12,7 +12,7 @@ import pkgJson from '../package.json' with { type: 'json' }
  * A class to handle startup and configuration of the UI server.
  */
 export default class Ui {
-  private static logger = getLogger('Ui')
+  private static logger = log4js.getLogger('Ui')
   private static clientDir: string
   private static app: Express
 

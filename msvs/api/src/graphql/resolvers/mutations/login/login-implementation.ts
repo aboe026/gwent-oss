@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -7,7 +7,7 @@ import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
  * A class for implementing the login GraphQL Mutation.
  */
 export default class LoginImplementation {
-  private static logger = getLogger('LoginImplementation')
+  private static logger = log4js.getLogger('LoginImplementation')
 
   /**
    * Authenticate a user session, adding them to the context.

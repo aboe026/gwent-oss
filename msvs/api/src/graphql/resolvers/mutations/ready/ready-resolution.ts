@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import EventManager from '../../../event-manager.js'
 import { Game } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -11,7 +11,7 @@ import { PubSubEvents } from '@gwent-oss/constants'
  * A class for resolving the ready GraphQL Mutation.
  */
 export default class ReadyResolution {
-  private static logger = getLogger('ReadyResolution')
+  private static logger = log4js.getLogger('ReadyResolution')
 
   /**
    * Resolve a game after it is marked as ready by a user, passing it back on the request and publishing it for subscriptions.

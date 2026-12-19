@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -9,7 +9,7 @@ import ResolverUtil from '../../resolver-util.js'
  * A class for validating the logout GraphQL Mutation.
  */
 export default class LogoutValidation {
-  private static logger = getLogger('LogoutValidation')
+  private static logger = log4js.getLogger('LogoutValidation')
 
   /**
    * Validates the inputs for removing a users session.

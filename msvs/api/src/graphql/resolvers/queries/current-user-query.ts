@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
@@ -11,7 +11,7 @@ import UserResolver from '../types/user-resolver.js'
  * A class for executing the currentUser GraphQL Query.
  */
 export default class CurrentUserQuery {
-  private static logger = getLogger('CurrentUserQuery')
+  private static logger = log4js.getLogger('CurrentUserQuery')
 
   /**
    * Gets the user on the session, if authenticated.

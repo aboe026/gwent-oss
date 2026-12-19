@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import env from '../../../env.js'
@@ -11,7 +11,7 @@ import { Setting, SettingKey, SettingType } from '@gwent-oss/graphql-schema/reso
  * A class for executing the settings GraphQL Query.
  */
 export default class SettingsQuery {
-  private static logger = getLogger('SettingsQuery')
+  private static logger = log4js.getLogger('SettingsQuery')
 
   /**
    * Gets the settings configured for the application.

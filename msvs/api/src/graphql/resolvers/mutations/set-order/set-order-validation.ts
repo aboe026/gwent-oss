@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject, GameDeckDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
@@ -11,7 +11,7 @@ import ResolverUtil from '../../resolver-util.js'
  * A class for validating the setOrder GraphQL Mutation.
  */
 export default class SetOrderValidation {
-  private static logger = getLogger('SetOrderValidation')
+  private static logger = log4js.getLogger('SetOrderValidation')
 
   /**
    * Validates the inputs for setting the turn order of a game.

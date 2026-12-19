@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import BattlefieldUpdates from './battlefield-updates.js'
 import CalculateGameEffectiveStrengths from '../util/calculate-game-effective-strengths.js'
@@ -18,7 +18,7 @@ import { ValidatedPlayUnit } from './play-unit-validation.js'
  * A class for implementing the playUnit GraphQL Mutation.
  */
 export default class PlayUnitImplementation {
-  private static logger = getLogger('PlayUnitImplementation')
+  private static logger = log4js.getLogger('PlayUnitImplementation')
 
   /**
    * Play a unit for a user on a game, saving the impacts that has to the game in the database.

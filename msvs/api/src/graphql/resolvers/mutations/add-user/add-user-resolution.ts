@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
@@ -8,7 +8,7 @@ import UserResolver from '../../types/user-resolver.js'
  * A class for resolving the addUser GraphQL Mutation.
  */
 export default class AddUserResolution {
-  private static logger = getLogger('AddUserResolution')
+  private static logger = log4js.getLogger('AddUserResolution')
 
   /**
    * Resolve a newly added user, passing it back on the request.

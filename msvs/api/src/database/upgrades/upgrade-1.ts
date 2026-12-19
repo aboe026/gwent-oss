@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import DbConnector from '../db-connector.js'
 import DlcStore from '../stores/dlc-store.js'
@@ -12,7 +12,7 @@ import Upgrade from './upgrade.js'
  * Creates collection and indexes for resources.
  */
 export default class Upgrade1 extends Upgrade {
-  static logger = getLogger('Upgrade1')
+  static logger = log4js.getLogger('Upgrade1')
 
   /**
    * Run these upgrade operations against the database.

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -24,7 +24,7 @@ import { PlayersToDeckUnitDbObjects, mergePlayersToDeckUnitDbObjects } from '../
  * A class for altering the units present on the battlefield due to a player move.
  */
 export default class BattlefieldUpdates {
-  private static logger = getLogger('BattlefieldUpdates')
+  private static logger = log4js.getLogger('BattlefieldUpdates')
 
   /**
    * Modifies the battlefield of the current round in a game due to the deployment of a new unit. Other units on or off the battlefield may be impacted by unit effects.

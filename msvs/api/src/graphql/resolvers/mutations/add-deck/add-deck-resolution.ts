@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Deck, DeckUnit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckAddedPayload } from '../../subscription-resolver.js'
@@ -13,7 +13,7 @@ import { DeckDbObject, FactionDbObject, LeaderDbObject } from '@gwent-oss/graphq
  * A class for resolving the addDeck GraphQL Mutation.
  */
 export default class AddDeckResolution {
-  private static logger = getLogger('AddDeckResolution')
+  private static logger = log4js.getLogger('AddDeckResolution')
 
   /**
    * Resolve a newly added deck for a user, passing it back on the request and publishing it for subscriptions.

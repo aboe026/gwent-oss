@@ -1,5 +1,5 @@
 import { Document, Filter, FindOptions, ObjectId, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import PresentableError from '../../util/presentable-error.js'
@@ -10,7 +10,7 @@ import Store from './store.js'
  */
 export default class LeaderStore extends Store {
   static readonly COLLECTION_NAME = 'leaders'
-  private static logger = getLogger('LeaderStore')
+  private static logger = log4js.getLogger('LeaderStore')
 
   /**
    * Add a Leader to the database.

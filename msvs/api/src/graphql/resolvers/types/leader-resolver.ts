@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Dlc, Faction, Leader } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -13,7 +13,7 @@ import Verifier from '../../../util/verifier.js'
  * A class to convert Leader database objects to their GraphQL equivalent.
  */
 export default class LeaderResolver {
-  private static logger = getLogger('LeaderResolver')
+  private static logger = log4js.getLogger('LeaderResolver')
 
   /**
    * Converts a single Leader database object to a single Leader GraphQL object.
