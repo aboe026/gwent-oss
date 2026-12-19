@@ -13,7 +13,7 @@
     "build-node": "yarn g:tsc --build",
     "clean": "yarn g:rimraf build coverage generated results tsconfig.tsbuildinfo",
     "codegen": "graphql-codegen --config codegen.ts",
-    "generate-docs": "yarn g:ts-node scripts/generate-node-client-docs.ts",
+    "generate-docs": "yarn g:tsx scripts/generate-node-client-docs.ts",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
     "watch": "yarn g:npm-run-all --parallel watch-codegen watch-node",

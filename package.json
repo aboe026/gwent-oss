@@ -33,7 +33,7 @@
     "g:prettier": "cd $INIT_CWD && prettier --config $PROJECT_CWD/.prettierrc.json --ignore-path $PROJECT_CWD/.prettierignore",
     "g:recurse": "yarn workspaces foreach --recursive --parallel --topological-dev --interlaced --from",
     "g:rimraf": "cd $INIT_CWD && rimraf",
-    "g:ts-node": "cd $INIT_CWD && ts-node",
+    "g:tsx": "cd $INIT_CWD && tsx",
     "g:tsc": "cd $INIT_CWD && tsc",
     "run-built": "yarn workspaces foreach --worktree --parallel --interlaced run run-built",
     "start": "yarn workspaces foreach --worktree --parallel --interlaced --exclude '@gwent-oss/test-*' run start",
@@ -64,7 +64,7 @@
     "prettier": "3.10.2",
     "rimraf": "6.1.5",
     "ts-jest": "29.4.15",
-    "ts-node": "10.9.2",
+    "tsx": "4.23.16",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"
   },

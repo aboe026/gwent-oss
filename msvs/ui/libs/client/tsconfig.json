@@ -7,11 +7,6 @@
   },
   "extends": "../../../../tsconfig",
   "include": ["src/**/*", "types"],
-  "ts-node": {
-    "compilerOptions": {
-      "module": "CommonJS"
-    }
-  },
   "references": [
     { "path": "../../../../libs/constants" },
     { "path": "../../../../libs/env" },
