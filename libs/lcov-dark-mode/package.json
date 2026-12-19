@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/lcov-dark-mode",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "Jest reporter to make locv HTML files dark mode/theme.",

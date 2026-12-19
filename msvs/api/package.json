@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/msv-api",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "GraphQL backend to play gwent-oss.",

@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/constants",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "Defined constants to share between microservices",

@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/client-env",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "Client-side runtime dynamic environment variables",

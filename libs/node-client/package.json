@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/node-client",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "A Node.js client/SDK for the gwent-oss GraphQL API",

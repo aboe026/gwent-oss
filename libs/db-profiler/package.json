@@ -1,5 +1,6 @@
 {
   "name": "@gwent-oss/db-profiler",
+  "type": "module",
   "version": "0.31.0",
   "author": "Adam Boe",
   "description": "Database profiler to analyze operations",
