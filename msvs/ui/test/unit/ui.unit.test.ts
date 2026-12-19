@@ -95,7 +95,7 @@ describe('ui', () => {
       await testConfigureImages({
         imagesDir,
         fileExistsResponse: true,
-        resolvedImagesDir: path.join(__dirname, '..', '..', 'src', imagesDir),
+        resolvedImagesDir: path.join(import.meta.dirname, '..', '..', 'src', imagesDir),
       })
     })
     it('calls server to use images dir when absolute', async () => {

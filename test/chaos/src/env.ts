@@ -3,7 +3,7 @@ import path from 'path'
 import getEnv, { bool, NODE_ENV, num, str, url } from '@gwent-oss/env'
 
 export default getEnv({
-  dotEnvFilePath: process.env.NODE_ENV === NODE_ENV.Dev ? path.join(__dirname, '..', '.env') : '',
+  dotEnvFilePath: process.env.NODE_ENV === NODE_ENV.Dev ? path.join(import.meta.dirname, '..', '.env') : '',
   specs: {
     API_URL: url({
       desc: 'The URL the GraphQL server running gwent-oss.',

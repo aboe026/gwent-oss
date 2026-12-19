@@ -27,7 +27,7 @@ describe('client-util', () => {
     })
     it('returns client directory if relative path', async () => {
       const clientDir = 'client-dir'
-      const resolvedDir = path.join(__dirname, '..', '..', 'src', clientDir)
+      const resolvedDir = path.join(import.meta.dirname, '..', '..', 'src', clientDir)
       await testGetDirectory({
         clientDir,
         fileExistsResponse: true,

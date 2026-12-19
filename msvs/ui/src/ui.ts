@@ -54,7 +54,7 @@ export default class Ui {
   private static async configureImages() {
     const imagesDir = env().IMAGES_DIR
     this.logger.trace(`imagesDir: "${imagesDir}"`)
-    const imagesPath = path.isAbsolute(imagesDir) ? imagesDir : path.join(__dirname, imagesDir)
+    const imagesPath = path.isAbsolute(imagesDir) ? imagesDir : path.join(import.meta.dirname, imagesDir)
     this.logger.trace(`imagesPath: "${imagesPath}"`)
     if (!(await fileExists(imagesPath))) {
       throw Error(`IMAGES_DIR "${imagesPath}" does not exist.`)

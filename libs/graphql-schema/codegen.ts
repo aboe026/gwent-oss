@@ -37,7 +37,7 @@ const config: CodegenConfig = {
         },
         {
           add: {
-            content: getSchemaWithoutDirectives(path.join(__dirname, 'src', 'schema.gql')),
+            content: getSchemaWithoutDirectives(path.join(import.meta.dirname, 'src', 'schema.gql')),
           },
         },
         {

@@ -9,7 +9,7 @@ import getEnv, { email, NODE_ENV, num, port, str, url } from '@gwent-oss/env'
  */
 export default function env() {
   return getEnv({
-    dotEnvFilePath: process.env.NODE_ENV === NODE_ENV.Dev ? path.join(__dirname, '..', '.env') : '',
+    dotEnvFilePath: process.env.NODE_ENV === NODE_ENV.Dev ? path.join(import.meta.dirname, '..', '.env') : '',
     specs: {
       API_BASE_URL: url({
         desc: 'The base URL the gwent-oss API is running on (should contain /graphql and /subscribe endpoints)',

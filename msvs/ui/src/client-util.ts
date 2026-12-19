@@ -21,7 +21,7 @@ export default class ClientUtil {
     ClientUtil.logger.trace(`clientDir: "${clientDir}"`)
 
     if (!path.isAbsolute(clientDir)) {
-      clientDir = path.join(__dirname, clientDir)
+      clientDir = path.join(import.meta.dirname, clientDir)
     }
 
     ClientUtil.logger.debug(`Client directory resolved to "${clientDir}"`)

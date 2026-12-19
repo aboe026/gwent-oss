@@ -18,9 +18,12 @@ import path from 'path'
  * for ingestion by the node-client so it automatically has everything
  */
 ;(async () => {
-  const schemaContents = await fs.readFile(path.join(__dirname, '../../graphql-schema/generated/complete-schema.gql'), {
-    encoding: 'utf-8',
-  })
+  const schemaContents = await fs.readFile(
+    path.join(import.meta.dirname, '../../graphql-schema/generated/complete-schema.gql'),
+    {
+      encoding: 'utf-8',
+    }
+  )
   const schema = buildSchema(schemaContents)
   const introspectionResult = await graphql({
     schema,
@@ -30,7 +33,7 @@ import path from 'path'
     throw Error(`Failed to introspect schema: "${JSON.stringify(introspectionResult.errors)}"`)
   }
 
-  const docOutputDir = path.join(__dirname, '../generated/docs')
+  const docOutputDir = path.join(import.meta.dirname, '../generated/docs')
   await fs.rm(docOutputDir, {
     recursive: true,
     force: true,

@@ -33,7 +33,7 @@ const config: any = {
       },
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       after: async (ctx: any) => {
-        const profilerFile = path.join(__dirname, '..', 'perf', 'profiling.json')
+        const profilerFile = path.join(import.meta.dirname, '..', 'perf', 'profiling.json')
         await profiler.stop()
         await profiler.recordToFile(profilerFile)
         const violations = await profiler.getViolations(profilerFile)

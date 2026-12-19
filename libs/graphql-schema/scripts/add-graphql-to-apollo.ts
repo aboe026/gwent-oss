@@ -6,7 +6,7 @@ import path from 'path'
  * So frontend code has access to Documents and gql/fragment-masking in single import
  */
 ;(async () => {
-  const indexFilePath = path.join(__dirname, '..', 'generated', 'apollo', 'index.ts')
+  const indexFilePath = path.join(import.meta.dirname, '..', 'generated', 'apollo', 'index.ts')
   await ensureLineInFile({
     filePath: indexFilePath,
     line: 'export * from "./graphql.js";',

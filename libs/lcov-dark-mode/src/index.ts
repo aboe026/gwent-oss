@@ -60,7 +60,7 @@ export async function addDarkMode({
   maxWaitMilliseconds?: number
 }) {
   const baseCssPath = path.join(coverageDirectory, 'lcov-report', 'base.css')
-  const darkModeCss = await readFile(path.join(__dirname, 'dark-mode.css'), {
+  const darkModeCss = await readFile(path.join(import.meta.dirname, 'dark-mode.css'), {
     encoding: 'utf-8',
   })
   await waitForFileToExist({
