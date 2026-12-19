@@ -100,6 +100,7 @@ describe('FactionNorthernRealmsAbility', () => {
               }),
             ],
           }),
+          debugCalls: [[`${logPrefix} nobody won the last round, so cannot trigger Northern Realms faction ability.`]],
         })
       })
       it('does not add move to history if not northern realms faction and round won', async () => {
@@ -128,6 +129,11 @@ describe('FactionNorthernRealmsAbility', () => {
           }),
           expectedRoundWinnerId: userId,
           factionGetResponse: TestUtil.getDbFaction({}),
+          debugCalls: [
+            [
+              `${logPrefix} round winner deck is not Northern Realms faction, so cannot trigger Northern Realms faction ability.`,
+            ],
+          ],
         })
       })
       it('does not move undrawn if no available but adds move to history without impact if northern realms faction and round won', async () => {

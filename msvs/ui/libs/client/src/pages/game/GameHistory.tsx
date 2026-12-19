@@ -526,7 +526,7 @@ function renderImpacts({
 }) {
   const cardSelectedUnit = useFragment(UnitFragmentDoc, cardSelected?.unitFragment?.unit)
   const groups =
-    factionKey === FactionKey.ScoiaTael
+    factionKey === FactionKey.ScoiaTael || factionKey === FactionKey.NilfgaardianEmpire
       ? [impacts]
       : groupBy({
           array: impacts,
@@ -599,7 +599,10 @@ function renderImpacts({
             let title = unitForImpact?.name
             if (!title && effectKey === EffectKey.Medic) {
               title = 'Choosing...'
-            } else if (!title && factionKey !== FactionKey.ScoiaTael) {
+            } else if (
+              !title &&
+              (!factionKey || ![FactionKey.ScoiaTael, FactionKey.NilfgaardianEmpire].includes(factionKey))
+            ) {
               title = 'Secret'
             }
             const knownUnit = unitForImpact && gameUnitForImpact
@@ -625,7 +628,7 @@ function renderImpacts({
                   }
                 }}
               >
-                {factionKey !== FactionKey.ScoiaTael && (
+                {(!factionKey || ![FactionKey.ScoiaTael, FactionKey.NilfgaardianEmpire].includes(factionKey)) && (
                   <ContainerFixedAspectRatio aspectRatio="309 / 444" width="25%">
                     {knownUnit ? (
                       <img

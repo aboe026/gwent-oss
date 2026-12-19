@@ -30,6 +30,10 @@ export default getEnv({
       desc: 'Whether errors due to invalid/expired/self-signed certificates should be ignored or not.',
       default: false,
     }),
+    MEMORY_LOG_INTERVAL_MS: num({
+      desc: 'The number of milliseconds that Memory statistics should be logged to the console. Set to 0 to disable such logging.',
+      default: 0,
+    }),
     MONGO_DB: str({
       desc: 'The name of the MongoDB database to interact with',
       default: 'gwent-oss-e2e',

@@ -100,7 +100,15 @@ export default class FactionNorthernRealmsAbility {
           playerId: roundWinner.user,
           move: factionMove,
         })
+      } else {
+        FactionNorthernRealmsAbility.logger.debug(
+          `${logPrefix} round winner deck is not Northern Realms faction, so cannot trigger Northern Realms faction ability.`
+        )
       }
+    } else {
+      FactionNorthernRealmsAbility.logger.debug(
+        `${logPrefix} nobody won the last round, so cannot trigger Northern Realms faction ability.`
+      )
     }
   }
 }

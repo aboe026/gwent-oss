@@ -9,6 +9,7 @@ import {
   useFragment,
 } from '@gwent-oss/graphql-schema/apollo-typings'
 import { HTML_CLASSES, HTML_IDS, ROUTES } from '@gwent-oss/constants'
+import './GameSummary.css'
 
 /**
  * A breakdown of the results of a finished Game.

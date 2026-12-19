@@ -5,6 +5,7 @@ import CalculateGameEffectiveStrengths from '../util/calculate-game-effective-st
 import DiscardRoundUnits from './discard-round-units'
 import EffectAvenger from '../play-unit/effect-avenger'
 import FactionMonstersAbility from './faction-monsters-ability'
+import FactionNilfgaardianEmpireAbility from './faction-nilfgaardian-empire-ability'
 import FactionNorthernRealmsAbility from './faction-northern-realms-ability'
 import FactionSkelligeAbility from './faction-skellige-ability'
 import {
@@ -66,6 +67,10 @@ export default class PlayPassImplementation {
     })
     if (roundOver) {
       SetRoundResults.setRoundResults({
+        game,
+        logPrefix,
+      })
+      await FactionNilfgaardianEmpireAbility.attemptAbility({
         game,
         logPrefix,
       })

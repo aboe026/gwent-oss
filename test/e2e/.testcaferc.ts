@@ -52,6 +52,7 @@ const config: any = {
         t.ctx.start = new Date().getTime()
         await t.resizeWindow(env.WINDOW_WIDTH, env.WINDOW_HEIGHT)
       },
+      after: () => {}, // Workaround to prevent memory leak and OOM (see https://github.com/DevExpress/testcafe/issues/8595)
     },
   },
   reporter: [
@@ -74,6 +75,21 @@ const config: any = {
 if (process.env.START_APP === 'true') {
   config.appCommand = 'yarn start-app'
   config.appInitDelay = 10000
+}
+
+function logMemoryUsage(label: string) {
+  const usage = process.memoryUsage()
+  const toGB = (value: any) => (value / 1024 ** 3).toFixed(2)
+
+  console.log(
+    `[Memory Usage] RSS: ${toGB(usage.rss)} GB | Heap: ${toGB(usage.heapUsed)}/${toGB(usage.heapTotal)} GB | External: ${toGB(usage.external)} GB | ArrayBuffers: ${toGB(usage.arrayBuffers)} GB | ${label}`
+  )
+}
+
+if (env.MEMORY_LOG_INTERVAL_MS > 0) {
+  setInterval(() => {
+    logMemoryUsage(`Periodic (${env.MEMORY_LOG_INTERVAL_MS} ms)`)
+  }, env.MEMORY_LOG_INTERVAL_MS)
 }
 
 module.exports = config

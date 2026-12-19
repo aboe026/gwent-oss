@@ -292,26 +292,6 @@ test('Order automatically set if both are ScoiaTael', async (t) => {
   await GamePage.verifyCoinToss({
     won: gameManager.self.gamePlayer.turn === PlayerTurn.Future ? true : false,
   })
-  gameManager.moves = [
-    [
-      {
-        unitName: factionName,
-        userName: gameManager.self.gamePlayer.name,
-        impacts: {
-          factionKey: FactionKey.ScoiaTael,
-          number: 0,
-        },
-      },
-      {
-        unitName: factionName,
-        userName: gameManager.opponent.gamePlayer.name,
-        impacts: {
-          factionKey: FactionKey.ScoiaTael,
-          number: 0,
-        },
-      },
-    ],
-  ]
   await GamePage.toggleImpacts({
     userName: gameManager.self.gamePlayer.name,
     round: 1,

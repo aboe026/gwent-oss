@@ -797,8 +797,9 @@ test('Can see reason for morale in opponents fullcard details', async (t) => {
 test('Morale scores persist to end of game', async (t) => {
   const unitName1 = 'Milva'
   const unitName2 = 'Olgierd Von Everec'
-  const unitName3 = 'Black Infantry Archer'
-  const unitName4 = 'Triss Merigold'
+  const unitName3 = 'Ves'
+  const unitName4 = 'Dethmold'
+  const unitName5 = 'Ballista'
   const gameManager = await createGameManager({
     label: `${getScenario(t)}-${t.ctx.start}`,
     self: {
@@ -806,8 +807,8 @@ test('Morale scores persist to end of game', async (t) => {
       handUnitNames: [unitName1, unitName2],
     },
     opponent: {
-      faction: FactionKey.NilfgaardianEmpire,
-      handUnitNames: [unitName3, unitName4],
+      faction: FactionKey.NorthernRealms,
+      handUnitNames: [unitName3, unitName4, unitName5],
     },
   })
   // round 1
@@ -816,6 +817,7 @@ test('Morale scores persist to end of game', async (t) => {
   await gameManager.deploy({
     unitName: unitName2,
     combat: Combat.Ranged,
+    eligibleCombats: [Combat.Close, Combat.Ranged],
     moraling: [
       {
         name: unitName1,
@@ -832,12 +834,14 @@ test('Morale scores persist to end of game', async (t) => {
     ],
     impacts: 1,
   })
-  await gameManager.deploy({ unitName: unitName4 })
+  await gameManager.deploy({ unitName: unitName4, combat: Combat.Ranged })
   await gameManager.pass({})
+  await gameManager.deploy({ unitName: unitName5, combat: Combat.Siege })
   await gameManager.pass({})
   // round 2
   await gameManager.pass({})
   await gameManager.initialize({})
+
   await gameManager.pass({
     victors: [gameManager.self.gamePlayer.name],
   })

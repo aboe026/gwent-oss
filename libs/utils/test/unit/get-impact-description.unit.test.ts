@@ -172,7 +172,7 @@ describe('getImpactDescription', () => {
         getImpactDescription({
           factionKey: FactionKey.NilfgaardianEmpire,
         })
-      ).toEqual('won the round instead of sharing a draw')
+      ).toEqual('lost the round instead of sharing a draw')
     })
     it('returns correct text for Northern Realms', () => {
       expect(
