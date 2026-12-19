@@ -12,10 +12,10 @@ import {
   FieldUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from './get-effect-with-key'
-import { ImpactsByUnitId } from '../../resolver-util'
+import GetEffectWithKey from './get-effect-with-key.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
 import { sortObjectArray } from '@gwent-oss/utils'
-import UnitStore from '../../../../database/stores/unit-store'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * A class to Muster units to the battlefield.

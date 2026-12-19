@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
-import mergeImpacts from '../../src/graphql/resolvers/mutations/play-unit/merge-impacts'
-import TestUtil from '../util/test-util'
+import mergeImpacts from '../../src/graphql/resolvers/mutations/play-unit/merge-impacts.js'
+import TestUtil from '../util/test-util.js'
 
 describe('merge-impacts', () => {
   describe('single', () => {

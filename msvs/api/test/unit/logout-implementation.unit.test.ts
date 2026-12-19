@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import LogoutImplementation from '../../src/graphql/resolvers/mutations/logout/logout-implementation'
-import TestUtil from '../util/test-util'
+import LogoutImplementation from '../../src/graphql/resolvers/mutations/logout/logout-implementation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('logout-implementation', () => {
   it('returns false if userId undefined', () => {

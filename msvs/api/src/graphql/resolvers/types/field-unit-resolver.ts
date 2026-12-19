@@ -1,7 +1,7 @@
 import { Combat, FieldUnit, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { FieldUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FieldUnitEffectResolver from './field-unit-effect-resolver'
-import UnitResolver from './unit-resolver'
+import FieldUnitEffectResolver from './field-unit-effect-resolver.js'
+import UnitResolver from './unit-resolver.js'
 
 /**
  * A class to convert FieldUnit database objects to their GraphQL equivalent.

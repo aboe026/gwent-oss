@@ -8,9 +8,9 @@ import {
   ImpactDbObject,
   PlayerCombatRowDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import EffectDecoy, { PotentialDecoy } from '../../src/graphql/resolvers/mutations/play-unit/effect-decoy'
-import PresentableError from '../../src/util/presentable-error'
-import TestUtil from '../util/test-util'
+import EffectDecoy, { PotentialDecoy } from '../../src/graphql/resolvers/mutations/play-unit/effect-decoy.js'
+import PresentableError from '../../src/util/presentable-error.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-decoy', () => {
   describe('decoyFromBattlefield', () => {

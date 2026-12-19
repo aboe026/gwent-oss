@@ -1,9 +1,9 @@
-import EventManager from '../../src/graphql/event-manager'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution'
+import EventManager from '../../src/graphql/event-manager.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('play-pass-resolution', () => {
   it('returns resolved game if round not over', async () => {

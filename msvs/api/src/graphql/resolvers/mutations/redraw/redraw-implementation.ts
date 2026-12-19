@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
 import { DeckUnitDbObject, GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../../../database/stores/game-store'
-import PresentableError from '../../../../util/presentable-error'
-import RedrawUnit from './redraw-unit'
-import { ValidatedRedraw } from './redraw-validation'
+import GameStore from '../../../../database/stores/game-store.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import RedrawUnit from './redraw-unit.js'
+import { ValidatedRedraw } from './redraw-validation.js'
 
 /**
  * A class for implemeting the redraw GraphQL Mutation.

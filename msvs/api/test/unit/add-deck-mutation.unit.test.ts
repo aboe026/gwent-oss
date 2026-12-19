@@ -1,13 +1,13 @@
 import { GraphQLResolveInfo } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import AddDeckImplementation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-implementation'
-import AddDeckMutation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-mutation'
-import AddDeckValidation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation'
+import AddDeckImplementation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-implementation.js'
+import AddDeckMutation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-mutation.js'
+import AddDeckValidation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionKey, MutationAddDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import TestUtil from '../util/test-util'
-import AddDeckResolution from '../../src/graphql/resolvers/mutations/add-deck/add-deck-resolution'
+import TestUtil from '../util/test-util.js'
+import AddDeckResolution from '../../src/graphql/resolvers/mutations/add-deck/add-deck-resolution.js'
 
 describe('add-deck-mutation', () => {
   it('throws error if validation throws error', async () => {

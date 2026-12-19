@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb'
 
-import EventManager from '../../src/graphql/event-manager'
+import EventManager from '../../src/graphql/event-manager.js'
 import {
   FactionDbObject,
   GameDbObject,
@@ -8,15 +8,15 @@ import {
   GameStatus,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability'
-import FactionStore from '../../src/database/stores/faction-store'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import GameStore from '../../src/database/stores/game-store'
+import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import GameStore from '../../src/database/stores/game-store.js'
 import * as gwentUtils from '@gwent-oss/utils'
-import * as initializeNewRound from '../../src/graphql/resolvers/mutations/util/initialize-new-round'
+import * as initializeNewRound from '../../src/graphql/resolvers/mutations/util/initialize-new-round.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order'
-import TestUtil from '../util/test-util'
+import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-game-turn-order', () => {
   const userId = new ObjectId().toString()

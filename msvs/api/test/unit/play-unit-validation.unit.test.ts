@@ -13,17 +13,17 @@ import {
   UnitDbObject,
   UserDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore from '../../src/database/stores/effect-store'
+import EffectStore from '../../src/database/stores/effect-store.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
 import PlayUnitValidation, {
   ValidatedDecoy,
 } from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('play-unit-validation', () => {
   describe('playUnitValidation', () => {

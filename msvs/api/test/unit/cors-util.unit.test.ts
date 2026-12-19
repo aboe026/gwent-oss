@@ -1,4 +1,4 @@
-import CorsUtil from '../../src/util/cors-util'
+import CorsUtil from '../../src/util/cors-util.js'
 
 describe('cors-util', () => {
   describe('resolveCorsOrigin', () => {

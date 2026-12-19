@@ -1,6 +1,6 @@
 import fs from 'fs/promises'
 
-import fileExists from '../src/file-exists'
+import fileExists from '../src/file-exists.js'
 
 describe('file-exists', () => {
   it('returns false if access throws error', async () => {

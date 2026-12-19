@@ -2,7 +2,7 @@ import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GamePlayerDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 import { sortObjectArray } from '@gwent-oss/utils'
 
 /**

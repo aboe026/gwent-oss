@@ -3,12 +3,12 @@ import { ObjectId } from 'mongodb'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { FactionKey, QueryLeadersArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
-import LeadersQuery from '../../src/graphql/resolvers/queries/leaders-query'
-import LeaderStore from '../../src/database/stores/leader-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
+import LeadersQuery from '../../src/graphql/resolvers/queries/leaders-query.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 
 describe('leaders-query', () => {
   describe('leaders', () => {

@@ -1,10 +1,10 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import LoginImplementation from '../../src/graphql/resolvers/mutations/login/login-implementation'
-import LoginMutation from '../../src/graphql/resolvers/mutations/login/login-mutation'
-import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation'
-import LoginResolution from '../../src/graphql/resolvers/mutations/login/login-resolution'
+import LoginImplementation from '../../src/graphql/resolvers/mutations/login/login-implementation.js'
+import LoginMutation from '../../src/graphql/resolvers/mutations/login/login-mutation.js'
+import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation.js'
+import LoginResolution from '../../src/graphql/resolvers/mutations/login/login-resolution.js'
 import { MutationLoginArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('login-mutation', () => {
   describe('loginMutation', () => {

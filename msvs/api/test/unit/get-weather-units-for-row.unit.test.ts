@@ -4,7 +4,7 @@ import { Combat, GameDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/da
 import GetWeatherUnitsForRow, {
   PlayerWeatherUnit,
 } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('GetWeatherUnitsForRow', () => {
   describe('getWeatherUnitsForRow', () => {

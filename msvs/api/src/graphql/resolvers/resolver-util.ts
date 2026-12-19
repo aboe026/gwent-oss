@@ -14,11 +14,11 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GraphQLResolveInfo } from 'graphql'
 import { MoveType, RequestedFields } from '@gwent-oss/graphql-schema'
-import PresentableError from '../../util/presentable-error'
+import PresentableError from '../../util/presentable-error.js'
 import { REDACTED } from '@gwent-oss/constants'
 import { Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import UnitResolver from './types/unit-resolver'
-import UserResolver from './types/user-resolver'
+import UnitResolver from './types/unit-resolver.js'
+import UserResolver from './types/user-resolver.js'
 
 /**
  * A class for common utilities used across resolvers.

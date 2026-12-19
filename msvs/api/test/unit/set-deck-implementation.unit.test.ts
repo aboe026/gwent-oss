@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../src/database/stores/game-store'
-import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation'
-import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation.js'
+import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-deck-implementation', () => {
   const userId = new ObjectId()

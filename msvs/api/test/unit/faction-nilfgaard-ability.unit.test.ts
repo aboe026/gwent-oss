@@ -1,11 +1,11 @@
 import { ObjectId } from 'mongodb'
 
 import { FactionDbObject, FactionKey, GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import FactionNilfgaardianEmpireAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-nilfgaardian-empire-ability'
-import FactionStore from '../../src/database/stores/faction-store'
+import FactionNilfgaardianEmpireAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-nilfgaardian-empire-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('FactionNilfgaardianEmpireAbility', () => {
   const logPrefix = 'log-prefix'

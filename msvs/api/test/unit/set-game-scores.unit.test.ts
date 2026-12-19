@@ -1,6 +1,6 @@
-import deepClone from '../util/deep-clone'
-import setGameScores, { getUnitsScore } from '../../src/graphql/resolvers/mutations/util/set-game-scores'
-import TestUtil from '../util/test-util'
+import deepClone from '../util/deep-clone.js'
+import setGameScores, { getUnitsScore } from '../../src/graphql/resolvers/mutations/util/set-game-scores.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-game-scores', () => {
   describe('setGameScores', () => {

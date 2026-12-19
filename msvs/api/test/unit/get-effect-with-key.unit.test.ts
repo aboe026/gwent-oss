@@ -1,6 +1,6 @@
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import TestUtil from '../util/test-util'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-effect-with-key', () => {
   const logPrefix = 'log-prefix'

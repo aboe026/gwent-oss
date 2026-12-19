@@ -1,10 +1,10 @@
-import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation'
-import AddGameMutation from '../../src/graphql/resolvers/mutations/add-game/add-game-mutation'
-import AddGameResolution from '../../src/graphql/resolvers/mutations/add-game/add-game-resolution'
-import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation'
+import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation.js'
+import AddGameMutation from '../../src/graphql/resolvers/mutations/add-game/add-game-mutation.js'
+import AddGameResolution from '../../src/graphql/resolvers/mutations/add-game/add-game-resolution.js'
+import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationAddGameArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('add-game-mutation', () => {
   describe('addGameMutation', () => {

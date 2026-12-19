@@ -1,13 +1,13 @@
-import ApiClient from '../util/api-client'
-import Banner from '../components/banner'
-import DeckPage from '../page-objects/deck-page'
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import E2eUtil from '../util/e2e-util'
-import HomePage from '../page-objects/home-page'
-import LoginPage from '../page-objects/login-page'
-import LogoutPage from '../page-objects/logout-page'
-import ProfilePage from '../page-objects/profile-page'
-import SignupPage from '../page-objects/signup-page'
+import ApiClient from '../util/api-client.js'
+import Banner from '../components/banner.js'
+import DeckPage from '../page-objects/deck-page.js'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import E2eUtil from '../util/e2e-util.js'
+import HomePage from '../page-objects/home-page.js'
+import LoginPage from '../page-objects/login-page.js'
+import LogoutPage from '../page-objects/logout-page.js'
+import ProfilePage from '../page-objects/profile-page.js'
+import SignupPage from '../page-objects/signup-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

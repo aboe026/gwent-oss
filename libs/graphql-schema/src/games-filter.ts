@@ -1,4 +1,4 @@
-import { FactionKey, GameStatus } from '../generated/resolver-typings'
+import { FactionKey, GameStatus } from '../generated/resolver-typings.js'
 
 export enum SORT_FIELD {
   Created = 'created',

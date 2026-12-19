@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Game, MutationPlayUnitArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GraphQLResolveInfo } from 'graphql'
-import PlayUnitImplementation from './play-unit-implementation'
-import PlayUnitResolution from './play-unit-resolution'
-import PlayUnitValidation from './play-unit-validation'
+import PlayUnitImplementation from './play-unit-implementation.js'
+import PlayUnitResolution from './play-unit-resolution.js'
+import PlayUnitValidation from './play-unit-validation.js'
 
 /**
  * A class for executing the playUnit GraphQL Mutation.

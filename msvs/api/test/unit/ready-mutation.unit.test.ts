@@ -1,11 +1,11 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationReadyArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation'
-import ReadyMutation from '../../src/graphql/resolvers/mutations/ready/ready-mutation'
-import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution'
-import ReadyValidation from '../../src/graphql/resolvers/mutations/ready/ready-validation'
-import TestUtil from '../util/test-util'
+import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation.js'
+import ReadyMutation from '../../src/graphql/resolvers/mutations/ready/ready-mutation.js'
+import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution.js'
+import ReadyValidation from '../../src/graphql/resolvers/mutations/ready/ready-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-mutation', () => {
   describe('readyMutation', () => {

@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
-import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability'
+import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability.js'
 import { GamePlayerDbObject, ImpactDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('FactionScoiaTaelAbility', () => {
   describe('attemptAbility', () => {

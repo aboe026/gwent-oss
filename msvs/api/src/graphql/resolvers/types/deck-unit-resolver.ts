@@ -1,6 +1,6 @@
 import { DeckUnit, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UnitResolver from './unit-resolver'
+import UnitResolver from './unit-resolver.js'
 
 /**
  * A class to convert DeckUnit database objects to their GraphQL equivalent.

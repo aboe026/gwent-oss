@@ -1,9 +1,9 @@
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UsernameAvailableQuery from '../../src/graphql/resolvers/queries/username-available'
+import UsernameAvailableQuery from '../../src/graphql/resolvers/queries/username-available.js'
 import { USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('username-available', () => {
   describe('invalid', () => {

@@ -1,8 +1,8 @@
 import path from 'path'
 import replaceInFile from 'replace-in-file'
 
-import ClientUtil from '../../src/client-util'
-import * as env from '../../src/env'
+import ClientUtil from '../../src/client-util.js'
+import * as env from '../../src/env.js'
 import * as nodeUtils from '@gwent-oss/node-utils'
 
 describe('client-util', () => {

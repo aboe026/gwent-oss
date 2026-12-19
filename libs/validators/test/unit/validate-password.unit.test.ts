@@ -1,4 +1,4 @@
-import validatePassword from '../../src/validate-password'
+import validatePassword from '../../src/validate-password.js'
 
 describe('validatePassword', () => {
   describe('invalid', () => {

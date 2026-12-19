@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import env from '../../../env'
+import env from '../../../env.js'
 import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 import { Setting, SettingKey, SettingType } from '@gwent-oss/graphql-schema/resolver-typings'
 
 /**

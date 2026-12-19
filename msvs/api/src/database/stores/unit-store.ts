@@ -2,7 +2,7 @@ import { Document, Filter, FilterOperators, FindOptions, ObjectId, WithoutId } f
 import { getLogger } from 'log4js'
 
 import { Combat, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for Units a User can add to their Deck.

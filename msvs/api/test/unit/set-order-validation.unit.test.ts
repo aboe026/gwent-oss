@@ -1,12 +1,12 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 import SetOrderValidation, {
   ValidatedSetOrder,
 } from '../../src/graphql/resolvers/mutations/set-order/set-order-validation'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('set-order-validation', () => {
   it('throws error if isAuthenticated throws error', async () => {

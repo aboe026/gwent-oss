@@ -2,11 +2,11 @@ import cookieParser from 'cookie-parser'
 import { IncomingMessage } from 'http'
 import MongoStore from 'connect-mongo'
 
-import CorsUtil from '../../src/util/cors-util'
-import * as env from '../../src/env'
-import SessionUtil from '../../src/util/session-util'
-import TestUtil from '../util/test-util'
-import WebSocketAuth, { SessionDataWithUser } from '../../src/auth/websocket-auth'
+import CorsUtil from '../../src/util/cors-util.js'
+import * as env from '../../src/env.js'
+import SessionUtil from '../../src/util/session-util.js'
+import TestUtil from '../util/test-util.js'
+import WebSocketAuth, { SessionDataWithUser } from '../../src/auth/websocket-auth.js'
 
 describe('websocket-auth', () => {
   describe('authenticate', () => {

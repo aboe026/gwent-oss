@@ -2,12 +2,12 @@ import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Dlc, Faction, Leader } from '@gwent-oss/graphql-schema/resolver-typings'
-import DlcResolver from './dlc-resolver'
+import DlcResolver from './dlc-resolver.js'
 import { FactionDbObject, LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionResolver from './faction-resolver'
+import FactionResolver from './faction-resolver.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import LeaderStore from '../../../database/stores/leader-store'
-import Verifier from '../../../util/verifier'
+import LeaderStore from '../../../database/stores/leader-store.js'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert Leader database objects to their GraphQL equivalent.

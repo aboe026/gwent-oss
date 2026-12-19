@@ -5,8 +5,8 @@ import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { GraphQLResolveInfo } from 'graphql'
 import { MutationReadyArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the ready GraphQL Mutation.

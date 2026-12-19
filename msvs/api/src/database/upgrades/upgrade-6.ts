@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
-import AdminDb from './admin-db'
-import DbConnector from '../db-connector'
-import env from '../../env'
+import AdminDb from './admin-db.js'
+import DbConnector from '../db-connector.js'
+import env from '../../env.js'
 import semver from 'semver'
-import Upgrade from './upgrade'
+import Upgrade from './upgrade.js'
 
 /**
  * Updates the Feature Compatibility Version (FCV) of the MongoDB instance to be "9.0".

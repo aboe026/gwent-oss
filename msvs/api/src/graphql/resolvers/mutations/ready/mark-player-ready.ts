@@ -2,7 +2,7 @@ import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to mark a player as ready for a game.

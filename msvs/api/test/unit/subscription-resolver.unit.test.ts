@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Deck, Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import EventManager from '../../src/graphql/event-manager'
+import EventManager from '../../src/graphql/event-manager.js'
 import { PubSubEvents } from '@gwent-oss/constants'
 import SubscriptionResolver, {
   DeckAddedPayload,
@@ -18,7 +18,7 @@ import SubscriptionResolver, {
   UnitPlayedOnGamePayload,
   UnitRedrawnPayload,
 } from '../../src/graphql/resolvers/subscription-resolver'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('subscription-resolver', () => {

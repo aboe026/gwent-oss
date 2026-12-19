@@ -1,8 +1,8 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
-import LoginImplementation from './login-implementation'
-import LoginResolution from './login-resolution'
-import LoginValidation from './login-validation'
+import LoginImplementation from './login-implementation.js'
+import LoginResolution from './login-resolution.js'
+import LoginValidation from './login-validation.js'
 import { MutationLoginArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'
 
 /**

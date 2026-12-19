@@ -12,12 +12,12 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from './get-effect-with-key'
-import GetFieldUnits from '../../util/get-field-units'
+import GetEffectWithKey from './get-effect-with-key.js'
+import GetFieldUnits from '../../util/get-field-units.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import getUnitIdsWithEffect from './get-unit-ids-with-effect'
-import { ImpactsByUnitId } from '../../resolver-util'
-import UnitStore from '../../../../database/stores/unit-store'
+import getUnitIdsWithEffect from './get-unit-ids-with-effect.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * A class to transform Berserker units when Mardroeme is played.

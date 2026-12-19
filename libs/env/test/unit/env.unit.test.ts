@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import * as envalid from 'envalid'
 
-import getEnv, { bool, email, host, json, num, port, str, url } from '../../src/env'
+import getEnv, { bool, email, host, json, num, port, str, url } from '../../src/env.js'
 
 jest.mock('envalid', () => {
   return {

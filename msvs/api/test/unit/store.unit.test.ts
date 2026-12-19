@@ -1,7 +1,7 @@
 import { MongoError, ObjectId, ReturnDocument } from 'mongodb'
 
-import DbConnector from '../../src/database/db-connector'
-import Store from '../../src/database/stores/store'
+import DbConnector from '../../src/database/db-connector.js'
+import Store from '../../src/database/stores/store.js'
 
 describe('store', () => {
   describe('getCollection', () => {

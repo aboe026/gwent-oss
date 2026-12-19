@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, GameDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import { getGame, getUnits, updateGame } from './db-util'
+import { getGame, getUnits, updateGame } from './db-util.js'
 
 /**
  * Ensures all the desired units are in the game hand for the user, swapping out with units in their draw pile if necessary.

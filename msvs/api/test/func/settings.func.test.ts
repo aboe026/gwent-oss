@@ -1,8 +1,8 @@
 import { graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import env from '../../src/env'
-import schema from '../../src/graphql/executable-schema'
+import env from '../../src/env.js'
+import schema from '../../src/graphql/executable-schema.js'
 import { SettingKey, SettingType } from '@gwent-oss/graphql-schema/resolver-typings'
 
 describe('settings', () => {

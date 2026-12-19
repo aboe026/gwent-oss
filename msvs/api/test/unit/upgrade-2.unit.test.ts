@@ -11,17 +11,17 @@ import {
   LeaderDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import dlcs from '../../src/database/upgrades/resources/dlcs.json'
-import DlcStore, { AddDlcInput } from '../../src/database/stores/dlc-store'
-import effects from '../../src/database/upgrades/resources/effects.json'
-import EffectStore, { AddEffectInput } from '../../src/database/stores/effect-store'
-import factions from '../../src/database/upgrades/resources/factions.json'
-import FactionStore, { AddFactionInput } from '../../src/database/stores/faction-store'
+import dlcs from '../../src/database/upgrades/resources/dlcs.json' with { type: 'json' }
+import DlcStore, { AddDlcInput } from '../../src/database/stores/dlc-store.js'
+import effects from '../../src/database/upgrades/resources/effects.json' with { type: 'json' }
+import EffectStore, { AddEffectInput } from '../../src/database/stores/effect-store.js'
+import factions from '../../src/database/upgrades/resources/factions.json' with { type: 'json' }
+import FactionStore, { AddFactionInput } from '../../src/database/stores/faction-store.js'
 import { GetUnitStats } from '@gwent-oss/utils'
-import leaders from '../../src/database/upgrades/resources/leaders.json'
-import LeaderStore, { AddLeaderInput } from '../../src/database/stores/leader-store'
-import units from '../../src/database/upgrades/resources/units.json'
-import UnitStore, { AddUnitInput } from '../../src/database/stores/unit-store'
+import leaders from '../../src/database/upgrades/resources/leaders.json' with { type: 'json' }
+import LeaderStore, { AddLeaderInput } from '../../src/database/stores/leader-store.js'
+import units from '../../src/database/upgrades/resources/units.json' with { type: 'json' }
+import UnitStore, { AddUnitInput } from '../../src/database/stores/unit-store.js'
 import Upgrade2, {
   DlcJson,
   EffectJson,
@@ -31,9 +31,9 @@ import Upgrade2, {
   KeyIdMap,
   LeaderJson,
   UnitJson,
-} from '../../src/database/upgrades/upgrade-2'
+} from '../../src/database/upgrades/upgrade-2.js'
 import * as validators from '@gwent-oss/validators'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('upgrade-2', () => {
   const unitRequired: UnitJson = {

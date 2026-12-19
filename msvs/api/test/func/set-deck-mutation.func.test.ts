@@ -1,7 +1,7 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addDeck, addGame, addUser, getGame, getGameDeck, setDeck } from './util/graphql-util'
+import { addDeck, addGame, addUser, getGame, getGameDeck, setDeck } from './util/graphql-util.js'
 import {
   expectizeGame,
   expectizeGameDeck,
@@ -9,11 +9,11 @@ import {
   expectizeMoveFaction,
   expectizePlayerRound,
   verifyGameDeckSet,
-} from './util/expect-util'
+} from './util/expect-util.js'
 import { FactionKey, GameDeck, GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
-import { getGameDeckFragment } from './util/fragment-util'
+import { getGameDeckFragment } from './util/fragment-util.js'
 import { NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('set-deck-mutation', () => {
   describe('setDeck', () => {

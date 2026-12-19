@@ -1,11 +1,11 @@
 import { getLogger } from 'log4js'
 
 import { Deck, DeckUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import { DeckAddedPayload } from '../../subscription-resolver'
-import DeckResolver from '../../types/deck-resolver'
-import EventManager from '../../../event-manager'
-import FactionResolver from '../../types/faction-resolver'
-import LeaderResolver from '../../types/leader-resolver'
+import { DeckAddedPayload } from '../../subscription-resolver.js'
+import DeckResolver from '../../types/deck-resolver.js'
+import EventManager from '../../../event-manager.js'
+import FactionResolver from '../../types/faction-resolver.js'
+import LeaderResolver from '../../types/leader-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
 import { DeckDbObject, FactionDbObject, LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
 

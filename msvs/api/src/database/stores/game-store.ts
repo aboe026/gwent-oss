@@ -3,7 +3,7 @@ import { getLogger } from 'log4js'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { STARTING_LIVES } from '@gwent-oss/constants'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for Games a User creates.

@@ -8,10 +8,10 @@ import {
   GamePlayerDbObject,
   UserDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import DeckStore from '../database/stores/deck-store'
-import GameStore from '../database/stores/game-store'
+import DeckStore from '../database/stores/deck-store.js'
+import GameStore from '../database/stores/game-store.js'
 import { NOT_AUTHENTICATED_MESSAGE, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import PresentableError from '../util/presentable-error'
+import PresentableError from '../util/presentable-error.js'
 
 /**
  * A class to enforce permission requirements when performing GraphQL operations (Mutations/Queries).

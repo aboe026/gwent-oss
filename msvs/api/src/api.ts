@@ -16,20 +16,20 @@ import { unwrapResolverError } from '@apollo/server/errors'
 import { useServer } from 'graphql-ws/use/ws'
 import { WebSocketServer } from 'ws'
 
-import allUpgrades from './database/upgrades/all-upgrades'
+import allUpgrades from './database/upgrades/all-upgrades.js'
 import { AppInfo } from '@gwent-oss/node-utils'
-import BasicAuth from './auth/basic-auth'
-import CorsUtil from './util/cors-util'
-import DbConnector from './database/db-connector'
-import DbUpgrader from './database/db-upgrader'
-import env from './env'
+import BasicAuth from './auth/basic-auth.js'
+import CorsUtil from './util/cors-util.js'
+import DbConnector from './database/db-connector.js'
+import DbUpgrader from './database/db-upgrader.js'
+import env from './env.js'
 import { NODE_ENV } from '@gwent-oss/env'
-import PresentableError from './util/presentable-error'
-import schema from './graphql/executable-schema'
-import SessionUtil from './util/session-util'
+import PresentableError from './util/presentable-error.js'
+import schema from './graphql/executable-schema.js'
+import SessionUtil from './util/session-util.js'
 import { startupText } from '@gwent-oss/utils'
-import { version } from '../package.json'
-import WebSocketAuth from './auth/websocket-auth'
+import pkgJson from '../package.json' with { type: 'json' }
+import WebSocketAuth from './auth/websocket-auth.js'
 
 /**
  * A class to handle startup and configuration of the API server.
@@ -66,7 +66,7 @@ export default class Api {
    */
   private static async printStartupInfo() {
     Api.logger.info(startupText)
-    Api.logger.info(`Version: "${version}"`)
+    Api.logger.info(`Version: "${pkgJson.version}"`)
     Api.logger.debug(`Build: "${await AppInfo.getBuildNumber(env().APP_INFO_FILE_PATH)}"`)
     Api.logger.trace(`NODE_ENV: "${env().NODE_ENV}"`)
     Api.logger.info(`LOG_LEVEL: "${env().LOG_LEVEL}"`)

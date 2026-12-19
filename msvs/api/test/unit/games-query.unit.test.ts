@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import GamesQuery from '../../src/graphql/resolvers/queries/games-query'
-import GameStore from '../../src/database/stores/game-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import GamesQuery from '../../src/graphql/resolvers/queries/games-query.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('games-query', () => {

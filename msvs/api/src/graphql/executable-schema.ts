@@ -1,6 +1,6 @@
 import { makeExecutableSchema } from '@graphql-tools/schema'
 
-import resolvers from './resolvers/resolvers'
+import resolvers from './resolvers/resolvers.js'
 import { typeDefs } from '@gwent-oss/graphql-schema'
 
 /**

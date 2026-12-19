@@ -1,8 +1,8 @@
-import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation'
+import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation.js'
 import { MutationLoginArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import UserStore from '../../src/database/stores/user-store'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('login-validation', () => {
   const name = 'user-name'

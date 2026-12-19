@@ -2,11 +2,11 @@ import { getLogger } from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
-import PresentableError from '../../../util/presentable-error'
+import PresentableError from '../../../util/presentable-error.js'
 import { QueryUsernameAvailableArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import ResolverUtil from '../resolver-util'
+import ResolverUtil from '../resolver-util.js'
 import { USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import UserStore from '../../../database/stores/user-store'
+import UserStore from '../../../database/stores/user-store.js'
 import { validateUsername } from '@gwent-oss/validators'
 
 /**

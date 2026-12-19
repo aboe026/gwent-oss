@@ -11,7 +11,7 @@ import {
   WithId,
 } from 'mongodb'
 
-import DbConnector from '../db-connector'
+import DbConnector from '../db-connector.js'
 
 /**
  * A factory to preform operations on a MongoDB database.

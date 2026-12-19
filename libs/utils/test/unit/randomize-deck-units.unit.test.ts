@@ -1,8 +1,8 @@
 import { DECK_MAX_SPECIALS, DECK_MIN_UNITS } from '@gwent-oss/constants'
 import { DeckUnitFragment, UnitFragment } from '@gwent-oss/graphql-schema/apollo-typings'
-import * as getRandomNumber from '../../src/get-random-number'
-import RandomizeDeckUnits, { UnitForValidation } from '../../src/randomize-deck-units'
-import * as randomizeOrder from '../../src/randomize-order'
+import * as getRandomNumber from '../../src/get-random-number.js'
+import RandomizeDeckUnits, { UnitForValidation } from '../../src/randomize-deck-units.js'
+import * as randomizeOrder from '../../src/randomize-order.js'
 import { Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 
 describe('randomize-deck-units', () => {

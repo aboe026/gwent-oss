@@ -1,5 +1,5 @@
-import * as getFileContents from '../src/get-file-contents'
-import getFileJson from '../src/get-file-json'
+import * as getFileContents from '../src/get-file-contents.js'
+import getFileJson from '../src/get-file-json.js'
 
 describe('get-file-json', () => {
   const filePath = 'file-path'

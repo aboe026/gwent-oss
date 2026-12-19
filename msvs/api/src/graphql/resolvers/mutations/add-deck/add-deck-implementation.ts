@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
 import { DeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckStore from '../../../../database/stores/deck-store'
+import DeckStore from '../../../../database/stores/deck-store.js'
 import { GetUnitStats } from '@gwent-oss/utils'
-import PresentableError from '../../../../util/presentable-error'
-import { ValidatedAddDeck } from './add-deck-validation'
+import PresentableError from '../../../../util/presentable-error.js'
+import { ValidatedAddDeck } from './add-deck-validation.js'
 
 /**
  * A class for implementing the addDeck GraphQL Mutation.

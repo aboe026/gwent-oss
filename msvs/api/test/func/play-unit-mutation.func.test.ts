@@ -13,7 +13,7 @@ import {
   ready,
   setDeck,
   setOrder,
-} from './util/graphql-util'
+} from './util/graphql-util.js'
 import {
   Combat,
   Deck,
@@ -24,11 +24,11 @@ import {
   User,
 } from '@gwent-oss/graphql-schema/resolver-typings'
 import { ensureUnitsInHand } from '@gwent-oss/test-utils'
-import { expectizeGame, expectizeGamePlayer, expectizeMoveUnit, expectizePlayerRound } from './util/expect-util'
-import funcEnv from './util/func-env'
-import { getGameFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
-import TestUtil from '../util/test-util'
+import { expectizeGame, expectizeGamePlayer, expectizeMoveUnit, expectizePlayerRound } from './util/expect-util.js'
+import funcEnv from './util/func-env.js'
+import { getGameFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
+import TestUtil from '../util/test-util.js'
 
 describe('play-unit-mutation', () => {
   let self: User

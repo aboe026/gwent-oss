@@ -1,8 +1,8 @@
 import { getLogger } from 'log4js'
 
 import { sleep } from '@gwent-oss/utils'
-import Upgrade from './upgrades/upgrade'
-import UpgradeStore from './stores/upgrade-store'
+import Upgrade from './upgrades/upgrade.js'
+import UpgradeStore from './stores/upgrade-store.js'
 
 /**
  * A class which handles upgrades to the MongoDB database.

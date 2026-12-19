@@ -2,10 +2,10 @@ import { ObjectId } from 'mongodb'
 
 import { GameUnit, Impact, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameUnitOrigin, ImpactDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver'
-import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver.js'
+import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('impact-resolver', () => {
   describe('fromObject', () => {

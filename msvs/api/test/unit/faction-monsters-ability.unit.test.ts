@@ -7,13 +7,13 @@ import {
   GameDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
-import FactionStore from '../../src/database/stores/faction-store'
+import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
+import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
 import * as gwentOssUtils from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('faction-monsters-ability', () => {
   describe('attemptAbility', () => {

@@ -1,6 +1,6 @@
 import { Selector, t } from 'testcafe'
 
-import E2eUtil from '../util/e2e-util'
+import E2eUtil from '../util/e2e-util.js'
 import { HTML_IDS, ROUTES } from '@gwent-oss/constants'
 
 const container = Selector(`#${HTML_IDS.ProfileContainer}`)

@@ -2,9 +2,9 @@ import { ObjectId } from 'mongodb'
 
 import { DeckUnit, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
 
 describe('deck-unit-resolver', () => {
   describe('fromObject', () => {

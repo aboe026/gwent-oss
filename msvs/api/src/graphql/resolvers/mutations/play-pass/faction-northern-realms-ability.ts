@@ -8,10 +8,10 @@ import {
   MoveFactionDbObject,
   RoundResult,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../../database/stores/faction-store'
+import FactionStore from '../../../../database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import { getRandomNumber } from '@gwent-oss/utils'
-import UpdateHistory from '../util/update-history'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Northern Realms faction.

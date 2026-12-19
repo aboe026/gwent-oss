@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import DlcStore from '../../src/database/stores/dlc-store'
-import EffectStore from '../../src/database/stores/effect-store'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import DlcStore from '../../src/database/stores/dlc-store.js'
+import EffectStore from '../../src/database/stores/effect-store.js'
 import {
   expectizeDlcs,
   expectizeEffects,
@@ -12,10 +12,10 @@ import {
   expectizeLeaders,
   expectizeUnits,
   verifyMongoIds,
-} from './util/expect-util'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderStore from '../../src/database/stores/leader-store'
-import UnitStore from '../../src/database/stores/unit-store'
+} from './util/expect-util.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('upgrade-2', () => {
   const upgradeNumber = 2

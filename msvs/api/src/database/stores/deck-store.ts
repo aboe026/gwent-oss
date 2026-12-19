@@ -2,7 +2,7 @@ import { Document, Filter, FindOptions, ObjectId, WithoutId } from 'mongodb'
 
 import { DeckDbObject, UnitStats } from '@gwent-oss/graphql-schema/database-typings'
 import { getLogger } from 'log4js'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for the Decks a User creates.

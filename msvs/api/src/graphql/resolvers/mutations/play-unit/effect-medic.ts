@@ -9,10 +9,10 @@ import {
   MoveUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import GetFieldUnits from '../../util/get-field-units'
-import { ImpactsByUnitId } from '../../resolver-util'
-import PresentableError from '../../../../util/presentable-error'
-import UnitStore from '../../../../database/stores/unit-store'
+import GetFieldUnits from '../../util/get-field-units.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * A class to modify the battlefield if a medic unit is played or a unit is being revived.

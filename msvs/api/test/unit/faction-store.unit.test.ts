@@ -1,8 +1,8 @@
 import { Document, Filter, ObjectId, UpdateFilter } from 'mongodb'
 
 import { FactionDbObject, FactionKey } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore, { EditFactionInput, GetFactionsInput } from '../../src/database/stores/faction-store'
-import TestUtil from '../util/test-util'
+import FactionStore, { EditFactionInput, GetFactionsInput } from '../../src/database/stores/faction-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('faction-store', () => {
   describe('add', () => {

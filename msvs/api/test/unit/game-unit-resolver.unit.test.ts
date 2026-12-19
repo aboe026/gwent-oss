@@ -1,12 +1,12 @@
 import { Combat, GameUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { DeckUnit, FieldUnit, GameUnit, Unit, WeatherUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
-import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver'
+import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver.js'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
+import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver.js'
 
 describe('game-unit-resolver', () => {
   describe('fromObject', () => {

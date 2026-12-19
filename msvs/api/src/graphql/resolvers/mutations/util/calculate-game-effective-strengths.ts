@@ -12,16 +12,16 @@ import {
   PlayerCombatRowDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import EffectBond from '../play-unit/effect-bond'
-import EffectHorn from '../play-unit/effect-horn'
-import EffectMorale from '../play-unit/effect-morale'
-import EffectWeather from '../play-unit/effect-weather'
-import GetEffectWithKey from '../play-unit/get-effect-with-key'
-import GetFieldUnits from '../../util/get-field-units'
-import getUnitIdsWithEffect from '../play-unit/get-unit-ids-with-effect'
-import GetWeatherUnitsForRow, { PlayerWeatherUnit } from '../play-unit/get-weather-units-for-row'
-import { ImpactsByUnitId } from '../../resolver-util'
-import PresentableError from '../../../../util/presentable-error'
+import EffectBond from '../play-unit/effect-bond.js'
+import EffectHorn from '../play-unit/effect-horn.js'
+import EffectMorale from '../play-unit/effect-morale.js'
+import EffectWeather from '../play-unit/effect-weather.js'
+import GetEffectWithKey from '../play-unit/get-effect-with-key.js'
+import GetFieldUnits from '../../util/get-field-units.js'
+import getUnitIdsWithEffect from '../play-unit/get-unit-ids-with-effect.js'
+import GetWeatherUnitsForRow, { PlayerWeatherUnit } from '../play-unit/get-weather-units-for-row.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class for calculating the effective strength for units in the current round of a game.

@@ -3,11 +3,11 @@ import { ObjectId } from 'mongodb'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationPlayPassArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import PlayPassImplementation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-implementation'
-import PlayPassMutation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-mutation'
-import PlayPassValidation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-validation'
-import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution'
-import TestUtil from '../util/test-util'
+import PlayPassImplementation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-implementation.js'
+import PlayPassMutation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-mutation.js'
+import PlayPassValidation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-validation.js'
+import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution.js'
+import TestUtil from '../util/test-util.js'
 
 describe('play-pass-mutation', () => {
   describe('playPassMutation', () => {

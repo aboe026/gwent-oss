@@ -5,9 +5,9 @@ import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { GraphQLResolveInfo } from 'graphql'
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the setDeck GraphQL Mutation.

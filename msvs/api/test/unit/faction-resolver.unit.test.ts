@@ -1,12 +1,12 @@
 import { ObjectId } from 'mongodb'
 
 import { Dlc, FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import DlcResolver from '../../src/graphql/resolvers/types/dlc-resolver'
+import DlcResolver from '../../src/graphql/resolvers/types/dlc-resolver.js'
 import { Faction, FactionDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
-import FactionStore from '../../src/database/stores/faction-store'
-import TestUtil from '../util/test-util'
-import Verifier from '../../src/util/verifier'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import TestUtil from '../util/test-util.js'
+import Verifier from '../../src/util/verifier.js'
 
 describe('faction-resolver', () => {
   describe('fromObject', () => {

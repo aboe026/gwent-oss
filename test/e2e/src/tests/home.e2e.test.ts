@@ -1,10 +1,10 @@
-import DeckPage from '../page-objects/deck-page'
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import E2eUtil from '../util/e2e-util'
-import env from '../util/e2e-env'
-import HomePage from '../page-objects/home-page'
-import ProfilePage from '../page-objects/profile-page'
-import SignupPage from '../page-objects/signup-page'
+import DeckPage from '../page-objects/deck-page.js'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import E2eUtil from '../util/e2e-util.js'
+import env from '../util/e2e-env.js'
+import HomePage from '../page-objects/home-page.js'
+import ProfilePage from '../page-objects/profile-page.js'
+import SignupPage from '../page-objects/signup-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

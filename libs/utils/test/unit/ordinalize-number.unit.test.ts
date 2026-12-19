@@ -1,4 +1,4 @@
-import ordinalizeNumber from '../../src/ordinalize-number'
+import ordinalizeNumber from '../../src/ordinalize-number.js'
 
 describe('ordinalize-number', () => {
   it.each([

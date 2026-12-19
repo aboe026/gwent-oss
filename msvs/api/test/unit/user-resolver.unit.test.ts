@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import TestUtil from '../util/test-util'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
-import UserStore from '../../src/database/stores/user-store'
-import Verifier from '../../src/util/verifier'
+import TestUtil from '../util/test-util.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
+import UserStore from '../../src/database/stores/user-store.js'
+import Verifier from '../../src/util/verifier.js'
 
 describe('user-resolver', () => {
   describe('fromObject', () => {

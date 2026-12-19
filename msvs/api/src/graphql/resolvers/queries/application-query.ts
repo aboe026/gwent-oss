@@ -3,10 +3,10 @@ import { getLogger } from 'log4js'
 import { AppInfo } from '@gwent-oss/node-utils'
 import { Application } from '@gwent-oss/graphql-schema/resolver-typings'
 import { Context } from '@gwent-oss/graphql-schema/context'
-import env from '../../../env'
+import env from '../../../env.js'
 import { GraphQLResolveInfo } from 'graphql'
-import ResolverUtil from '../resolver-util'
-import { version } from '../../../../package.json'
+import ResolverUtil from '../resolver-util.js'
+import pkgJson from '../../../../package.json' with { type: 'json' }
 
 /**
  * A class for executing the application GraphQL Query.
@@ -32,6 +32,7 @@ export default class ApplicationQuery {
     resolverUtil.logRequestInfo({
       info,
     })
+    const { version } = pkgJson
 
     const build = await AppInfo.getBuildNumber(env().APP_INFO_FILE_PATH)
     if (ApplicationQuery.logger.isTraceEnabled()) {

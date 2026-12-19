@@ -6,7 +6,7 @@ import {
   UnitDbObject,
   WeatherUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import UnitStore from '../../../../database/stores/unit-store'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * Gets all Units on the battlefield in the current round of the game from the database.

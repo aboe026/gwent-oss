@@ -1,6 +1,6 @@
 import { getLogger } from 'log4js'
 
-import env from '../env'
+import env from '../env.js'
 import { getFileContents } from '@gwent-oss/node-utils'
 
 /**

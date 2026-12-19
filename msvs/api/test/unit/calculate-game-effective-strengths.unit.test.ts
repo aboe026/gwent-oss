@@ -10,18 +10,18 @@ import {
   PlayerCombatRowDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectBond from '../../src/graphql/resolvers/mutations/play-unit/effect-bond'
-import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn'
-import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather'
-import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect'
+import deepClone from '../util/deep-clone.js'
+import EffectBond from '../../src/graphql/resolvers/mutations/play-unit/effect-bond.js'
+import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn.js'
+import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather.js'
+import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale.js'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect.js'
 import GetWeatherUnitsForRow, {
   PlayerWeatherUnit,
 } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('calculate-game-effective-strengths', () => {
   describe('calculateEffectiveStrengths', () => {

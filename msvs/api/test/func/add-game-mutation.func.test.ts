@@ -1,11 +1,11 @@
 import { GraphQLError, graphql } from 'graphql'
 
-import { addUser } from './util/graphql-util'
-import { expectizeGame } from './util/expect-util'
-import { getGameFragment } from './util/fragment-util'
+import { addUser } from './util/graphql-util.js'
+import { expectizeGame } from './util/expect-util.js'
+import { getGameFragment } from './util/fragment-util.js'
 import { NOT_AUTHENTICATED_MESSAGE, PLAYER_COUNTS } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
-import TestUtil from '../util/test-util'
+import schema from '../../src/graphql/executable-schema.js'
+import TestUtil from '../util/test-util.js'
 
 describe('add-game-mutation', () => {
   describe('addGame', () => {

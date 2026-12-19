@@ -1,8 +1,8 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import LogoutImplementation from '../../src/graphql/resolvers/mutations/logout/logout-implementation'
-import LogoutMutation from '../../src/graphql/resolvers/mutations/logout/logout-mutation'
-import LogoutValidation from '../../src/graphql/resolvers/mutations/logout/logout-validation'
-import TestUtil from '../util/test-util'
+import LogoutImplementation from '../../src/graphql/resolvers/mutations/logout/logout-implementation.js'
+import LogoutMutation from '../../src/graphql/resolvers/mutations/logout/logout-mutation.js'
+import LogoutValidation from '../../src/graphql/resolvers/mutations/logout/logout-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('logout-mutation', () => {
   describe('logoutMutation', () => {

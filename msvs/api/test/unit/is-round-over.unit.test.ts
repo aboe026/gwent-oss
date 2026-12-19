@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import IsRoundOver from '../../src/graphql/resolvers/mutations/play-pass/is-round-over'
-import TestUtil from '../util/test-util'
+import IsRoundOver from '../../src/graphql/resolvers/mutations/play-pass/is-round-over.js'
+import TestUtil from '../util/test-util.js'
 
 describe('is-round-over', () => {
   const userId = new ObjectId()

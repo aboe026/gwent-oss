@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round'
-import TestUtil from '../util/test-util'
+import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-next-turn-for-current-round', () => {
   const userId = new ObjectId()

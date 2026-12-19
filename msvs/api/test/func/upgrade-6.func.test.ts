@@ -1,9 +1,9 @@
-import AdminDb from '../../src/database/upgrades/admin-db'
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import * as env from '../../src/env'
+import AdminDb from '../../src/database/upgrades/admin-db.js'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import * as env from '../../src/env.js'
 
 describe('upgrade-6', () => {
   const upgradeNumber = 6

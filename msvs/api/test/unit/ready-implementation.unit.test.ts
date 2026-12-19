@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import GameStore from '../../src/database/stores/game-store'
-import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready'
-import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready.js'
+import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-implementation', () => {
   const logPrefix = 'log-prefix'

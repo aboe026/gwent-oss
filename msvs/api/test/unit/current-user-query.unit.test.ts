@@ -1,10 +1,10 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import CurrentUserQuery from '../../src/graphql/resolvers/queries/current-user-query'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import CurrentUserQuery from '../../src/graphql/resolvers/queries/current-user-query.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('current-user-query', () => {
   describe('currentUser', () => {

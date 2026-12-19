@@ -1,8 +1,8 @@
 import { getLogger } from 'log4js'
 
-import DbConnector from '../db-connector'
-import GameStore from '../stores/game-store'
-import Upgrade from './upgrade'
+import DbConnector from '../db-connector.js'
+import GameStore from '../stores/game-store.js'
+import Upgrade from './upgrade.js'
 
 /**
  * Creates collection and indexes for Games.

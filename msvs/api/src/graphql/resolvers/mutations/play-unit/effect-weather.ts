@@ -13,8 +13,8 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType, GameUnitType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../resolver-util'
-import { PlayerWeatherUnit } from './get-weather-units-for-row'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import { PlayerWeatherUnit } from './get-weather-units-for-row.js'
 
 /**
  * A class for determining the impact the Weather effect has on units effectiveStrength.

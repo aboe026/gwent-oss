@@ -9,12 +9,12 @@ import {
   FieldUnitEffectDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale'
+import deepClone from '../util/deep-clone.js'
+import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale.js'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-morale', () => {
   describe('applyMorales', () => {

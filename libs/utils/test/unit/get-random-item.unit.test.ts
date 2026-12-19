@@ -1,5 +1,5 @@
-import getRandomItem from '../../src/get-random-item'
-import * as getRandomNumber from '../../src/get-random-number'
+import getRandomItem from '../../src/get-random-item.js'
+import * as getRandomNumber from '../../src/get-random-number.js'
 
 describe('getRandomItem', () => {
   it('returns item with getRandomNumber index if empty', () => {

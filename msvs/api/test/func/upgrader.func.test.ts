@@ -1,11 +1,11 @@
 import { ObjectId } from 'mongodb'
 
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
 import { sleep } from '@gwent-oss/utils'
-import Upgrade from '../../src/database/upgrades/upgrade'
-import UpgradeStore from '../../src/database/stores/upgrade-store'
+import Upgrade from '../../src/database/upgrades/upgrade.js'
+import UpgradeStore from '../../src/database/stores/upgrade-store.js'
 
 describe('upgrader', () => {
   beforeEach(async () => {

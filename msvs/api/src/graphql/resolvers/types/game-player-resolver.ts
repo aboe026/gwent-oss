@@ -9,14 +9,14 @@ import {
   Unit,
   User,
 } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionResolver from './faction-resolver'
+import FactionResolver from './faction-resolver.js'
 import { GamePlayerDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import GetFieldUnits from '../util/get-field-units'
+import GetFieldUnits from '../util/get-field-units.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import getWeatherUnits from '../mutations/play-unit/get-weather-units'
-import LeaderResolver from './leader-resolver'
-import PlayerRoundResolver from './player-round-resolver'
-import ResolverUtil from '../resolver-util'
+import getWeatherUnits from '../mutations/play-unit/get-weather-units.js'
+import LeaderResolver from './leader-resolver.js'
+import PlayerRoundResolver from './player-round-resolver.js'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class to convert GamePlayer database objects to their GraphQL equivalent.

@@ -1,13 +1,13 @@
 import { ObjectId } from 'mongodb'
 
 import { Dlc, Faction, Leader } from '@gwent-oss/graphql-schema/resolver-typings'
-import DlcResolver from '../../src/graphql/resolvers/types/dlc-resolver'
+import DlcResolver from '../../src/graphql/resolvers/types/dlc-resolver.js'
 import { FactionDbObject, LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
-import LeaderStore from '../../src/database/stores/leader-store'
-import TestUtil from '../util/test-util'
-import Verifier from '../../src/util/verifier'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import TestUtil from '../util/test-util.js'
+import Verifier from '../../src/util/verifier.js'
 
 describe('leader-resolver', () => {
   describe('fromObject', () => {

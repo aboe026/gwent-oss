@@ -10,12 +10,12 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn'
+import deepClone from '../util/deep-clone.js'
+import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn.js'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-horn', () => {
   describe('applyHorn', () => {

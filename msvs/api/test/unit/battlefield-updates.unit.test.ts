@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb'
 
-import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates'
+import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates.js'
 import { Combat } from '@gwent-oss/graphql-schema/resolver-typings'
 import {
   DeckUnitDbObject,
@@ -11,18 +11,18 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
-import EffectDecoy from '../../src/graphql/resolvers/mutations/play-unit/effect-decoy'
-import EffectMardroeme from '../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme'
-import EffectMedic from '../../src/graphql/resolvers/mutations/play-unit/effect-medic'
-import EffectMuster, { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
-import EffectScorch from '../../src/graphql/resolvers/mutations/play-unit/effect-scorch'
-import EffectSpy from '../../src/graphql/resolvers/mutations/play-unit/effect-spy'
-import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { PlayersToDeckUnitDbObjects } from '../../src/graphql/resolvers/mutations/util/players-to-deck-units'
-import TestUtil from '../util/test-util'
+import deepClone from '../util/deep-clone.js'
+import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js'
+import EffectDecoy from '../../src/graphql/resolvers/mutations/play-unit/effect-decoy.js'
+import EffectMardroeme from '../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme.js'
+import EffectMedic from '../../src/graphql/resolvers/mutations/play-unit/effect-medic.js'
+import EffectMuster, { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
+import EffectScorch from '../../src/graphql/resolvers/mutations/play-unit/effect-scorch.js'
+import EffectSpy from '../../src/graphql/resolvers/mutations/play-unit/effect-spy.js'
+import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { PlayersToDeckUnitDbObjects } from '../../src/graphql/resolvers/mutations/util/players-to-deck-units.js'
+import TestUtil from '../util/test-util.js'
 
 describe('battlefield-updates', () => {
   describe('modifyBattlefieldWithNewUnit', () => {

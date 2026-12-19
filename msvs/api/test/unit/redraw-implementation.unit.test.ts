@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import GameStore from '../../src/database/stores/game-store'
-import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation'
-import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation.js'
+import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit.js'
+import TestUtil from '../util/test-util.js'
 
 describe('redraw-implementation', () => {
   const logPrefix = 'log-prefix'

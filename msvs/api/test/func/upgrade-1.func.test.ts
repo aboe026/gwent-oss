@@ -1,13 +1,13 @@
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import DlcStore from '../../src/database/stores/dlc-store'
-import EffectStore from '../../src/database/stores/effect-store'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderStore from '../../src/database/stores/leader-store'
-import UnitStore from '../../src/database/stores/unit-store'
-import { verifyCollectionNames } from './util/expect-util'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import DlcStore from '../../src/database/stores/dlc-store.js'
+import EffectStore from '../../src/database/stores/effect-store.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import { verifyCollectionNames } from './util/expect-util.js'
 
 describe('upgrade-1', () => {
   const upgradeNumber = 1

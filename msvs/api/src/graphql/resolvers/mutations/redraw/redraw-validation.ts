@@ -6,9 +6,9 @@ import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typ
 import { GraphQLResolveInfo } from 'graphql'
 import { MAX_REDRAWS } from '@gwent-oss/constants'
 import { MutationRedrawArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the redraw GraphQL Mutation.

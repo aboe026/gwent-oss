@@ -1,6 +1,6 @@
 import { graphql } from 'graphql'
 
-import { addDeck, addGame, addUser, getGame, getGameDeck, ready, setDeck } from './util/graphql-util'
+import { addDeck, addGame, addUser, getGame, getGameDeck, ready, setDeck } from './util/graphql-util.js'
 import {
   Deck,
   FactionKey,
@@ -12,12 +12,12 @@ import {
   User,
 } from '@gwent-oss/graphql-schema/resolver-typings'
 import { ensureUnitsInHand, setTurnOrder } from '@gwent-oss/test-utils'
-import { expectizeGame, expectizeGamePlayer, expectizeMoveUnit, expectizePlayerRound } from './util/expect-util'
-import funcEnv from './util/func-env'
-import { getGameFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
+import { expectizeGame, expectizeGamePlayer, expectizeMoveUnit, expectizePlayerRound } from './util/expect-util.js'
+import funcEnv from './util/func-env.js'
+import { getGameFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 import { sortObjectArray } from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-muster', () => {
   let self: User

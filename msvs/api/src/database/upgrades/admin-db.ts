@@ -1,6 +1,6 @@
 import { getLogger } from 'log4js'
 
-import DbConnector from '../db-connector'
+import DbConnector from '../db-connector.js'
 
 /**
  * Class to interact with the "admin" database of a MongoDB instance.

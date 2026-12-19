@@ -2,12 +2,12 @@ import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckStore from '../../src/database/stores/deck-store'
-import GameStore from '../../src/database/stores/game-store'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import GameStore from '../../src/database/stores/game-store.js'
 import { NOT_AUTHENTICATED_MESSAGE, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import PresentableError from '../../src/util/presentable-error'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import PresentableError from '../../src/util/presentable-error.js'
+import TestUtil from '../util/test-util.js'
 
 describe('permissions', () => {
   describe('isAuthenticated', () => {

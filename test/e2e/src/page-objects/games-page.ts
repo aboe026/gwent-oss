@@ -1,6 +1,6 @@
 import { Selector, t } from 'testcafe'
 
-import E2eUtil from '../util/e2e-util'
+import E2eUtil from '../util/e2e-util.js'
 import { FILTER_FIELD, SORT_FIELD } from '@gwent-oss/graphql-schema/games-filter'
 import { FactionKey, GameStatus } from '@gwent-oss/node-client'
 import { formatGameStatus, humanizeDay, humanizeTime } from '@gwent-oss/utils'

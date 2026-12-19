@@ -1,6 +1,6 @@
-import { AppRoute, ROUTES } from './routes'
-import { HTML_CLASSES, HTML_IDS } from './html-names'
-import { PubSubEvents } from './pub-sub-events'
+import { AppRoute, ROUTES } from './routes.js'
+import { HTML_CLASSES, HTML_IDS } from './html-names.js'
+import { PubSubEvents } from './pub-sub-events.js'
 
 export const DATE_TIME_FORMAT = 'YYYY-MM-DDTHH:mm:ss.SSSZ'
 

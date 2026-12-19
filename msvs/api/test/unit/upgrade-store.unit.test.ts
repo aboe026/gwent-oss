@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb'
 
-import UpgradeStore, { LockDbObject, UpgradeDbObject } from '../../src/database/stores/upgrade-store'
+import UpgradeStore, { LockDbObject, UpgradeDbObject } from '../../src/database/stores/upgrade-store.js'
 
 describe('upgrade-store', () => {
   describe('addLock', () => {

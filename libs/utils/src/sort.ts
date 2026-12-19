@@ -1,4 +1,4 @@
-import getNestedProperty from './get-nested-property'
+import getNestedProperty from './get-nested-property.js'
 
 /**
  * Sorts an array of objects by the specified property.

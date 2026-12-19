@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
-import EventManager from '../../../event-manager'
+import EventManager from '../../../event-manager.js'
 import { Game } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import { GameReadyPayload } from '../../subscription-resolver'
-import GameResolver from '../../types/game-resolver'
+import { GameReadyPayload } from '../../subscription-resolver.js'
+import GameResolver from '../../types/game-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
 
 /**

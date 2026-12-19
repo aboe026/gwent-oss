@@ -1,5 +1,5 @@
 import { EffectDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore from '../../../../database/stores/effect-store'
+import EffectStore from '../../../../database/stores/effect-store.js'
 
 /**
  * Gets the Effect database documents for all effects present on a list of Unit database objects.

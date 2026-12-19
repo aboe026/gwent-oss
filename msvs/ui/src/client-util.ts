@@ -2,7 +2,7 @@ import { getLogger } from 'log4js'
 import path from 'path'
 import { replaceInFile } from 'replace-in-file'
 
-import env from './env'
+import env from './env.js'
 import { fileExists } from '@gwent-oss/node-utils'
 
 /**

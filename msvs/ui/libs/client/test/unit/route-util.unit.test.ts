@@ -1,4 +1,4 @@
-import { getRouteFromPath } from '../../src/util/route-util'
+import { getRouteFromPath } from '../../src/util/route-util.js'
 import { ROUTES } from '@gwent-oss/constants'
 
 describe('route-util', () => {

@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, DeckUnitDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck'
+import deepClone from '../util/deep-clone.js'
+import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('set-game-deck', () => {

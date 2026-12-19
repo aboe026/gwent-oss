@@ -2,7 +2,7 @@ import { Document, Filter, ObjectId, WithoutId } from 'mongodb'
 import { getLogger } from 'log4js'
 
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for possible Effects that Units can have.

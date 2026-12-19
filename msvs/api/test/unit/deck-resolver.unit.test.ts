@@ -1,14 +1,14 @@
 import { Deck, DeckUnit, Faction, Leader, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckDbObject, FactionDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
+import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('deck-resolver', () => {
   describe('fromObject', () => {

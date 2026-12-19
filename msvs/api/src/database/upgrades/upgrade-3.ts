@@ -1,8 +1,8 @@
 import { getLogger } from 'log4js'
 
-import DbConnector from '../db-connector'
-import UserStore from '../stores/user-store'
-import Upgrade from './upgrade'
+import DbConnector from '../db-connector.js'
+import UserStore from '../stores/user-store.js'
+import Upgrade from './upgrade.js'
 
 /**
  * Creates collection and indexes for Users.

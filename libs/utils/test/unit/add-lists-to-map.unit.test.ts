@@ -1,4 +1,4 @@
-import addListsToMap from '../../src/add-lists-to-map'
+import addListsToMap from '../../src/add-lists-to-map.js'
 
 describe('add-lists-to-map', () => {
   it('does nothing if both maps empty', () => {

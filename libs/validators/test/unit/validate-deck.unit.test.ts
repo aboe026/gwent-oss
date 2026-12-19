@@ -1,8 +1,8 @@
 import { UnitFragment, DeckUnitFragment } from '@gwent-oss/graphql-schema/apollo-typings'
 import { DECK_MAX_SPECIALS, DECK_MIN_UNITS } from '@gwent-oss/constants'
 import { DeckUnit, FactionKey, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
-import ValidateDeck, { DeckUnitForValidation } from '../../src/validate-deck'
-import * as validatePositiveInteger from '../../src/validate-positive-integer'
+import ValidateDeck, { DeckUnitForValidation } from '../../src/validate-deck.js'
+import * as validatePositiveInteger from '../../src/validate-positive-integer.js'
 
 describe('ValidateDeck', () => {
   describe('fromDeckUnits', () => {

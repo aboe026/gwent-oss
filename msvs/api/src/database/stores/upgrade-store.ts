@@ -1,7 +1,7 @@
 import { getLogger } from 'log4js'
 import { ObjectId, WithoutId } from 'mongodb'
 
-import Store from './store'
+import Store from './store.js'
 
 /**
  * A class for interacting with database documents containing information about database upgrades.

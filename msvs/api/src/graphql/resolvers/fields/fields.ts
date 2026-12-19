@@ -1,4 +1,4 @@
-import ImpactFields from './impact-fields'
+import ImpactFields from './impact-fields.js'
 import { Resolvers } from '@gwent-oss/graphql-schema/resolver-typings'
 
 /**

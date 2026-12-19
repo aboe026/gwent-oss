@@ -1,11 +1,11 @@
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import EventManager from '../../src/graphql/event-manager'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import EventManager from '../../src/graphql/event-manager.js'
 import { GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import RedrawResolution from '../../src/graphql/resolvers/mutations/redraw/redraw-resolution'
-import TestUtil from '../util/test-util'
+import RedrawResolution from '../../src/graphql/resolvers/mutations/redraw/redraw-resolution.js'
+import TestUtil from '../util/test-util.js'
 
 describe('redraw-resolution', () => {
   const logPrefix = 'log-prefix'

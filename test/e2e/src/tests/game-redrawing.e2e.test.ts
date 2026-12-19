@@ -1,14 +1,14 @@
-import ApiClient, { AddDeckInput } from '../util/api-client'
+import ApiClient, { AddDeckInput } from '../util/api-client.js'
 import { FactionKey, Game } from '@gwent-oss/node-client'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import e2eEnv from '../util/e2e-env'
-import E2eUtil from '../util/e2e-util'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import e2eEnv from '../util/e2e-env.js'
+import E2eUtil from '../util/e2e-util.js'
 import { ensureUnitsInHand } from '@gwent-oss/test-utils'
-import GamePage from '../page-objects/game-page'
-import HomePage from '../page-objects/home-page'
-import LoginPage from '../page-objects/login-page'
-import { ContextGamePlayer, E2eHelper } from '../util/e2e-helper'
-import { PlayerTurn } from '../components/game-player-info'
+import GamePage from '../page-objects/game-page.js'
+import HomePage from '../page-objects/home-page.js'
+import LoginPage from '../page-objects/login-page.js'
+import { ContextGamePlayer, E2eHelper } from '../util/e2e-helper.js'
+import { PlayerTurn } from '../components/game-player-info.js'
 
 interface GameRedrawingTestCtx extends E2eCtx {
   self: ContextGamePlayer

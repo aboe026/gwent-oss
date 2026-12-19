@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import {
   FactionDbObject,
   FactionKey,
@@ -8,12 +8,12 @@ import {
   GameUnitOrigin,
   RoundResult,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability'
-import FactionStore from '../../src/database/stores/faction-store'
-import { GameUnitType } from '../../../../libs/graphql-schema/src'
+import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import { GameUnitType } from '../../../../libs/graphql-schema/src.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('FactionNorthernRealmsAbility', () => {

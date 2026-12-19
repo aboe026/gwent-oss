@@ -7,6 +7,7 @@ import { printSchema } from 'graphql/utilities'
 
 const config: CodegenConfig = {
   schema: './src/schema.gql',
+  importExtension: '.js',
   generates: {
     // emit complete SDL for tools (like VSCode extension GraphQL.vscode-graphql)
     './generated/complete-schema.gql': {
@@ -54,8 +55,8 @@ const config: CodegenConfig = {
         {
           add: {
             content: [
-              `import { MoveType } from '../src/move-type'`,
-              `import { EffectReasonType } from '../src/effect-reason-type'`,
+              `import { MoveType } from '../src/move-type.js'`,
+              `import { EffectReasonType } from '../src/effect-reason-type.js'`,
             ].join('\n'),
           },
         },
@@ -65,7 +66,7 @@ const config: CodegenConfig = {
     './generated/resolver-typings.ts': {
       plugins: ['typescript', 'typescript-resolvers'],
       config: {
-        contextType: '../src/context#Context',
+        contextType: '../src/context.js#Context',
       },
     },
     // typings for use by Apollo/React in the frontend browser code

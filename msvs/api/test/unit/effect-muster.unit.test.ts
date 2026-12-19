@@ -9,15 +9,15 @@ import {
   GameUnitOrigin,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import EffectMuster, {
   MusterForPlayer,
   Musterings,
 } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('effect-muster', () => {
   describe('musterBattlefield', () => {

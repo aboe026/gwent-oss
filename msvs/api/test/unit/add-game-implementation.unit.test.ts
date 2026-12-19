@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
-import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation'
-import GameStore from '../../src/database/stores/game-store'
-import TestUtil from '../util/test-util'
+import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('add-game-implementation', () => {
   it('returns game', async () => {

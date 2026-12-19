@@ -1,4 +1,4 @@
-import getRandomSubset from '../../src/get-random-subset'
+import getRandomSubset from '../../src/get-random-subset.js'
 
 describe('getRandomSubset', () => {
   it('returns empty array if given empty array', () => {

@@ -9,7 +9,7 @@ import path from 'path'
   const indexFilePath = path.join(__dirname, '..', 'generated', 'apollo', 'index.ts')
   await ensureLineInFile({
     filePath: indexFilePath,
-    line: 'export * from "./graphql";',
+    line: 'export * from "./graphql.js";',
   })
 })().catch((err) => {
   console.error(err)

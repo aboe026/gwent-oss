@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready'
-import deepClone from '../util/deep-clone'
-import TestUtil from '../util/test-util'
+import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready.js'
+import deepClone from '../util/deep-clone.js'
+import TestUtil from '../util/test-util.js'
 
 describe('mark-player-ready', () => {
   const logPrefix = 'test-log-prefix'

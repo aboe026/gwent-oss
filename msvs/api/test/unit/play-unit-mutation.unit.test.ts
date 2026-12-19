@@ -3,11 +3,11 @@ import { ObjectId } from 'mongodb'
 import { Combat, MutationPlayUnitArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import PlayUnitImplementation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation'
-import PlayUnitMutation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-mutation'
-import PlayUnitResolution from '../../src/graphql/resolvers/mutations/play-unit/play-unit-resolution'
-import PlayUnitValidation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation'
-import TestUtil from '../util/test-util'
+import PlayUnitImplementation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation.js'
+import PlayUnitMutation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-mutation.js'
+import PlayUnitResolution from '../../src/graphql/resolvers/mutations/play-unit/play-unit-resolution.js'
+import PlayUnitValidation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('play-unit-mutation', () => {
   describe('playUnitMutation', () => {

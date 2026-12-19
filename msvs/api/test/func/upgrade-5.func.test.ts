@@ -1,9 +1,9 @@
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import GameStore from '../../src/database/stores/game-store'
-import { verifyCollectionNames } from './util/expect-util'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import { verifyCollectionNames } from './util/expect-util.js'
 
 describe('upgrade-5', () => {
   const upgradeNumber = 5

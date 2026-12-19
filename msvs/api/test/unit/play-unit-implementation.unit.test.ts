@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
-import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates'
-import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths'
+import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates.js'
+import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js'
 import { Combat } from '@gwent-oss/graphql-schema/resolver-typings'
 import {
   DeckUnitDbObject,
@@ -14,16 +14,16 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../src/database/stores/game-store'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import * as getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
-import PlayUnitImplementation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation'
-import * as setGameScores from '../../src/graphql/resolvers/mutations/util/set-game-scores'
-import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import GameStore from '../../src/database/stores/game-store.js'
+import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import * as getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
+import PlayUnitImplementation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation.js'
+import * as setGameScores from '../../src/graphql/resolvers/mutations/util/set-game-scores.js'
+import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('play-unit-implementation', () => {
   const logPrefix = 'log-prefix'

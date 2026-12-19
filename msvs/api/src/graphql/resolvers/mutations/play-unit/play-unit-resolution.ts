@@ -2,15 +2,15 @@ import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { DeckUnitDbObject, GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckUnitResolver from '../../types/deck-unit-resolver'
-import EventManager from '../../../event-manager'
+import DeckUnitResolver from '../../types/deck-unit-resolver.js'
+import EventManager from '../../../event-manager.js'
 import { Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameDeckResolver from '../../types/game-deck-resolver'
-import GameResolver from '../../types/game-resolver'
-import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units'
-import PlayersToDeckUnitsResolver from '../../types/players-to-deck-units-resolver'
+import GameDeckResolver from '../../types/game-deck-resolver.js'
+import GameResolver from '../../types/game-resolver.js'
+import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units.js'
+import PlayersToDeckUnitsResolver from '../../types/players-to-deck-units-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import { UnitPlayedFromDeckPayload } from '../../subscription-resolver'
+import { UnitPlayedFromDeckPayload } from '../../subscription-resolver.js'
 
 /**
  * A class for resolving the playUnit GraphQL Mutation.

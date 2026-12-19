@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
-import ResolverUtil from '../../resolver-util'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the logout GraphQL Mutation.

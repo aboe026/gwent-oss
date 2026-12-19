@@ -1,6 +1,6 @@
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over'
-import TestUtil from '../util/test-util'
+import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over.js'
+import TestUtil from '../util/test-util.js'
 
 describe('is-game-over', () => {
   const game = TestUtil.getDbGame({})

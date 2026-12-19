@@ -1,11 +1,11 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation'
-import SetDeckMutation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-mutation'
-import SetDeckResolution from '../../src/graphql/resolvers/mutations/set-deck/set-deck-resolution'
-import SetDeckValidation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation'
-import TestUtil from '../util/test-util'
+import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation.js'
+import SetDeckMutation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-mutation.js'
+import SetDeckResolution from '../../src/graphql/resolvers/mutations/set-deck/set-deck-resolution.js'
+import SetDeckValidation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-deck-mutation', () => {
   describe('setDeckMutation', () => {

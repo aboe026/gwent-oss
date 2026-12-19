@@ -3,10 +3,10 @@ import { getLogger } from 'log4js'
 import path from 'path'
 
 import { AppInfo, fileExists } from '@gwent-oss/node-utils'
-import ClientUtil from './client-util'
-import env from './env'
+import ClientUtil from './client-util.js'
+import env from './env.js'
 import { startupText } from '@gwent-oss/utils'
-import { version } from '../package.json'
+import pkgJson from '../package.json' with { type: 'json' }
 
 /**
  * A class to handle startup and configuration of the UI server.
@@ -34,7 +34,7 @@ export default class Ui {
    */
   private static async printStartupInfo() {
     Ui.logger.info(startupText)
-    Ui.logger.info(`Version: "${version}"`)
+    Ui.logger.info(`Version: "${pkgJson.version}"`)
     Ui.logger.debug(`Build: "${await AppInfo.getBuildNumber(env().APP_INFO_FILE_PATH)}"`)
     Ui.logger.trace(`NODE_ENV: "${env().NODE_ENV}"`)
     Ui.logger.info(`LOG_LEVEL: "${env().LOG_LEVEL}"`)

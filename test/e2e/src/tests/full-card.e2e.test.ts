@@ -1,12 +1,12 @@
-import ApiClient from '../util/api-client'
-import createGameManager from '../util/game-manager'
+import ApiClient from '../util/api-client.js'
+import createGameManager from '../util/game-manager.js'
 import { Combat, FactionKey, User } from '@gwent-oss/node-client'
-import DeckEditor from '../components/deck-editor'
-import DeckPage from '../page-objects/deck-page'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import FullCard from '../components/full-card'
-import GamePage from '../page-objects/game-page'
-import LoginPage from '../page-objects/login-page'
+import DeckEditor from '../components/deck-editor.js'
+import DeckPage from '../page-objects/deck-page.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import FullCard from '../components/full-card.js'
+import GamePage from '../page-objects/game-page.js'
+import LoginPage from '../page-objects/login-page.js'
 
 interface FullCardTestCtx extends E2eCtx {
   scenario: string

@@ -1,13 +1,13 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addDeck, addGame, addUser, setDeck, setOrder } from './util/graphql-util'
-import { expectizeGame, expectizeGamePlayer, expectizeMoveFaction, expectizePlayerRound } from './util/expect-util'
+import { addDeck, addGame, addUser, setDeck, setOrder } from './util/graphql-util.js'
+import { expectizeGame, expectizeGamePlayer, expectizeMoveFaction, expectizePlayerRound } from './util/expect-util.js'
 import { FactionKey, Game, GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
-import { getGameFragment } from './util/fragment-util'
+import { getGameFragment } from './util/fragment-util.js'
 import { NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
-import TestUtil from '../util/test-util'
+import schema from '../../src/graphql/executable-schema.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-order-mutation', () => {
   describe('setOrder', () => {

@@ -1,13 +1,13 @@
-import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation'
+import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationAddGameArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../src/graphql/permissions'
+import Permissions from '../../src/graphql/permissions.js'
 import { PLAYER_COUNTS } from '@gwent-oss/constants'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
-import UserStore from '../../src/database/stores/user-store'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('add-game-validation', () => {
   const user = TestUtil.getDbUser({})

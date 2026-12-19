@@ -1,8 +1,8 @@
-import createGameManager from '../util/game-manager'
-import Confirm from '../components/confirm'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
+import createGameManager from '../util/game-manager.js'
+import Confirm from '../components/confirm.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
 import { FactionKey } from '@gwent-oss/node-client'
-import GamePage from '../page-objects/game-page'
+import GamePage from '../page-objects/game-page.js'
 import { HTML_IDS } from '@gwent-oss/constants'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()

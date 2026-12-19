@@ -1,6 +1,6 @@
-import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution'
-import TestUtil from '../util/test-util'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution.js'
+import TestUtil from '../util/test-util.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('add-user-resolution', () => {
   it('returns resolved user', () => {

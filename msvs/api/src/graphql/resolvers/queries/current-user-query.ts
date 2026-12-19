@@ -2,10 +2,10 @@ import { getLogger } from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
-import UserResolver from '../types/user-resolver'
+import UserResolver from '../types/user-resolver.js'
 
 /**
  * A class for executing the currentUser GraphQL Query.

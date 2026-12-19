@@ -12,14 +12,14 @@ import {
   GameStatus,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore from '../../../../database/stores/effect-store'
-import GetFieldUnits from '../../util/get-field-units'
-import getRoundUnits from '../util/get-round-units'
+import EffectStore from '../../../../database/stores/effect-store.js'
+import GetFieldUnits from '../../util/get-field-units.js'
+import getRoundUnits from '../util/get-round-units.js'
 import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
-import UnitStore from '../../../../database/stores/unit-store'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * A class for validating the playUnit GraphQL Mutation.

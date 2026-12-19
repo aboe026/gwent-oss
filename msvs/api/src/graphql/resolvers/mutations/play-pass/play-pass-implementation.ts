@@ -1,13 +1,13 @@
 import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
-import CalculateGameEffectiveStrengths from '../util/calculate-game-effective-strengths'
-import DiscardRoundUnits from './discard-round-units'
-import EffectAvenger from '../play-unit/effect-avenger'
-import FactionMonstersAbility from './faction-monsters-ability'
-import FactionNilfgaardianEmpireAbility from './faction-nilfgaardian-empire-ability'
-import FactionNorthernRealmsAbility from './faction-northern-realms-ability'
-import FactionSkelligeAbility from './faction-skellige-ability'
+import CalculateGameEffectiveStrengths from '../util/calculate-game-effective-strengths.js'
+import DiscardRoundUnits from './discard-round-units.js'
+import EffectAvenger from '../play-unit/effect-avenger.js'
+import FactionMonstersAbility from './faction-monsters-ability.js'
+import FactionNilfgaardianEmpireAbility from './faction-nilfgaardian-empire-ability.js'
+import FactionNorthernRealmsAbility from './faction-northern-realms-ability.js'
+import FactionSkelligeAbility from './faction-skellige-ability.js'
 import {
   GameDbObject,
   GameUnitOrigin,
@@ -15,22 +15,22 @@ import {
   MoveReasonType,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../../../database/stores/game-store'
+import GameStore from '../../../../database/stores/game-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import getRoundUnits from '../util/get-round-units'
-import getUnitEffects from '../util/get-unit-effects'
-import initializeNewRound from '../util/initialize-new-round'
-import IsGameOver from './is-game-over'
-import IsRoundOver from './is-round-over'
-import passCurrentPlayer from './pass-current-player'
-import PresentableError from '../../../../util/presentable-error'
-import setGameScores from '../util/set-game-scores'
-import SetGameVictors from './set-game-victors'
-import SetNextTurnForCurrentRound from '../util/set-next-turn-for-current-round'
-import SetRoundResults from './set-round-results'
-import SetTurnForNextRound from './set-turn-for-next-round'
-import UpdateHistory from '../util/update-history'
-import { ValidatedPlayPass } from './play-pass-validation'
+import getRoundUnits from '../util/get-round-units.js'
+import getUnitEffects from '../util/get-unit-effects.js'
+import initializeNewRound from '../util/initialize-new-round.js'
+import IsGameOver from './is-game-over.js'
+import IsRoundOver from './is-round-over.js'
+import passCurrentPlayer from './pass-current-player.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import setGameScores from '../util/set-game-scores.js'
+import SetGameVictors from './set-game-victors.js'
+import SetNextTurnForCurrentRound from '../util/set-next-turn-for-current-round.js'
+import SetRoundResults from './set-round-results.js'
+import SetTurnForNextRound from './set-turn-for-next-round.js'
+import UpdateHistory from '../util/update-history.js'
+import { ValidatedPlayPass } from './play-pass-validation.js'
 
 /**
  * A class for implementing the playPass GraphQL Mutation.

@@ -1,11 +1,11 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationRedrawArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation'
-import RedrawMutation from '../../src/graphql/resolvers/mutations/redraw/redraw-mutation'
-import RedrawResolution from '../../src/graphql/resolvers/mutations/redraw/redraw-resolution'
-import RedrawValidation from '../../src/graphql/resolvers/mutations/redraw/redraw-validation'
-import TestUtil from '../util/test-util'
+import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation.js'
+import RedrawMutation from '../../src/graphql/resolvers/mutations/redraw/redraw-mutation.js'
+import RedrawResolution from '../../src/graphql/resolvers/mutations/redraw/redraw-resolution.js'
+import RedrawValidation from '../../src/graphql/resolvers/mutations/redraw/redraw-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('redraw-mutation', () => {
   describe('redrawMutation', () => {

@@ -6,11 +6,11 @@ import { getDuplicateItems } from '@gwent-oss/utils'
 import { GraphQLResolveInfo } from 'graphql'
 import { MutationAddGameArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { PLAYER_COUNTS } from '@gwent-oss/constants'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
-import UserResolver from '../../types/user-resolver'
-import UserStore from '../../../../database/stores/user-store'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
+import UserResolver from '../../types/user-resolver.js'
+import UserStore from '../../../../database/stores/user-store.js'
 
 /**
  * A class for validating the addGame GraphQL Mutation.

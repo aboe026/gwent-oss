@@ -1,8 +1,8 @@
 import path from 'path'
 
 import DbProfiler from '@gwent-oss/db-profiler'
-import { E2eCtx, E2ETestController } from './src/util/e2e-ctx'
-import env from './src/util/e2e-env'
+import { E2eCtx, E2ETestController } from './src/util/e2e-ctx.js'
+import env from './src/util/e2e-env.js'
 
 const profiler = new DbProfiler({
   mongoUrl: env.MONGO_URL,

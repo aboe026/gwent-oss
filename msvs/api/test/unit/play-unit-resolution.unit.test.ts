@@ -1,17 +1,17 @@
 import { ObjectId } from 'mongodb'
 
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import EventManager from '../../src/graphql/event-manager'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import EventManager from '../../src/graphql/event-manager.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import {
   PlayersToDeckUnitDbObjects,
   PlayersToDeckUnits,
-} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units'
-import PlayersToDeckUnitsResolver from '../../src/graphql/resolvers/types/players-to-deck-units-resolver'
-import PlayUnitResolution from '../../src/graphql/resolvers/mutations/play-unit/play-unit-resolution'
+} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units.js'
+import PlayersToDeckUnitsResolver from '../../src/graphql/resolvers/types/players-to-deck-units-resolver.js'
+import PlayUnitResolution from '../../src/graphql/resolvers/mutations/play-unit/play-unit-resolution.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('play-unit-resolution', () => {
   it('returns objects', async () => {

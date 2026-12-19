@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore, { GetEffectsInput } from '../../src/database/stores/effect-store'
+import EffectStore, { GetEffectsInput } from '../../src/database/stores/effect-store.js'
 
 describe('effect-store', () => {
   describe('add', () => {

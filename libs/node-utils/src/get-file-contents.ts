@@ -1,7 +1,7 @@
 import fs from 'fs/promises'
 
-import fileExists from './file-exists'
-import isDirectory from './is-directory'
+import fileExists from './file-exists.js'
+import isDirectory from './is-directory.js'
 
 /**
  * Gets the contents of a file as a string.

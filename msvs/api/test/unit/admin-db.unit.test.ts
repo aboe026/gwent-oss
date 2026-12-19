@@ -1,5 +1,5 @@
-import AdminDb from '../../src/database/upgrades/admin-db'
-import DbConnector from '../../src/database/db-connector'
+import AdminDb from '../../src/database/upgrades/admin-db.js'
+import DbConnector from '../../src/database/db-connector.js'
 
 describe('admin-db', () => {
   describe('getDatabaseVersion', () => {

@@ -2,15 +2,15 @@ import { ObjectId } from 'mongodb'
 
 import { Game, GamePlayer, GameStatus, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GamePlayerResolver from '../../src/graphql/resolvers/types/game-player-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import GameStore from '../../src/database/stores/game-store'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import getWeatherUnits from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units'
+import GamePlayerResolver from '../../src/graphql/resolvers/types/game-player-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import getWeatherUnits from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import Verifier from '../../src/util/verifier'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import Verifier from '../../src/util/verifier.js'
 
 describe('game-resolver', () => {
   const creatorId = new ObjectId()

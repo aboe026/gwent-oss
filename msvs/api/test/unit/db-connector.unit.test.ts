@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb'
 
-import DbConnector from '../../src/database/db-connector'
-import env from '../../src/env'
+import DbConnector from '../../src/database/db-connector.js'
+import env from '../../src/env.js'
 
 describe('db-connector', () => {
   describe('getClient', () => {

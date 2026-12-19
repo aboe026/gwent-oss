@@ -10,10 +10,10 @@ import {
   User,
   Unit,
 } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionResolver from './faction-resolver'
-import GameUnitResolver from './game-unit-resolver'
-import ImpactResolver from './impact-resolver'
-import LeaderResolver from './leader-resolver'
+import FactionResolver from './faction-resolver.js'
+import GameUnitResolver from './game-unit-resolver.js'
+import ImpactResolver from './impact-resolver.js'
+import LeaderResolver from './leader-resolver.js'
 import {
   MoveDbObject,
   MoveFactionDbObject,
@@ -22,7 +22,7 @@ import {
   MoveUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import ResolverUtil from '../resolver-util'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class to convert Move database objects to their GraphQL equivalent.

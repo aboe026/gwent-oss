@@ -1,7 +1,7 @@
-import BasicAuth from '../../src/auth/basic-auth'
-import TestUtil from '../util/test-util'
+import BasicAuth from '../../src/auth/basic-auth.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('basic-auth', () => {
   describe('authenticate', () => {

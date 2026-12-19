@@ -1,9 +1,9 @@
 import { getLogger } from 'log4js'
 
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../../../database/stores/user-store'
-import { ValidatedAddUser } from './add-user-validation'
+import UserStore from '../../../../database/stores/user-store.js'
+import { ValidatedAddUser } from './add-user-validation.js'
 
 /**
  * A class for implementing the addUser GraphQL Mutation.

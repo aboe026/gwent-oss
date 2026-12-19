@@ -1,6 +1,6 @@
 import fs from 'fs/promises'
 
-import isDirectory from '../src/is-directory'
+import isDirectory from '../src/is-directory.js'
 
 describe('is-directory', () => {
   it('returns false if not directory', async () => {

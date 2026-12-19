@@ -1,7 +1,7 @@
 import { graphql } from 'graphql'
 
-import schema from '../../src/graphql/executable-schema'
-import { version } from '../../package.json'
+import schema from '../../src/graphql/executable-schema.js'
+import pkgJson from '../../package.json' with { type: 'json' }
 
 describe('application', () => {
   describe('build', () => {
@@ -38,7 +38,7 @@ describe('application', () => {
       ).resolves.toEqual({
         data: {
           application: {
-            version,
+            version: pkgJson.version,
           },
         },
       })

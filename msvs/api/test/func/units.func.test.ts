@@ -1,10 +1,10 @@
 import { graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { expectizeUnits, verifyMongoIds } from './util/expect-util'
+import { expectizeUnits, verifyMongoIds } from './util/expect-util.js'
 import { FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import { getUnitFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
+import { getUnitFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('units', () => {
   describe('deckable', () => {

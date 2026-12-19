@@ -1,10 +1,10 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationPlayPassArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import PlayPassValidation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-validation'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import PlayPassValidation from '../../src/graphql/resolvers/mutations/play-pass/play-pass-validation.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('play-pass-validation', () => {
   describe('invalid', () => {

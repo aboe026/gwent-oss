@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb'
 
-import Verifier from '../../src/util/verifier'
+import Verifier from '../../src/util/verifier.js'
 
 describe('verifier', () => {
   describe('checkObjects', () => {

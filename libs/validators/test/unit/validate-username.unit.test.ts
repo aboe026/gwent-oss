@@ -1,4 +1,4 @@
-import validateUsername from '../../src/validate-username'
+import validateUsername from '../../src/validate-username.js'
 
 describe('validateUsername', () => {
   describe('invalid', () => {

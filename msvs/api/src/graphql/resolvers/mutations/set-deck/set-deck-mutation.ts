@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDeck, MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GraphQLResolveInfo } from 'graphql'
-import SetDeckImplementation from './set-deck-implementation'
-import SetDeckResolution from './set-deck-resolution'
-import SetDeckValidation from './set-deck-validation'
+import SetDeckImplementation from './set-deck-implementation.js'
+import SetDeckResolution from './set-deck-resolution.js'
+import SetDeckValidation from './set-deck-validation.js'
 
 /**
  * A class for executing the setDeck GraphQL Mutation.

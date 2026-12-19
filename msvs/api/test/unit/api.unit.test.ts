@@ -11,23 +11,23 @@ import session, { CookieOptions } from 'express-session'
 import * as useWs from 'graphql-ws/use/ws'
 import ws from 'ws'
 
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import Api from '../../src/api'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import Api from '../../src/api.js'
 import * as nodeUtils from '@gwent-oss/node-utils'
-import BasicAuth from '../../src/auth/basic-auth'
-import CorsUtil from '../../src/util/cors-util'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import * as env from '../../src/env'
+import BasicAuth from '../../src/auth/basic-auth.js'
+import CorsUtil from '../../src/util/cors-util.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import * as env from '../../src/env.js'
 import { NODE_ENV } from '@gwent-oss/env'
-import PresentableError from '../../src/util/presentable-error'
-import schema from '../../src/graphql/executable-schema'
-import SessionUtil from '../../src/util/session-util'
+import PresentableError from '../../src/util/presentable-error.js'
+import schema from '../../src/graphql/executable-schema.js'
+import SessionUtil from '../../src/util/session-util.js'
 import { startupText } from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import { version } from '../../package.json'
-import WebSocketAuth from '../../src/auth/websocket-auth'
+import pkgJson from '../../package.json' with { type: 'json' }
+import WebSocketAuth from '../../src/auth/websocket-auth.js'
 
 jest.mock('express', () => {
   return jest.fn().mockImplementation(() => {
@@ -152,7 +152,11 @@ describe('Api', () => {
 
       expect(getBuildNumberSpy.mock.calls).toEqual([[appInfoFilePath]])
       expect(envSpy.mock.calls).toEqual([[], [], []])
-      expect(infoSpy.mock.calls).toEqual([[startupText], [`Version: "${version}"`], [`LOG_LEVEL: "${logLevel}"`]])
+      expect(infoSpy.mock.calls).toEqual([
+        [startupText],
+        [`Version: "${pkgJson.version}"`],
+        [`LOG_LEVEL: "${logLevel}"`],
+      ])
       expect(debugSpy.mock.calls).toEqual([[`Build: "${buildNumber}"`]])
       expect(traceSpy.mock.calls).toEqual([[`NODE_ENV: "${nodeEnv}"`]])
     })

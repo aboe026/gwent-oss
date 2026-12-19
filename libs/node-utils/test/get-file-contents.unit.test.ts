@@ -1,8 +1,8 @@
 import fs from 'fs/promises'
 
-import * as fileExists from '../src/file-exists'
-import getFileContents from '../src/get-file-contents'
-import * as isDirectory from '../src/is-directory'
+import * as fileExists from '../src/file-exists.js'
+import getFileContents from '../src/get-file-contents.js'
+import * as isDirectory from '../src/is-directory.js'
 
 describe('get-file-contents', () => {
   it('returns undefined if filePath is undefined', async () => {

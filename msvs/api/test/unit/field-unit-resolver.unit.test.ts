@@ -2,9 +2,9 @@ import { ObjectId } from 'mongodb'
 
 import { Combat, FieldUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { FieldUnit, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
-import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
+import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver.js'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
 
 describe('field-unit-resolver', () => {
   describe('fromObject', () => {

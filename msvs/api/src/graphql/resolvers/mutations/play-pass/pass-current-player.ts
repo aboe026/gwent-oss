@@ -1,5 +1,5 @@
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * Mark the player whose turn it currently is in a game as passed for the current game round.

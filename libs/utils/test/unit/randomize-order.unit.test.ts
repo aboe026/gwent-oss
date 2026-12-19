@@ -1,4 +1,4 @@
-import randomizeOrder from '../../src/randomize-order'
+import randomizeOrder from '../../src/randomize-order.js'
 
 describe('randomizeOrder', () => {
   it('returns empty array if given empty array', () => {

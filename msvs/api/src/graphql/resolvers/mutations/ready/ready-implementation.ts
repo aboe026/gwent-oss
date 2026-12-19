@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../../../database/stores/game-store'
-import MarkPlayerReady from './mark-player-ready'
-import PresentableError from '../../../../util/presentable-error'
-import { ValidatedReady } from './ready-validation'
+import GameStore from '../../../../database/stores/game-store.js'
+import MarkPlayerReady from './mark-player-ready.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import { ValidatedReady } from './ready-validation.js'
 
 /**
  * A class for implementing the ready GraphQL Mutation.

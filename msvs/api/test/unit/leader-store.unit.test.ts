@@ -1,8 +1,8 @@
 import { FindOptions, ObjectId } from 'mongodb'
 
 import { LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import LeaderStore, { GetLeadersInput } from '../../src/database/stores/leader-store'
-import TestUtil from '../util/test-util'
+import LeaderStore, { GetLeadersInput } from '../../src/database/stores/leader-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('leader-store', () => {
   describe('add', () => {

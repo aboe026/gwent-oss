@@ -1,4 +1,4 @@
-import getNestedProperty from './get-nested-property'
+import getNestedProperty from './get-nested-property.js'
 
 /**
  * Split an object array into groups based on the value of a specific property.

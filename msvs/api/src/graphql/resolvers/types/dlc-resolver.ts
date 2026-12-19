@@ -3,8 +3,8 @@ import { ObjectId } from 'mongodb'
 
 import { Dlc, DlcKey } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DlcDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DlcStore from '../../../database/stores/dlc-store'
-import Verifier from '../../../util/verifier'
+import DlcStore from '../../../database/stores/dlc-store.js'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert DLC database objects to their GraphQL equivalent.

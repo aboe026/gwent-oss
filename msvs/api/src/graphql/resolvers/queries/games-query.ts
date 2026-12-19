@@ -2,11 +2,11 @@ import { getLogger } from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameResolver from '../types/game-resolver'
-import GameStore from '../../../database/stores/game-store'
+import GameResolver from '../types/game-resolver.js'
+import GameStore from '../../../database/stores/game-store.js'
 import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class for executing the games GraphQL Query.

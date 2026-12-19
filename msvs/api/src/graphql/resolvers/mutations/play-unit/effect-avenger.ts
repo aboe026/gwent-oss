@@ -12,11 +12,11 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import GetEffectWithKey from './get-effect-with-key'
-import getRoundUnits from '../util/get-round-units'
-import { ImpactsByUnitId } from '../../resolver-util'
-import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units'
-import UnitStore from '../../../../database/stores/unit-store'
+import GetEffectWithKey from './get-effect-with-key.js'
+import getRoundUnits from '../util/get-round-units.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units.js'
+import UnitStore from '../../../../database/stores/unit-store.js'
 
 /**
  * A class to modify the battlefield if avenger units are removed from the battlefield.

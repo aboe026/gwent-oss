@@ -1,12 +1,12 @@
 import express from 'express'
 import path from 'path'
 
-import ClientUtil from '../../src/client-util'
-import * as env from '../../src/env'
+import ClientUtil from '../../src/client-util.js'
+import * as env from '../../src/env.js'
 import * as nodeUtils from '@gwent-oss/node-utils'
 import { startupText } from '@gwent-oss/utils'
-import Ui from '../../src/ui'
-import { version } from '../../package.json'
+import Ui from '../../src/ui.js'
+import pkgJson from '../../package.json' with { type: 'json' }
 
 jest.mock('express', () => {
   return jest.fn().mockImplementation(() => {
@@ -58,7 +58,11 @@ describe('ui', () => {
       await expect(Ui['printStartupInfo']()).resolves.toEqual(undefined)
 
       expect(getBuildNumberSpy.mock.calls).toEqual([[appInfoFilePath]])
-      expect(infoSpy.mock.calls).toEqual([[startupText], [`Version: "${version}"`], [`LOG_LEVEL: "${logLevel}"`]])
+      expect(infoSpy.mock.calls).toEqual([
+        [startupText],
+        [`Version: "${pkgJson.version}"`],
+        [`LOG_LEVEL: "${logLevel}"`],
+      ])
       expect(debugSpy.mock.calls).toEqual([[`Build: "${buildNumber}"`]])
       expect(traceSpy.mock.calls).toEqual([[`NODE_ENV: "${nodeEnv}"`]])
     })

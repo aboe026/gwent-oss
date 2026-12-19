@@ -1,7 +1,7 @@
 import { getLogger } from 'log4js'
 
-import DeckUnitResolver from './deck-unit-resolver'
-import { PlayersToDeckUnitDbObjects, PlayersToDeckUnits } from '../mutations/util/players-to-deck-units'
+import DeckUnitResolver from './deck-unit-resolver.js'
+import { PlayersToDeckUnitDbObjects, PlayersToDeckUnits } from '../mutations/util/players-to-deck-units.js'
 
 /**
  * A class to resolved the DeckUnits of PlayersToDeckUnitDbObjects.

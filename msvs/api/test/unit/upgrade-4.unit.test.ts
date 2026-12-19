@@ -1,6 +1,6 @@
-import DbConnector from '../../src/database/db-connector'
-import DeckStore from '../../src/database/stores/deck-store'
-import Upgrade4 from '../../src/database/upgrades/upgrade-4'
+import DbConnector from '../../src/database/db-connector.js'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import Upgrade4 from '../../src/database/upgrades/upgrade-4.js'
 
 describe('upgrade-4', () => {
   it('calls to create deck collections and indexes', async () => {

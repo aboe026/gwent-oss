@@ -1,8 +1,8 @@
 import fs from 'fs/promises'
 import path from 'path'
 
-import AppInfo from '../src/app-info'
-import * as fileExists from '../src/file-exists'
+import AppInfo from '../src/app-info.js'
+import * as fileExists from '../src/file-exists.js'
 
 describe('app-info', () => {
   describe('resolvePath', () => {

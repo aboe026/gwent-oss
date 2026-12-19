@@ -1,11 +1,11 @@
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import GameQuery from '../../src/graphql/resolvers/queries/game-query'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
+import GameQuery from '../../src/graphql/resolvers/queries/game-query.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import { QueryGameArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('game-query', () => {

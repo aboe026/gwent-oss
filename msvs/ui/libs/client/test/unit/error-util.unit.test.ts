@@ -7,7 +7,7 @@ import {
   UnconventionalError,
 } from '@apollo/client/errors'
 
-import { getErrorMessages, retryCheckingAuth } from '../../src/util/error-util'
+import { getErrorMessages, retryCheckingAuth } from '../../src/util/error-util.js'
 
 describe('error-util', () => {
   describe('getErrorMessages', () => {

@@ -16,11 +16,11 @@ import {
   ImpactDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import GetFieldUnits from '../../util/get-field-units'
-import { ImpactsByUnitId } from '../../resolver-util'
-import mergeImpacts from '../play-unit/merge-impacts'
-import { MusteredOrigins } from '../play-unit/effect-muster'
-import PresentableError from '../../../../util/presentable-error'
+import GetFieldUnits from '../../util/get-field-units.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import mergeImpacts from '../play-unit/merge-impacts.js'
+import { MusteredOrigins } from '../play-unit/effect-muster.js'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to update the Move history on a Game.

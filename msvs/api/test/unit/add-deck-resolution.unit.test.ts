@@ -1,10 +1,10 @@
-import AddDeckResolution from '../../src/graphql/resolvers/mutations/add-deck/add-deck-resolution'
-import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver'
-import EventManager from '../../src/graphql/event-manager'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
+import AddDeckResolution from '../../src/graphql/resolvers/mutations/add-deck/add-deck-resolution.js'
+import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
+import EventManager from '../../src/graphql/event-manager.js'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('add-deck-resolution', () => {
   it('returns resolved deck', async () => {

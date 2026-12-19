@@ -12,7 +12,7 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EffectReasonType, GameUnitType } from '@gwent-oss/graphql-schema'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
-import { ImpactsByUnitId } from '../../resolver-util'
+import { ImpactsByUnitId } from '../../resolver-util.js'
 
 /**
  * A class for determining the impact the Morale effect has on units effectiveStrength.

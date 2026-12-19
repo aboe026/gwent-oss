@@ -1,8 +1,8 @@
 import { Document, Filter, FindOptions, ObjectId } from 'mongodb'
 import { getLogger } from 'log4js'
 
-import PasswordHasher from '../../util/password-hasher'
-import Store from './store'
+import PasswordHasher from '../../util/password-hasher.js'
+import Store from './store.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 /**

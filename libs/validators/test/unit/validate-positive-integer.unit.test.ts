@@ -1,4 +1,4 @@
-import validatePositiveInteger from '../../src/validate-positive-integer'
+import validatePositiveInteger from '../../src/validate-positive-integer.js'
 
 describe('validatePositiveInteger', () => {
   describe('invalid', () => {

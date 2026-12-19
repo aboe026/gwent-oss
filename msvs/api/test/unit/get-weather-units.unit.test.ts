@@ -1,5 +1,5 @@
-import getWeatherUnits from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units'
-import TestUtil from '../util/test-util'
+import getWeatherUnits from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-weather-units', () => {
   it('returns empty array if rounds is empty array', () => {

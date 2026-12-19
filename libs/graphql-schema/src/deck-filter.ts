@@ -1,4 +1,4 @@
-import { Combat, DlcKey, EffectKey, FactionKey } from '../generated/resolver-typings'
+import { Combat, DlcKey, EffectKey, FactionKey } from '../generated/resolver-typings.js'
 
 export enum SORT_FIELD {
   Name = 'name',

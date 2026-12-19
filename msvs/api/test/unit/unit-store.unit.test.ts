@@ -1,7 +1,7 @@
 import { FindOptions, ObjectId } from 'mongodb'
 
 import { Combat, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UnitStore, { GetUnitsInput } from '../../src/database/stores/unit-store'
+import UnitStore, { GetUnitsInput } from '../../src/database/stores/unit-store.js'
 
 describe('unit-store', () => {
   describe('add', () => {

@@ -1,4 +1,4 @@
-import addToCacheList from '../../src/util/add-to-cache-list'
+import addToCacheList from '../../src/util/add-to-cache-list.js'
 
 describe('add-to-cache-list', () => {
   describe('addToCacheList', () => {

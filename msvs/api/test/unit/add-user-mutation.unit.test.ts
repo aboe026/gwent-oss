@@ -1,9 +1,9 @@
-import AddUserImplementation from '../../src/graphql/resolvers/mutations/add-user/add-user-implementation'
-import AddUserMutation from '../../src/graphql/resolvers/mutations/add-user/add-user-mutation'
-import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution'
-import AddUserValidation from '../../src/graphql/resolvers/mutations/add-user/add-user-validation'
+import AddUserImplementation from '../../src/graphql/resolvers/mutations/add-user/add-user-implementation.js'
+import AddUserMutation from '../../src/graphql/resolvers/mutations/add-user/add-user-mutation.js'
+import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution.js'
+import AddUserValidation from '../../src/graphql/resolvers/mutations/add-user/add-user-validation.js'
 import { MutationAddUserArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('add-user-mutation', () => {
   describe('addUserMutation', () => {

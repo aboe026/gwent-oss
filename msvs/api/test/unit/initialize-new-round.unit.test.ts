@@ -1,6 +1,6 @@
-import deepClone from '../util/deep-clone'
-import initializeNewRound from '../../src/graphql/resolvers/mutations/util/initialize-new-round'
-import TestUtil from '../util/test-util'
+import deepClone from '../util/deep-clone.js'
+import initializeNewRound from '../../src/graphql/resolvers/mutations/util/initialize-new-round.js'
+import TestUtil from '../util/test-util.js'
 
 describe('initialize-new-round', () => {
   it('adds new round to all game players with no score or units and increments game round for game that has no rounds', () => {

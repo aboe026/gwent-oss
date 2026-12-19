@@ -13,9 +13,9 @@ import {
   Unit,
   User,
 } from '@gwent-oss/graphql-schema/resolver-typings'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
-import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
+import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver.js'
 import {
   GameUnitOrigin,
   MoveDbObject,
@@ -25,12 +25,12 @@ import {
   MoveReasonType,
   MoveUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
-import MoveResolver from '../../src/graphql/resolvers/types/move-resolver'
+import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
+import MoveResolver from '../../src/graphql/resolvers/types/move-resolver.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('move-resolver', () => {
   describe('fromObject', () => {

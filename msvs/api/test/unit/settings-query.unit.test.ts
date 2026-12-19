@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import * as env from '../../src/env'
-import Permissions from '../../src/graphql/permissions'
+import * as env from '../../src/env.js'
+import Permissions from '../../src/graphql/permissions.js'
 import { SettingKey, SettingType } from '@gwent-oss/graphql-schema/resolver-typings'
-import SettingsQuery from '../../src/graphql/resolvers/queries/settings-query'
-import TestUtil from '../util/test-util'
+import SettingsQuery from '../../src/graphql/resolvers/queries/settings-query.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('settings-query', () => {

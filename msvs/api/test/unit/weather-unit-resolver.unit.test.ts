@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import { Unit, WeatherUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
 import { WeatherUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver'
+import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver.js'
 
 describe('weather-unit-resolver', () => {
   describe('fromObject', () => {

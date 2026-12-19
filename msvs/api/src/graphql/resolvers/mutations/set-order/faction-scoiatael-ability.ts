@@ -8,7 +8,7 @@ import {
   MoveFactionDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import UpdateHistory from '../util/update-history'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Northern Realms faction.

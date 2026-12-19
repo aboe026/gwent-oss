@@ -8,15 +8,15 @@ import {
   GameUnitOrigin,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import EffectAvenger, {
   Avengings,
   RemovedGameUnit,
 } from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import UnitStore from '../../src/database/stores/unit-store'
-import TestUtil from '../util/test-util'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-avenger', () => {
   describe('avengeRemovedUnits', () => {

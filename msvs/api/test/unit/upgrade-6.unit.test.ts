@@ -1,7 +1,7 @@
-import AdminDb from '../../src/database/upgrades/admin-db'
-import DbConnector from '../../src/database/db-connector'
-import * as env from '../../src/env'
-import Upgrade6 from '../../src/database/upgrades/upgrade-6'
+import AdminDb from '../../src/database/upgrades/admin-db.js'
+import DbConnector from '../../src/database/db-connector.js'
+import * as env from '../../src/env.js'
+import Upgrade6 from '../../src/database/upgrades/upgrade-6.js'
 
 describe('upgrade-6', () => {
   describe('run', () => {

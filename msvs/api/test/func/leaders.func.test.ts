@@ -1,10 +1,10 @@
 import { graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { expectizeLeaders, verifyMongoIds } from './util/expect-util'
+import { expectizeLeaders, verifyMongoIds } from './util/expect-util.js'
 import { FactionKey } from '@gwent-oss/graphql-schema/database-typings'
-import { getLeaderFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
+import { getLeaderFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('leaders', () => {
   describe('factions', () => {

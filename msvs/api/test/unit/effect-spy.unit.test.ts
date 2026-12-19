@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
 import { Combat, DeckUnitDbObject, GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectSpy, { PotentialSpies } from '../../src/graphql/resolvers/mutations/play-unit/effect-spy'
+import deepClone from '../util/deep-clone.js'
+import EffectSpy, { PotentialSpies } from '../../src/graphql/resolvers/mutations/play-unit/effect-spy.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('effect-spy', () => {

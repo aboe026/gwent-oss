@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
-import passCurrentPlayer from '../../src/graphql/resolvers/mutations/play-pass/pass-current-player'
-import TestUtil from '../util/test-util'
+import deepClone from '../util/deep-clone.js'
+import passCurrentPlayer from '../../src/graphql/resolvers/mutations/play-pass/pass-current-player.js'
+import TestUtil from '../util/test-util.js'
 
 describe('pass-current-player', () => {
   it('throws error if game turn not a player', () => {

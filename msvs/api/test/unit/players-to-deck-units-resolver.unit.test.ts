@@ -1,13 +1,13 @@
 import { ObjectId } from 'mongodb'
 
 import { DeckUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
 import {
   PlayersToDeckUnitDbObjects,
   PlayersToDeckUnits,
-} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units'
-import PlayersToDeckUnitsResolver from '../../src/graphql/resolvers/types/players-to-deck-units-resolver'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units.js'
+import PlayersToDeckUnitsResolver from '../../src/graphql/resolvers/types/players-to-deck-units-resolver.js'
+import TestUtil from '../util/test-util.js'
 
 describe('players-to-deck-units-resolver', () => {
   describe('fromObject', () => {

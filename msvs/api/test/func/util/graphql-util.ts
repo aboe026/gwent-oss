@@ -21,10 +21,10 @@ import {
   getGameFragment,
   getLeaderFragment,
   getUnitFragment,
-} from './fragment-util'
-import { PASSWORD } from './func-constants'
-import schema from '../../../src/graphql/executable-schema'
-import TestUtil from '../../util/test-util'
+} from './fragment-util.js'
+import { PASSWORD } from './func-constants.js'
+import schema from '../../../src/graphql/executable-schema.js'
+import TestUtil from '../../util/test-util.js'
 
 export async function addUser(name: string, password = PASSWORD): Promise<User> {
   const response = await graphql({

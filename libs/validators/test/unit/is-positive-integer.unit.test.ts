@@ -1,4 +1,4 @@
-import isPositiveInteger from '../../src/is-positive-integer'
+import isPositiveInteger from '../../src/is-positive-integer.js'
 
 describe('is-integer', () => {
   describe('invalid', () => {

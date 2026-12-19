@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
 import { DlcDbObject, DlcKey } from '@gwent-oss/graphql-schema/database-typings'
-import DlcStore, { GetDlcsInput } from '../../src/database/stores/dlc-store'
+import DlcStore, { GetDlcsInput } from '../../src/database/stores/dlc-store.js'
 
 describe('dlc-store', () => {
   describe('add', () => {

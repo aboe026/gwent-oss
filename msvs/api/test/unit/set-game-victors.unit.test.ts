@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { GameDbObject, GameStatus, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import SetGameVictors from '../../src/graphql/resolvers/mutations/play-pass/set-game-victors'
-import TestUtil from '../util/test-util'
+import SetGameVictors from '../../src/graphql/resolvers/mutations/play-pass/set-game-victors.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-game-victors', () => {
   const logPrefix = 'test prefix'

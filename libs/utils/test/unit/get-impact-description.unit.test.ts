@@ -1,5 +1,5 @@
 import { EffectKey, FactionKey, GameUnitOrigin } from '@gwent-oss/graphql-schema/resolver-typings'
-import getImpactDescription from '../../src/get-impact-description'
+import getImpactDescription from '../../src/get-impact-description.js'
 
 describe('getImpactDescription', () => {
   it('throws error if both effectKey and factionKey specified', () => {

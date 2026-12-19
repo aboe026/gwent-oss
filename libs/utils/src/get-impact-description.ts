@@ -1,5 +1,5 @@
 import { EffectKey, FactionKey, GameUnitOrigin } from '@gwent-oss/graphql-schema/resolver-typings'
-import ordinalizeNumber from './ordinalize-number'
+import ordinalizeNumber from './ordinalize-number.js'
 
 /**
  * Gets the description text for an impact on a unit due to a given effect.

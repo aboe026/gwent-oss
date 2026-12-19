@@ -1,7 +1,7 @@
 import { getLogger } from 'log4js'
 
-import DeckResolver from './deck-resolver'
-import DeckUnitResolver from './deck-unit-resolver'
+import DeckResolver from './deck-resolver.js'
+import DeckUnitResolver from './deck-unit-resolver.js'
 import { GameDeck } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
 

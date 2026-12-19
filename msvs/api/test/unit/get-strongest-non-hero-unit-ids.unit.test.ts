@@ -1,6 +1,6 @@
 import { FieldUnitDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids'
-import TestUtil from '../util/test-util'
+import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-strongest-non-hero-unit-ids', () => {
   const logPrefix = 'log-prefix'

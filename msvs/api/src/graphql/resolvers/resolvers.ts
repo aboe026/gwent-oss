@@ -1,9 +1,9 @@
-import Fields from './fields/fields'
-import Mutations from './mutations/mutations'
-import Queries from './queries/queries'
+import Fields from './fields/fields.js'
+import Mutations from './mutations/mutations.js'
+import Queries from './queries/queries.js'
 import { Resolvers } from '@gwent-oss/graphql-schema/resolver-typings'
 import { scalars } from '@gwent-oss/graphql-schema'
-import SubscriptionResolver from './subscription-resolver'
+import SubscriptionResolver from './subscription-resolver.js'
 
 /**
  * The definition of all resolvers defined on the GraphQL schema.

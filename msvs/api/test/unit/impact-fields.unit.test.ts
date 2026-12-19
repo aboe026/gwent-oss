@@ -2,7 +2,7 @@ import ImpactFields, {
   ImpactFieldGetUnitInput,
   ImpactFieldGetUnitOutput,
 } from '../../src/graphql/resolvers/fields/impact-fields'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('impact-fields', () => {
   describe('getFields', () => {

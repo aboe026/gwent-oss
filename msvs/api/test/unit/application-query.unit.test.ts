@@ -1,8 +1,8 @@
 import { AppInfo } from '@gwent-oss/node-utils'
-import ApplicationQuery from '../../src/graphql/resolvers/queries/application-query'
+import ApplicationQuery from '../../src/graphql/resolvers/queries/application-query.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
-import TestUtil from '../util/test-util'
-import { version } from '../../package.json'
+import TestUtil from '../util/test-util.js'
+import pkgJson from '../../package.json' with { type: 'json' }
 
 describe('application-query', () => {
   describe('application', () => {
@@ -24,6 +24,7 @@ async function testApplication({ traceEnabled }: { traceEnabled?: boolean }) {
       user: TestUtil.getDbUser({}),
     },
   }
+  const { version } = pkgJson
   const logPrefix = `application by "${context.session?.user?._id}"`
   const getBuildNumberSpy = jest.spyOn(AppInfo, 'getBuildNumber').mockResolvedValue(build)
   const traceSpy = jest.fn().mockImplementation()

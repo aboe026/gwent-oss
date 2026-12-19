@@ -1,8 +1,8 @@
 import { MongoError, ObjectId } from 'mongodb'
 
-import DbUpgrader from '../../src/database/db-upgrader'
-import Upgrade from '../../src/database/upgrades/upgrade'
-import UpgradeStore from '../../src/database/stores/upgrade-store'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import Upgrade from '../../src/database/upgrades/upgrade.js'
+import UpgradeStore from '../../src/database/stores/upgrade-store.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('db-upgrader', () => {

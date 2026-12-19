@@ -2,7 +2,7 @@ import fs from 'fs/promises'
 import { getLogger } from 'log4js'
 import path from 'path'
 
-import fileExists from './file-exists'
+import fileExists from './file-exists.js'
 
 /**
  * A class for getting information about the currently running instance of gwent-oss.

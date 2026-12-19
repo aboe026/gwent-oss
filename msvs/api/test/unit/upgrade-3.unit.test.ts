@@ -1,6 +1,6 @@
-import DbConnector from '../../src/database/db-connector'
-import Upgrade3 from '../../src/database/upgrades/upgrade-3'
-import UserStore from '../../src/database/stores/user-store'
+import DbConnector from '../../src/database/db-connector.js'
+import Upgrade3 from '../../src/database/upgrades/upgrade-3.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('upgrade-3', () => {
   it('calls to create user collection and indexes', async () => {

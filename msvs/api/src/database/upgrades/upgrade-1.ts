@@ -1,12 +1,12 @@
 import { getLogger } from 'log4js'
 
-import DbConnector from '../db-connector'
-import DlcStore from '../stores/dlc-store'
-import EffectStore from '../stores/effect-store'
-import FactionStore from '../stores/faction-store'
-import LeaderStore from '../stores/leader-store'
-import UnitStore from '../stores/unit-store'
-import Upgrade from './upgrade'
+import DbConnector from '../db-connector.js'
+import DlcStore from '../stores/dlc-store.js'
+import EffectStore from '../stores/effect-store.js'
+import FactionStore from '../stores/faction-store.js'
+import LeaderStore from '../stores/leader-store.js'
+import UnitStore from '../stores/unit-store.js'
+import Upgrade from './upgrade.js'
 
 /**
  * Creates collection and indexes for resources.

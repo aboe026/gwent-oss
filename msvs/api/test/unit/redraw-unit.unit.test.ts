@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { DeckUnitDbObject, GameDbObject, RedrawDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit'
-import TestUtil from '../util/test-util'
+import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit.js'
+import TestUtil from '../util/test-util.js'
 import * as utils from '@gwent-oss/utils'
 
 describe('redraw-unit', () => {

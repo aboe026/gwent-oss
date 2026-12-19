@@ -1,8 +1,8 @@
-import deepClone from '../util/deep-clone'
-import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units'
+import deepClone from '../util/deep-clone.js'
+import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units.js'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('discard-round-units', () => {
   describe('discardRoundUnits', () => {

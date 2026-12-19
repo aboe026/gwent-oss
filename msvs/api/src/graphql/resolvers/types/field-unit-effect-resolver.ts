@@ -13,9 +13,9 @@ import {
   FieldUnitEffectDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import EffectResolver from './effect-resolver'
-import LeaderResolver from './leader-resolver'
-import UnitResolver from './unit-resolver'
+import EffectResolver from './effect-resolver.js'
+import LeaderResolver from './leader-resolver.js'
+import UnitResolver from './unit-resolver.js'
 
 /**
  * A class to convert FieldUnitEffect database objects to their GraphQL equivalent.

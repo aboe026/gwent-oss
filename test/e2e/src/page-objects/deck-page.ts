@@ -1,5 +1,5 @@
-import DeckEditor from '../components/deck-editor'
-import E2eUtil from '../util/e2e-util'
+import DeckEditor from '../components/deck-editor.js'
+import E2eUtil from '../util/e2e-util.js'
 import { Faction, Leader } from '@gwent-oss/node-client'
 import { ROUTES } from '@gwent-oss/constants'
 

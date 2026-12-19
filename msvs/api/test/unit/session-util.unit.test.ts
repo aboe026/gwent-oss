@@ -1,6 +1,6 @@
-import * as env from '../../src/env'
+import * as env from '../../src/env.js'
 import * as nodeUtils from '@gwent-oss/node-utils'
-import SessionUtil from '../../src/util/session-util'
+import SessionUtil from '../../src/util/session-util.js'
 
 describe('session-util', () => {
   describe('getSessionSecret', () => {

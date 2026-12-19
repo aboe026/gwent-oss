@@ -1,6 +1,6 @@
 import crypto, { BinaryLike } from 'crypto'
 
-import PasswordHasher from '../../src/util/password-hasher'
+import PasswordHasher from '../../src/util/password-hasher.js'
 
 describe('password-hasher', () => {
   describe('scryptAsync', () => {

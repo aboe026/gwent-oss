@@ -1,10 +1,10 @@
-import DbConnector from '../../src/database/db-connector'
-import DlcStore from '../../src/database/stores/dlc-store'
-import EffectStore from '../../src/database/stores/effect-store'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderStore from '../../src/database/stores/leader-store'
-import UnitStore from '../../src/database/stores/unit-store'
-import Upgrade1 from '../../src/database/upgrades/upgrade-1'
+import DbConnector from '../../src/database/db-connector.js'
+import DlcStore from '../../src/database/stores/dlc-store.js'
+import EffectStore from '../../src/database/stores/effect-store.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import Upgrade1 from '../../src/database/upgrades/upgrade-1.js'
 
 describe('upgrade-1', () => {
   it('calls to create resource collection and indexes', async () => {

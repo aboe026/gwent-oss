@@ -13,13 +13,13 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GraphQLResolveInfo } from 'graphql'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import PresentableError from '../../src/util/presentable-error'
+import PresentableError from '../../src/util/presentable-error.js'
 import { REDACTED } from '@gwent-oss/constants'
-import ResolverUtil, { GamePlayerResponse, MoveUsersAndUnits } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil, { GamePlayerResponse, MoveUsersAndUnits } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('resolver-util', () => {
   describe('verifyMongoIds', () => {

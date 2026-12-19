@@ -13,13 +13,13 @@ import {
   PlayerRoundDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids'
-import ScorchBattelfield, { PotentialScorches } from '../../src/graphql/resolvers/mutations/play-unit/effect-scorch'
-import TestUtil from '../util/test-util'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids.js'
+import ScorchBattelfield, { PotentialScorches } from '../../src/graphql/resolvers/mutations/play-unit/effect-scorch.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-scorch', () => {
   describe('scorchBattlefield', () => {

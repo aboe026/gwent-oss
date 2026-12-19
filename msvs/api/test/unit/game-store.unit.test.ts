@@ -1,8 +1,8 @@
 import { Document, Filter, FindOptions, ObjectId, UpdateFilter } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../src/database/stores/game-store'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('game-store', () => {
   describe('add', () => {

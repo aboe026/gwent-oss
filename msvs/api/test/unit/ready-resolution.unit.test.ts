@@ -1,10 +1,10 @@
 import { ObjectId } from 'mongodb'
 
-import EventManager from '../../src/graphql/event-manager'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
+import EventManager from '../../src/graphql/event-manager.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution'
-import TestUtil from '../util/test-util'
+import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-resolution', () => {
   it('returns resolved game', async () => {

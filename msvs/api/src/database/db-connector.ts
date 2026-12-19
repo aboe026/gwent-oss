@@ -2,7 +2,7 @@ import { ConnectionClosedEvent, Db, MongoClient } from 'mongodb'
 import { ConnectionString } from 'connection-string'
 import { getLogger } from 'log4js'
 
-import env from '../env'
+import env from '../env.js'
 import { getFileContents } from '@gwent-oss/node-utils'
 
 /**

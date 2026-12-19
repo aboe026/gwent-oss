@@ -6,14 +6,14 @@ import {
   RoundResult,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability'
-import FactionStore from '../../src/database/stores/faction-store'
+import deepClone from '../util/deep-clone.js'
+import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import * as gwentOssUtils from '@gwent-oss/utils'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('FactionSkelligeAbility', () => {
   describe('attemptAbility', () => {

@@ -1,7 +1,7 @@
 import basicAuth from 'basic-auth'
 import { NextFunction, Response } from 'express'
 
-import UserStore from '../database/stores/user-store'
+import UserStore from '../database/stores/user-store.js'
 
 /**
  * A class for handling Basic Authentication.

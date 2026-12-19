@@ -1,5 +1,5 @@
-import ApiClient from './api-client'
-import Banner from '../components/banner'
+import ApiClient from './api-client.js'
+import Banner from '../components/banner.js'
 import {
   Combat,
   Deck,
@@ -14,11 +14,11 @@ import {
   User,
   WeatherUnit,
 } from '@gwent-oss/node-client'
-import { CombatRow, CombatUnit, GamePlayerExpected, HistoryMove, HistoryPass } from '../page-objects/game-page'
-import LoginPage from '../page-objects/login-page'
-import { PASSWORD } from './e2e-constants'
-import { PlayerTurn } from '../components/game-player-info'
-import ProfilePage from '../page-objects/profile-page'
+import { CombatRow, CombatUnit, GamePlayerExpected, HistoryMove, HistoryPass } from '../page-objects/game-page.js'
+import LoginPage from '../page-objects/login-page.js'
+import { PASSWORD } from './e2e-constants.js'
+import { PlayerTurn } from '../components/game-player-info.js'
+import ProfilePage from '../page-objects/profile-page.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
 
 export interface ContextGamePlayer {

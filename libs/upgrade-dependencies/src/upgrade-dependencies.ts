@@ -1,7 +1,7 @@
 import path from 'path'
 import { replaceInFile } from 'replace-in-file'
 
-import execa from './execute-async'
+import execa from './execute-async.js'
 import { getFileJson } from '@gwent-oss/node-utils'
 
 const DENY_LIST: string[] = [

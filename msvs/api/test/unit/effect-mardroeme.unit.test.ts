@@ -10,16 +10,16 @@ import {
   PlayerCombatRowDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import EffectMardroeme, {
   Transformations,
   TransformPairs,
 } from '../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('effect-mardroeme', () => {
   describe('transformBerserkers', () => {

@@ -1,12 +1,12 @@
-import ApiClient from '../util/api-client'
-import Banner from '../components/banner'
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import E2eUtil from '../util/e2e-util'
-import GamePage from '../page-objects/game-page'
-import GamesPage from '../page-objects/games-page'
+import ApiClient from '../util/api-client.js'
+import Banner from '../components/banner.js'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import E2eUtil from '../util/e2e-util.js'
+import GamePage from '../page-objects/game-page.js'
+import GamesPage from '../page-objects/games-page.js'
 import { GameStatus } from '@gwent-oss/node-client'
-import LoginPage from '../page-objects/login-page'
-import HomePage from '../page-objects/home-page'
+import LoginPage from '../page-objects/login-page.js'
+import HomePage from '../page-objects/home-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

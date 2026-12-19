@@ -10,11 +10,11 @@ import {
   RoundResult,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../../database/stores/faction-store'
+import FactionStore from '../../../../database/stores/faction-store.js'
 import { getRandomItem } from '@gwent-oss/utils'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import UnitStore from '../../../../database/stores/unit-store'
-import UpdateHistory from '../util/update-history'
+import UnitStore from '../../../../database/stores/unit-store.js'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Skellige faction.

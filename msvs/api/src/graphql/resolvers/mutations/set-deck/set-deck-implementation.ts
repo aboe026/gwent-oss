@@ -1,10 +1,10 @@
 import { getLogger } from 'log4js'
 
 import { GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../../../database/stores/game-store'
-import PresentableError from '../../../../util/presentable-error'
-import SetGameDeck from './set-game-deck'
-import { ValidatedSetDeck } from './set-deck-validation'
+import GameStore from '../../../../database/stores/game-store.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import SetGameDeck from './set-game-deck.js'
+import { ValidatedSetDeck } from './set-deck-validation.js'
 
 /**
  * A class for implementing the setDeck GraphQL Mutation.

@@ -9,8 +9,8 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
 import { getRandomNumber } from '@gwent-oss/utils'
-import { ImpactsByUnitId } from '../../resolver-util'
-import PresentableError from '../../../../util/presentable-error'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to modify the battlefield if a spying unit is played.

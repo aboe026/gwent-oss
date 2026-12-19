@@ -1,13 +1,13 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addUser, addDeck, getUnits, getFactionId } from './util/graphql-util'
+import { addUser, addDeck, getUnits, getFactionId } from './util/graphql-util.js'
 import { DECK_MIN_UNITS } from '@gwent-oss/constants'
-import { expectizeDeck, verifyMongoIds } from './util/expect-util'
+import { expectizeDeck, verifyMongoIds } from './util/expect-util.js'
 import { FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import { getDeckFragment } from './util/fragment-util'
-import { getLeaderId, getStrengthUnits, getUnitsInput } from './util/graphql-util'
-import schema from '../../src/graphql/executable-schema'
+import { getDeckFragment } from './util/fragment-util.js'
+import { getLeaderId, getStrengthUnits, getUnitsInput } from './util/graphql-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('add-deck-mutation', () => {
   describe('addDeck', () => {

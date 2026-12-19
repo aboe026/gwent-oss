@@ -64,7 +64,7 @@ import {
   WeatherUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import { PASSWORD } from '../func/util/func-constants'
+import { PASSWORD } from '../func/util/func-constants.js'
 import { STARTING_HAND_SIZE, STARTING_LIVES } from '@gwent-oss/constants'
 
 export default class TestUtil {

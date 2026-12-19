@@ -11,10 +11,10 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { PlayerWeatherUnit } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import TestUtil from '../util/test-util'
+import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { PlayerWeatherUnit } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-weather', () => {
   describe('weatherBattlefield', () => {

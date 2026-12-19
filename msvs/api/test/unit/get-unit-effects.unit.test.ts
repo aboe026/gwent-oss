@@ -1,7 +1,7 @@
 import { EffectDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore from '../../src/database/stores/effect-store'
-import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects'
-import TestUtil from '../util/test-util'
+import EffectStore from '../../src/database/stores/effect-store.js'
+import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-unit-effects', () => {
   describe('single unit', () => {

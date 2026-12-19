@@ -1,6 +1,6 @@
-import LoginResolution from '../../src/graphql/resolvers/mutations/login/login-resolution'
-import TestUtil from '../util/test-util'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import LoginResolution from '../../src/graphql/resolvers/mutations/login/login-resolution.js'
+import TestUtil from '../util/test-util.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('login-resolution', () => {
   it('returns resolved user', async () => {

@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('get-round-units', () => {
   it('returns empty array if no units', async () => {

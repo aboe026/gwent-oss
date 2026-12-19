@@ -1,5 +1,5 @@
 import { EffectKey, FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import getNoImpactMessage from '../../src/get-no-impact-message'
+import getNoImpactMessage from '../../src/get-no-impact-message.js'
 
 describe('getNoImpactMessage', () => {
   it('throws error if both effectKey and factionKey specified', () => {

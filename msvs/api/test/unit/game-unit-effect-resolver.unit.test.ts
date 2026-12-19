@@ -15,11 +15,11 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import EffectResolver from '../../src/graphql/resolvers/types/effect-resolver'
-import FieldUnitEffectResolver from '../../src/graphql/resolvers/types/field-unit-effect-resolver'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
+import EffectResolver from '../../src/graphql/resolvers/types/effect-resolver.js'
+import FieldUnitEffectResolver from '../../src/graphql/resolvers/types/field-unit-effect-resolver.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
 
 describe('game-unit-effect-resolver', () => {
   describe('fromObject', () => {

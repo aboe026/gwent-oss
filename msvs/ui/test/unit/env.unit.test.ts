@@ -1,6 +1,6 @@
 import path from 'path'
 
-import env from '../../src/env'
+import env from '../../src/env.js'
 import * as getEnv from '@gwent-oss/env'
 
 describe('env', () => {

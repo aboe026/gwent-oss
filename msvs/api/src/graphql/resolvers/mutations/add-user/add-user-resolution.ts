@@ -2,7 +2,7 @@ import { getLogger } from 'log4js'
 
 import { User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserResolver from '../../types/user-resolver'
+import UserResolver from '../../types/user-resolver.js'
 
 /**
  * A class for resolving the addUser GraphQL Mutation.

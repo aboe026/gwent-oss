@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb'
 
 import { GameDbObject, RedrawDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { getRandomSubset } from '@gwent-oss/utils'
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to redraw a unit for a game Deck.

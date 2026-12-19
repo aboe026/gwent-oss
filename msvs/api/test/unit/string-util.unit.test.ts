@@ -1,4 +1,4 @@
-import { prettyPrintList } from '../../src/util/string-util'
+import { prettyPrintList } from '../../src/util/string-util.js'
 
 describe('string-util', () => {
   describe('prettyPrintList', () => {

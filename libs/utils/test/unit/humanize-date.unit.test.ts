@@ -1,4 +1,4 @@
-import { humanizeDay, humanizeTime } from '../../src/humanize-date'
+import { humanizeDay, humanizeTime } from '../../src/humanize-date.js'
 
 describe('format-date', () => {
   describe('humanizeDay', () => {

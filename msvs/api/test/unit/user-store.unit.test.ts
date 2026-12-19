@@ -1,9 +1,9 @@
 import { Document, Filter, FindOptions, ObjectId } from 'mongodb'
 
-import PasswordHasher from '../../src/util/password-hasher'
-import TestUtil from '../util/test-util'
+import PasswordHasher from '../../src/util/password-hasher.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('user-store', () => {
   describe('add', () => {

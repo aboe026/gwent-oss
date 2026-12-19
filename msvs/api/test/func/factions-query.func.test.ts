@@ -1,9 +1,9 @@
 import { graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { expectizeFactions, verifyMongoIds } from './util/expect-util'
-import { getFactionFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
+import { expectizeFactions, verifyMongoIds } from './util/expect-util.js'
+import { getFactionFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 import { FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
 
 describe('factions-query', () => {

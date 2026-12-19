@@ -1,13 +1,13 @@
 import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
-import EventManager from '../../../event-manager'
+import EventManager from '../../../event-manager.js'
 import { Game, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GameAddedPayload } from '../../subscription-resolver'
+import { GameAddedPayload } from '../../subscription-resolver.js'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameResolver from '../../types/game-resolver'
+import GameResolver from '../../types/game-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import UserResolver from '../../types/user-resolver'
+import UserResolver from '../../types/user-resolver.js'
 
 /**
  * A class for resolving the addGame GraphQL Mutation.

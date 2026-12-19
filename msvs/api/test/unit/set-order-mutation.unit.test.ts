@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order'
-import SetOrderMutation from '../../src/graphql/resolvers/mutations/set-order/set-order-mutation'
-import SetOrderValidation from '../../src/graphql/resolvers/mutations/set-order/set-order-validation'
-import TestUtil from '../util/test-util'
+import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order.js'
+import SetOrderMutation from '../../src/graphql/resolvers/mutations/set-order/set-order-mutation.js'
+import SetOrderValidation from '../../src/graphql/resolvers/mutations/set-order/set-order-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-order-mutation', () => {
   describe('setOrderMutation', () => {

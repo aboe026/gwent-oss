@@ -1,16 +1,16 @@
 import { graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addDeck, addGame, addUser, getGameDeck, playUnit, ready, setDeck, setOrder } from './util/graphql-util'
+import { addDeck, addGame, addUser, getGameDeck, playUnit, ready, setDeck, setOrder } from './util/graphql-util.js'
 import { Combat, FactionKey, GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
 import { ensureUnitsInHand } from '@gwent-oss/test-utils'
-import { expectizeGame, expectizeGamePlayer, expectizeMoveFaction, expectizePlayerRound } from './util/expect-util'
-import funcEnv from './util/func-env'
-import { getGameFragment } from './util/fragment-util'
-import schema from '../../src/graphql/executable-schema'
+import { expectizeGame, expectizeGamePlayer, expectizeMoveFaction, expectizePlayerRound } from './util/expect-util.js'
+import funcEnv from './util/func-env.js'
+import { getGameFragment } from './util/fragment-util.js'
+import schema from '../../src/graphql/executable-schema.js'
 import { sortObjectArray } from '@gwent-oss/utils'
-import Store from '../../src/database/stores/store'
-import TestUtil from '../util/test-util'
+import Store from '../../src/database/stores/store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('games-query', () => {
   describe('games', () => {

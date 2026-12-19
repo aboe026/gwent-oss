@@ -2,11 +2,11 @@ import { getLogger } from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Dlc, Faction, FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import DlcResolver from './dlc-resolver'
+import DlcResolver from './dlc-resolver.js'
 import { FactionDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../database/stores/faction-store'
+import FactionStore from '../../../database/stores/faction-store.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import Verifier from '../../../util/verifier'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert Faction database objects to their GraphQL equivalent.

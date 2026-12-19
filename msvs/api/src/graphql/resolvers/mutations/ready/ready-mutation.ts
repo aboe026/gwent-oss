@@ -1,9 +1,9 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Game, MutationReadyArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GraphQLResolveInfo } from 'graphql'
-import ReadyImplementation from './ready-implementation'
-import ReadyResolution from './ready-resolution'
-import ReadyValidation from './ready-validation'
+import ReadyImplementation from './ready-implementation.js'
+import ReadyResolution from './ready-resolution.js'
+import ReadyValidation from './ready-validation.js'
 
 /**
  * A class for executing the ready GraphQL Mutation.

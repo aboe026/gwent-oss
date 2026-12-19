@@ -4,8 +4,8 @@ import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject, GameDeckDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { GraphQLResolveInfo } from 'graphql'
 import { MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the setOrder GraphQL Mutation.

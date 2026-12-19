@@ -1,8 +1,8 @@
 import { Deck, DeckUnit, GameDeck, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import TestUtil from '../util/test-util'
+import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import TestUtil from '../util/test-util.js'
 
 describe('game-deck-resolver', () => {
   describe('fromObject', () => {

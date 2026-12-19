@@ -1,14 +1,14 @@
-import ApiClient, { AddDeckInput } from '../util/api-client'
+import ApiClient, { AddDeckInput } from '../util/api-client.js'
 import { Deck, FactionKey, Game, User } from '@gwent-oss/node-client'
-import DeckEditor from '../components/deck-editor'
-import DeckList from '../components/deck-list'
+import DeckEditor from '../components/deck-editor.js'
+import DeckList from '../components/deck-list.js'
 import { DECK_MIN_UNITS, STARTING_HAND_SIZE } from '@gwent-oss/constants'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import { E2eHelper } from '../util/e2e-helper'
-import E2eUtil from '../util/e2e-util'
-import GamePage from '../page-objects/game-page'
-import HomePage from '../page-objects/home-page'
-import LoginPage from '../page-objects/login-page'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import { E2eHelper } from '../util/e2e-helper.js'
+import E2eUtil from '../util/e2e-util.js'
+import GamePage from '../page-objects/game-page.js'
+import HomePage from '../page-objects/home-page.js'
+import LoginPage from '../page-objects/login-page.js'
 
 interface GameDeckingTestCtx extends E2eCtx {
   self: {

@@ -1,6 +1,6 @@
 import { Context } from '@gwent-oss/graphql-schema/context'
-import LoginImplementation from '../../src/graphql/resolvers/mutations/login/login-implementation'
-import TestUtil from '../util/test-util'
+import LoginImplementation from '../../src/graphql/resolvers/mutations/login/login-implementation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('login-implementation', () => {
   const logPrefix = 'log-prefix'

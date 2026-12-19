@@ -1,4 +1,4 @@
-import env from '../../src/env'
+import env from '../../src/env.js'
 
 describe('env', () => {
   it('exports a Window interface', () => {

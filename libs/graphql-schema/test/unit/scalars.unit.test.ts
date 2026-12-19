@@ -11,7 +11,7 @@ import {
 } from 'graphql'
 
 import { DATE_TIME_FORMAT } from '@gwent-oss/constants'
-import Scalars from '../../src/scalars'
+import Scalars from '../../src/scalars.js'
 
 describe('scalars', () => {
   describe('DateTime', () => {

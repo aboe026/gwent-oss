@@ -1,4 +1,4 @@
-import FieldUnitResolver from './field-unit-resolver'
+import FieldUnitResolver from './field-unit-resolver.js'
 import { PlayerCombatRow, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { PlayerCombatRowDbObject } from '@gwent-oss/graphql-schema/database-typings'
 

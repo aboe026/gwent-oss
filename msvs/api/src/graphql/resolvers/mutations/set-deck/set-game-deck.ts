@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { getRandomSubset } from '@gwent-oss/utils'
-import PresentableError from '../../../../util/presentable-error'
+import PresentableError from '../../../../util/presentable-error.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
 
 /**
