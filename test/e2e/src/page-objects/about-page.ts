@@ -1,9 +1,10 @@
 import { Selector, t } from 'testcafe'
+import path from 'path'
 
 import E2eUtil from '../util/e2e-util.js'
 import env from '../util/e2e-env.js'
+import { getFileJson } from '@gwent-oss/node-utils'
 import { HTML_IDS, ROUTES } from '@gwent-oss/constants'
-import pgkJson from '../../package.json' with { type: 'json' }
 
 const container = Selector(`#${HTML_IDS.AboutContainer}`)
 
@@ -23,7 +24,14 @@ export default class AboutPage {
   }
 
   static async verifyVersion() {
-    await t.expect(AboutPage.elements.Version.innerText).eql(pgkJson.version)
+    const pkgJsonLocation = path.join(process.cwd(), '../../package.json')
+    const pkgJson = await getFileJson<{
+      version: string
+    }>(pkgJsonLocation)
+    if (!pkgJson) {
+      throw Error(`Could not get package manifest at "${pkgJsonLocation}"`)
+    }
+    await t.expect(AboutPage.elements.Version.innerText).eql(pkgJson.version)
   }
 
   static async verify() {

@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig",
-  "include": ["src/**/*", "package.json", ".testcaferc.ts"],
+  "include": ["src/**/*", ".testcaferc.cts"],
   "references": [
     { "path": "../../libs/constants" },
     { "path": "../../libs/db-profiler" },

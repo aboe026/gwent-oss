@@ -12,7 +12,7 @@ import { sleep } from '@gwent-oss/utils'
     while (!builtExists && (Date.now() - start) / 1000 < timeoutSeconds) {
       await sleep(1)
       try {
-        await fileExists(path.join(import.meta.dirname, '..', 'build', '.testcaferc.js'))
+        await fileExists(path.join(import.meta.dirname, '..', 'build', '.testcaferc.cjs'))
         builtExists = true
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (err: unknown) {

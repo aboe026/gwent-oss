@@ -1,7 +1,7 @@
 import path from 'path'
 
 import DbProfiler from '@gwent-oss/db-profiler'
-import { E2eCtx, E2ETestController } from './src/util/e2e-ctx.js'
+import type { E2eCtx, E2ETestController } from './src/util/e2e-ctx.js'
 import env from './src/util/e2e-env.js'
 
 const profiler = new DbProfiler({
@@ -25,6 +25,7 @@ if (env.IGNORE_CERTIFICATE_ERRORS) {
 const config: any = {
   browsers: [browser],
   concurrency: env.CONCURRENCY,
+  esm: true,
   hooks: {
     testRun: {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -33,7 +34,7 @@ const config: any = {
       },
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       after: async (ctx: any) => {
-        const profilerFile = path.join(import.meta.dirname, '..', 'perf', 'profiling.json')
+        const profilerFile = path.join(__dirname, '..', 'perf', 'profiling.json')
         await profiler.stop()
         await profiler.recordToFile(profilerFile)
         const violations = await profiler.getViolations(profilerFile)
@@ -69,7 +70,7 @@ const config: any = {
     takeOnFails: true,
   },
   skipJsErrors: true,
-  src: 'build/src/tests',
+  src: 'build/src/tests/*.e2e.test.js',
 }
 
 if (process.env.START_APP === 'true') {
@@ -92,4 +93,5 @@ if (env.MEMORY_LOG_INTERVAL_MS > 0) {
   }, env.MEMORY_LOG_INTERVAL_MS)
 }
 
-module.exports = config
+// export default config
+export = config
