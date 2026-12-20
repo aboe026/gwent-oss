@@ -4875,6 +4875,7 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@gwent-oss/lcov-dark-mode": "workspace:*"
     "@gwent-oss/node-utils": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
     cross-env: "npm:10.1.0"
@@ -4911,6 +4912,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@gwent-oss/env@workspace:libs/env"
   dependencies:
+    "@jest/globals": "npm:30.5.2"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
     dotenv: "npm:18.0.10"
@@ -4978,6 +4980,7 @@ __metadata:
     "@gwent-oss/test-utils": "workspace:*"
     "@gwent-oss/utils": "workspace:*"
     "@gwent-oss/validators": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@types/basic-auth": "npm:1.1.8"
     "@types/body-parser": "npm:2.2.0"
     "@types/cookie-parser": "npm:1.4.10"
@@ -5130,6 +5133,7 @@ __metadata:
   dependencies:
     "@gwent-oss/constants": "workspace:*"
     "@gwent-oss/graphql-schema": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
     jest-junit: "npm:17.0.0"

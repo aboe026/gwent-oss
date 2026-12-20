@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import sleep from '../../src/sleep.js'
 
 describe('sleep', () => {

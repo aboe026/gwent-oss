@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { DECK_MAX_SPECIALS, DECK_MIN_UNITS } from '@gwent-oss/constants'
 import { DeckUnitFragment, UnitFragment } from '@gwent-oss/graphql-schema/apollo-typings'
 import * as getRandomNumber from '../../src/get-random-number.js'

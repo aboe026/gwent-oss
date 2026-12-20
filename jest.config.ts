@@ -23,7 +23,12 @@ if (testType === TEST_TYPE.Func) {
 const sharedConfig: Config = {
   clearMocks: true,
   coveragePathIgnorePatterns: ['.*build.*', '.*generated.*', '.*test.*'],
+  extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleFileExtensions: ['js', 'json', 'node', 'ts', 'tsx'],
+  moduleNameMapper: {
+    // allow jest to handle ESM relative imports
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+  },
   modulePathIgnorePatterns: ['build'],
   preset: 'ts-jest',
   resetMocks: true,
@@ -65,7 +70,7 @@ const config: Config = {
       {
         ancestorSeparator: ' - ',
         classNameTemplate: `${testType}.{classname}`,
-        outputDirectory: 'results',
+        outputDirectory: '<rootDir>/results',
         outputName: `${testType}.xml`,
         titleTemplate: '{title}',
       },

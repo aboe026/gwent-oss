@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { humanizeDay, humanizeTime } from '../../src/humanize-date.js'
 
 describe('format-date', () => {

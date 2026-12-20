@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import getRandomNumber from '../../src/get-random-number.js'
 
 describe('getRandomNumber', () => {

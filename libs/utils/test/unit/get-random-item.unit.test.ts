@@ -1,5 +1,11 @@
-import getRandomItem from '../../src/get-random-item.js'
-import * as getRandomNumber from '../../src/get-random-number.js'
+import { jest } from '@jest/globals'
+
+const getRandomNumberSpy = jest.fn()
+jest.unstable_mockModule('../../src/get-random-number.js', () => ({
+  default: getRandomNumberSpy,
+}))
+
+const { default: getRandomItem } = await import('../../src/get-random-item.js')
 
 describe('getRandomItem', () => {
   it('returns item with getRandomNumber index if empty', () => {
@@ -20,7 +26,7 @@ describe('getRandomItem', () => {
 })
 
 function testGetRandomItem({ items }: { items: any[] }) {
-  const getRandomNumberSpy = jest.spyOn(getRandomNumber, 'default').mockReturnValue(0)
+  getRandomNumberSpy.mockReturnValue(0)
 
   expect(
     getRandomItem({
