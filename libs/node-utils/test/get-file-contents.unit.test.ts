@@ -1,8 +1,16 @@
 import fs from 'fs/promises'
+import { jest } from '@jest/globals'
 
-import * as fileExists from '../src/file-exists.js'
-import getFileContents from '../src/get-file-contents.js'
-import * as isDirectory from '../src/is-directory.js'
+const fileExistsSpy = jest.fn()
+jest.unstable_mockModule('../src/file-exists.js', () => ({
+  default: fileExistsSpy,
+}))
+const isDirectorySpy = jest.fn()
+jest.unstable_mockModule('../src/is-directory.js', () => ({
+  default: isDirectorySpy,
+}))
+
+const { default: getFileContents } = await import('../src/get-file-contents.js')
 
 describe('get-file-contents', () => {
   it('returns undefined if filePath is undefined', async () => {
@@ -52,8 +60,7 @@ async function testGetFileContents({
   readResponse?: string
   expected: string | undefined
 }) {
-  const fileExistsSpy = jest.spyOn(fileExists, 'default').mockResolvedValue(fileExistsResponse)
-  const isDirectorySpy = jest.spyOn(isDirectory, 'default')
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
   if (isDirectoryResponse !== undefined) {
     isDirectorySpy.mockResolvedValue(isDirectoryResponse)
   }

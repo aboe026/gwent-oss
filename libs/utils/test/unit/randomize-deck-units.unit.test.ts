@@ -2,10 +2,20 @@ import { jest } from '@jest/globals'
 
 import { DECK_MAX_SPECIALS, DECK_MIN_UNITS } from '@gwent-oss/constants'
 import { DeckUnitFragment, UnitFragment } from '@gwent-oss/graphql-schema/apollo-typings'
-import * as getRandomNumber from '../../src/get-random-number.js'
-import RandomizeDeckUnits, { UnitForValidation } from '../../src/randomize-deck-units.js'
-import * as randomizeOrder from '../../src/randomize-order.js'
 import { Unit } from '@gwent-oss/graphql-schema/resolver-typings'
+
+const randomizeOrderSpy = jest.fn()
+const getRandomNumberSpy = jest.fn()
+
+jest.unstable_mockModule('../../src/randomize-order.js', () => ({
+  default: randomizeOrderSpy,
+}))
+jest.unstable_mockModule('../../src/get-random-number.js', () => ({
+  default: getRandomNumberSpy,
+}))
+
+const { default: RandomizeDeckUnits } = await import('../../src/randomize-deck-units.js')
+import { UnitForValidation } from '../../src/randomize-deck-units.js'
 
 describe('randomize-deck-units', () => {
   describe('fromUnits', () => {
@@ -285,8 +295,7 @@ function testRandomize({
   getRandomNumberResponses: number[]
   expected?: string[] | Error
 }) {
-  const randomizeOrderSpy = jest.spyOn(randomizeOrder, 'default').mockReturnValue(randomizeOrderResponse)
-  const getRandomNumberSpy = jest.spyOn(getRandomNumber, 'default')
+  randomizeOrderSpy.mockReturnValue(randomizeOrderResponse)
   for (const getRandomNumberResponse of getRandomNumberResponses) {
     getRandomNumberSpy.mockReturnValueOnce(getRandomNumberResponse)
   }

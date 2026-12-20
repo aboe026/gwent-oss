@@ -1,8 +1,13 @@
 import fs from 'fs/promises'
+import { jest } from '@jest/globals'
 import path from 'path'
 
-import AppInfo from '../src/app-info.js'
-import * as fileExists from '../src/file-exists.js'
+const fileExistsSpy = jest.fn()
+jest.unstable_mockModule('../src/file-exists.js', () => ({
+  default: fileExistsSpy,
+}))
+
+const { default: AppInfo } = await import('../src/app-info.js')
 
 describe('app-info', () => {
   describe('resolvePath', () => {
@@ -148,8 +153,8 @@ function testResolvePath({
   if (cwdResponse) {
     cwdSpy.mockReturnValue(cwdResponse)
   }
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   AppInfo['logger'] = {
     debug: debugSpy,
     trace: traceSpy,
@@ -181,15 +186,15 @@ async function testGetBuildNumber({
 }) {
   const appInfoFilePath = ''
   const getFileSpy = jest.spyOn(AppInfo as any, 'resolvePath').mockReturnValue(filePath)
-  const pathExistsSpy = jest.spyOn(fileExists, 'default').mockResolvedValue(fileExistsResponse)
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
   const readFileSpy = jest.spyOn(fs, 'readFile')
   if (fileReadError) {
     readFileSpy.mockRejectedValue(fileReadError)
   } else if (fileContents) {
     readFileSpy.mockResolvedValue(fileContents)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   AppInfo['logger'] = {
     error: errorSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -199,7 +204,7 @@ async function testGetBuildNumber({
   await expect(AppInfo.getBuildNumber(appInfoFilePath)).resolves.toEqual(expected)
 
   expect(getFileSpy.mock.calls).toEqual([[appInfoFilePath]])
-  expect(pathExistsSpy.mock.calls).toEqual([[filePath]])
+  expect(fileExistsSpy.mock.calls).toEqual([[filePath]])
   expect(readFileSpy.mock.calls).toEqual(fileExistsResponse ? [[filePath, 'utf-8']] : [])
   expect(errorSpy.mock.calls).toEqual(errors)
   const traceCalls = [[`filePath: "${filePath}"`]]

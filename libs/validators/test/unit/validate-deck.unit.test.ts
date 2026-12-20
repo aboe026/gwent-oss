@@ -1,8 +1,16 @@
+import { jest } from '@jest/globals'
+
 import { UnitFragment, DeckUnitFragment } from '@gwent-oss/graphql-schema/apollo-typings'
 import { DECK_MAX_SPECIALS, DECK_MIN_UNITS } from '@gwent-oss/constants'
 import { DeckUnit, FactionKey, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
-import ValidateDeck, { DeckUnitForValidation } from '../../src/validate-deck.js'
-import * as validatePositiveInteger from '../../src/validate-positive-integer.js'
+
+const validatePositiveIntegerSpy = jest.fn()
+jest.unstable_mockModule('../../src/validate-positive-integer.js', () => ({
+  default: validatePositiveIntegerSpy,
+}))
+
+const { default: ValidateDeck } = await import('../../src/validate-deck.js')
+import { DeckUnitForValidation } from '../../src/validate-deck.js'
 
 describe('ValidateDeck', () => {
   describe('fromDeckUnits', () => {
@@ -39,7 +47,7 @@ describe('ValidateDeck', () => {
     }
     const deckUnits: DeckUnitForValidation[] = new Array(DECK_MIN_UNITS).fill(deckUnit)
     it('returns empty array if deck is valid with number artStyle', () => {
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -58,7 +66,7 @@ describe('ValidateDeck', () => {
       ])
     })
     it('returns empty array if deck is valid with undefined artyStyle', () => {
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -75,7 +83,7 @@ describe('ValidateDeck', () => {
       expect(validatePositiveIntegerSpy.mock.calls).toEqual([])
     })
     it('returns empty array if deck is valid with null artyStyle', () => {
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -111,7 +119,6 @@ describe('ValidateDeck', () => {
         ...deckUnit,
         artStyle: 0,
       }
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default')
       for (let i = 0; i < deckUnits.length; i++) {
         validatePositiveIntegerSpy.mockReturnValueOnce(1)
       }
@@ -148,7 +155,7 @@ describe('ValidateDeck', () => {
         ...deckUnit,
         artStyle: 2,
       }
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -175,7 +182,7 @@ describe('ValidateDeck', () => {
       ])
     })
     it('returns error if more than maximum specials', () => {
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -202,7 +209,7 @@ describe('ValidateDeck', () => {
     })
     it('returns error if less than 22 units', () => {
       const belowMinUnits = DECK_MIN_UNITS - 1
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default').mockReturnValue(1)
+      validatePositiveIntegerSpy.mockReturnValue(1)
 
       expect(
         ValidateDeck['validate']({
@@ -237,7 +244,6 @@ describe('ValidateDeck', () => {
         id: 'invalid-image-large-id',
         artStyle: 2,
       }
-      const validatePositiveIntegerSpy = jest.spyOn(validatePositiveInteger, 'default')
       validatePositiveIntegerSpy.mockReturnValueOnce(1)
       validatePositiveIntegerSpy.mockImplementationOnce(() => {
         throw Error('invalid')

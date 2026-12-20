@@ -4939,6 +4939,7 @@ __metadata:
     "@graphql-tools/schema": "npm:11.0.10"
     "@graphql-typed-document-node/core": "npm:3.2.0"
     "@gwent-oss/constants": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@parcel/watcher": "npm:2.6.0"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
@@ -5054,6 +5055,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@gwent-oss/node-utils@workspace:libs/node-utils"
   dependencies:
+    "@jest/globals": "npm:30.5.2"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
     jest-junit: "npm:17.0.0"
@@ -5147,6 +5149,7 @@ __metadata:
   dependencies:
     "@gwent-oss/constants": "workspace:*"
     "@gwent-oss/graphql-schema": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.13.3"
     jest-junit: "npm:17.0.0"
