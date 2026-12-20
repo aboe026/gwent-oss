@@ -1,4 +1,6 @@
-import AddUserValidation, { ValidatedAddUser } from '../../src/graphql/resolvers/mutations/add-user/add-user-validation.js'
+import AddUserValidation, {
+  ValidatedAddUser,
+} from '../../src/graphql/resolvers/mutations/add-user/add-user-validation.js'
 import { PASSWORD } from '../func/util/func-constants.js'
 import { PASSWORD_REQUIREMENTS, USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'

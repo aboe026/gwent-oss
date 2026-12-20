@@ -24,7 +24,7 @@
     "lint-node": "yarn g:lint",
     "lint-node-fix": "yarn g:lint-fix",
     "g:coverage-view": "cd libs/test-utils && yarn coverage-view $INIT_CWD/coverage/unit/lcov-report/index.html",
-    "g:eslint": "cd $INIT_CWD && eslint --config $PROJECT_CWD/eslint.config.js",
+    "g:eslint": "cd $INIT_CWD && eslint --config $PROJECT_CWD/eslint.config.cjs",
     "g:jest": "cd \"$PROJECT_CWD\" && yarn node --experimental-vm-modules --import tsx $(yarn bin jest) --config $PROJECT_CWD/jest.config.ts --rootDir=$INIT_CWD",
     "g:lint": "yarn g:eslint $INIT_CWD && yarn g:prettier --check $INIT_CWD",
     "g:lint-fix": "yarn g:eslint --fix $INIT_CWD && yarn g:prettier --write $INIT_CWD",

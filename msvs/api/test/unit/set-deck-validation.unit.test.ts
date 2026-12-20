@@ -5,7 +5,9 @@ import { DeckDbObject, GameStatus, UserDbObject } from '@gwent-oss/graphql-schem
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
-import SetDeckValidation, { ValidatedSetDeck } from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation.js'
+import SetDeckValidation, {
+  ValidatedSetDeck,
+} from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation.js'
 import TestUtil from '../util/test-util.js'
 
 describe('set-deck-validation', () => {
