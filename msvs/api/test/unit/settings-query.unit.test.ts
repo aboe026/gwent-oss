@@ -1,10 +1,17 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
-import * as env from '../../src/env.js'
 import Permissions from '../../src/graphql/permissions.js'
 import { SettingKey, SettingType } from '@gwent-oss/graphql-schema/resolver-typings'
-import SettingsQuery from '../../src/graphql/resolvers/queries/settings-query.js'
 import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+
+const { default: SettingsQuery } = await import('../../src/graphql/resolvers/queries/settings-query.js')
 
 describe('settings-query', () => {
   describe('settings', () => {
@@ -48,7 +55,7 @@ function testSettings({
       return isAuthenticatedResponse
     }
   })
-  jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     SESSION_TIMEOUT_SECONDS: sessionTimeout,
   } as any)
   const traceSpy = jest.fn().mockImplementation()
@@ -78,6 +85,7 @@ function testSettings({
       },
     ],
   ])
+  expect(envSpy.mock.calls).toEqual(isAuthenticatedResponse instanceof Error ? [] : [[]])
   expect(traceSpy.mock.calls).toEqual(
     traceEnabled
       ? [

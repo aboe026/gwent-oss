@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -13,7 +14,7 @@ import deepClone from '../util/deep-clone.js'
 import EffectMuster, {
   MusterForPlayer,
   Musterings,
-} from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
+} from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
 import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
 import TestUtil from '../util/test-util.js'

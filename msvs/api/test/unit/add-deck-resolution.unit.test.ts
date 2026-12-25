@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddDeckResolution from '../../src/graphql/resolvers/mutations/add-deck/add-deck-resolution.js'
 import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
 import EventManager from '../../src/graphql/event-manager.js'

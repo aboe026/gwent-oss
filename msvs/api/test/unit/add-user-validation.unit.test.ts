@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddUserValidation, {
   ValidatedAddUser,
 } from '../../src/graphql/resolvers/mutations/add-user/add-user-validation.js'

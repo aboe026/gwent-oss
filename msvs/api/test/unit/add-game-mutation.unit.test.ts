@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation.js'
 import AddGameMutation from '../../src/graphql/resolvers/mutations/add-game/add-game-mutation.js'
 import AddGameResolution from '../../src/graphql/resolvers/mutations/add-game/add-game-resolution.js'

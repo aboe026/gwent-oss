@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddUserImplementation from '../../src/graphql/resolvers/mutations/add-user/add-user-implementation.js'
 import TestUtil from '../util/test-util.js'
 import UserStore from '../../src/database/stores/user-store.js'

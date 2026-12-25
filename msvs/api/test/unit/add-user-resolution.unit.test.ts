@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution.js'
 import TestUtil from '../util/test-util.js'
 import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'

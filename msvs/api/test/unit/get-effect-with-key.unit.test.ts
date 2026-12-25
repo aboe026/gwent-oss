@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
 import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
 import TestUtil from '../util/test-util.js'

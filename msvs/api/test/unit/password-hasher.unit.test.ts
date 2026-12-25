@@ -1,6 +1,16 @@
-import crypto, { BinaryLike } from 'crypto'
+import { BinaryLike } from 'crypto'
+import { jest } from '@jest/globals'
 
-import PasswordHasher from '../../src/util/password-hasher.js'
+const randomBytesSpy = jest.fn()
+const scryptSpy = jest.fn()
+const timingSafeEqualSpy = jest.fn()
+jest.unstable_mockModule('crypto', () => ({
+  randomBytes: randomBytesSpy,
+  scrypt: scryptSpy,
+  timingSafeEqual: timingSafeEqualSpy,
+}))
+
+const { default: PasswordHasher } = await import('../../src/util/password-hasher.js')
 
 describe('password-hasher', () => {
   describe('scryptAsync', () => {
@@ -9,11 +19,9 @@ describe('password-hasher', () => {
       const salt = 'salt'
       const keyLength = 64
       const derivedKey = Buffer.from('key', 'utf-8')
-      const scryptSpy = jest
-        .spyOn(crypto, 'scrypt')
-        .mockImplementation((password: BinaryLike, salt: BinaryLike, keyLength: number, callback: any) => {
-          callback(null, derivedKey)
-        })
+      scryptSpy.mockImplementation((password: BinaryLike, salt: BinaryLike, keyLength: number, callback: any) => {
+        callback(null, derivedKey)
+      })
 
       await expect(PasswordHasher['scryptAsync'](password, salt, keyLength)).resolves.toEqual(derivedKey)
 
@@ -24,11 +32,9 @@ describe('password-hasher', () => {
       const salt = 'salt'
       const keyLength = 64
       const error = Error('bad')
-      const scryptSpy = jest
-        .spyOn(crypto, 'scrypt')
-        .mockImplementation((password: BinaryLike, salt: BinaryLike, keyLength: number, callback: any) => {
-          callback(error, '')
-        })
+      scryptSpy.mockImplementation((password: BinaryLike, salt: BinaryLike, keyLength: number, callback: any) => {
+        callback(error, '')
+      })
 
       await expect(PasswordHasher['scryptAsync'](password, salt, keyLength)).rejects.toThrow(error)
 
@@ -40,7 +46,7 @@ describe('password-hasher', () => {
       const password = 'password'
       const salt = '123'
       const derivedKey = Buffer.from('key', 'utf-8')
-      const randomBytesSpy = jest.spyOn(crypto, 'randomBytes').mockImplementation(() => salt)
+      randomBytesSpy.mockImplementation(() => salt)
       const scryptAsyncSpy = jest.spyOn(PasswordHasher as any, 'scryptAsync').mockResolvedValue(derivedKey)
 
       await expect(PasswordHasher.hash(password)).resolves.toEqual('6b6579:123')
@@ -69,7 +75,7 @@ async function testMatch({ timingSafeEqualResponse }: { timingSafeEqualResponse:
   const hashedPasswordBuf = Buffer.from('hash', 'hex')
   const suppliedPasswordBuf = Buffer.from('buffer', 'hex')
   const scryptAsyncSpy = jest.spyOn(PasswordHasher as any, 'scryptAsync').mockResolvedValue(suppliedPasswordBuf)
-  const timingSafeEqualSpy = jest.spyOn(crypto, 'timingSafeEqual').mockReturnValue(timingSafeEqualResponse)
+  timingSafeEqualSpy.mockReturnValue(timingSafeEqualResponse)
 
   await expect(PasswordHasher.match(password, storedPassword)).resolves.toEqual(timingSafeEqualResponse)
 

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import deepClone from '../util/deep-clone.js'
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
 import SetRoundResults from '../../src/graphql/resolvers/mutations/play-pass/set-round-results.js'

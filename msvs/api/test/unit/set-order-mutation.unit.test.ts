@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order.js'

@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import deepClone from '../util/deep-clone.js'
@@ -8,13 +9,18 @@ import {
   GameUnitOrigin,
   RoundResult,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionNorthernRealmsAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability.js'
 import FactionStore from '../../src/database/stores/faction-store.js'
-import { GameUnitType } from '../../../../libs/graphql-schema/src.js'
-import { MoveType } from '@gwent-oss/graphql-schema'
+import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import TestUtil from '../util/test-util.js'
 import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
-import * as utils from '@gwent-oss/utils'
+
+const getRandomNumberSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomNumber: getRandomNumberSpy,
+}))
+
+const { default: FactionNorthernRealmsAbility } =
+  await import('../../src/graphql/resolvers/mutations/play-pass/faction-northern-realms-ability.js')
 
 describe('FactionNorthernRealmsAbility', () => {
   describe('attemptAbility', () => {
@@ -285,8 +291,7 @@ async function testAttemptAbility({
   if (factionGetResponse) {
     factionsGetSpy.mockResolvedValue(factionGetResponse)
   }
-  const getRandomNumberSpy = jest.spyOn(utils, 'getRandomNumber')
-  if (getRandomNumberResponse) {
+  if (getRandomNumberResponse !== undefined) {
     getRandomNumberSpy.mockReturnValue(getRandomNumberResponse)
   }
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import EventManager from '../../src/graphql/event-manager.js'
 import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
 import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'

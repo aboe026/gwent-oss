@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Dlc } from '@gwent-oss/graphql-schema/resolver-typings'

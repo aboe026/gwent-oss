@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import LogoutImplementation from '../../src/graphql/resolvers/mutations/logout/logout-implementation.js'
 import LogoutMutation from '../../src/graphql/resolvers/mutations/logout/logout-mutation.js'

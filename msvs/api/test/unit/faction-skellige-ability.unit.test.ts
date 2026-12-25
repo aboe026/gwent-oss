@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import {
   Combat,
   FactionDbObject,
@@ -7,13 +9,19 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import deepClone from '../util/deep-clone.js'
-import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability.js'
 import FactionStore from '../../src/database/stores/faction-store.js'
-import * as gwentOssUtils from '@gwent-oss/utils'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import TestUtil from '../util/test-util.js'
 import UnitStore from '../../src/database/stores/unit-store.js'
 import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
+
+const getRandomItemSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomItem: getRandomItemSpy,
+}))
+
+const { default: FactionSkelligeAbility } =
+  await import('../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability.js')
 
 describe('FactionSkelligeAbility', () => {
   describe('attemptAbility', () => {
@@ -1545,7 +1553,6 @@ async function testAttemptAbility({
       getUnitsSpy.mockResolvedValueOnce(getUnitsResponse)
     }
   }
-  const getRandomItemSpy = jest.spyOn(gwentOssUtils, 'getRandomItem')
   if (getRandomItemResponses) {
     for (const getRandomItemResponse of getRandomItemResponses) {
       getRandomItemSpy.mockReturnValueOnce(getRandomItemResponse)

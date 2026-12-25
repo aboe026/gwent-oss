@@ -1,11 +1,17 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, DeckUnitDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import deepClone from '../util/deep-clone.js'
-import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
 import TestUtil from '../util/test-util.js'
-import * as utils from '@gwent-oss/utils'
+
+const getRandomSubsetSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomSubset: getRandomSubsetSpy,
+}))
+
+const { default: SetGameDeck } = await import('../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js')
 
 describe('set-game-deck', () => {
   describe('setGameDeck', () => {
@@ -222,7 +228,6 @@ function testSetGameDeck({
   errorCalls?: string[][]
   debugCalls?: string[][]
 }) {
-  const getRandomSubsetSpy = jest.spyOn(utils, 'getRandomSubset')
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }

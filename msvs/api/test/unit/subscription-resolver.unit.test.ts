@@ -1,11 +1,9 @@
-import * as graphqlSubscriptions from 'graphql-subscriptions'
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Deck, Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import EventManager from '../../src/graphql/event-manager.js'
-import { PubSubEvents } from '@gwent-oss/constants'
-import SubscriptionResolver, {
+import {
   DeckAddedPayload,
   DeckSetPayload,
   GameAddedPayload,
@@ -17,14 +15,26 @@ import SubscriptionResolver, {
   UnitPlayedFromDeckPayload,
   UnitPlayedOnGamePayload,
   UnitRedrawnPayload,
-} from '../../src/graphql/resolvers/subscription-resolver'
+} from '../../src/graphql/resolvers/subscription-resolver.js'
+import EventManager from '../../src/graphql/event-manager.js'
+import { PubSubEvents } from '@gwent-oss/constants'
 import TestUtil from '../util/test-util.js'
-import * as utils from '@gwent-oss/utils'
+
+const withFilterSpy = jest.fn()
+jest.unstable_mockModule('graphql-subscriptions', () => ({
+  withFilter: withFilterSpy,
+}))
+const getNestedPropertySpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getNestedProperty: getNestedPropertySpy,
+}))
+
+const { default: SubscriptionResolver } = await import('../../src/graphql/resolvers/subscription-resolver.js')
 
 describe('subscription-resolver', () => {
   describe('getResolvers', () => {
     it('returns subscriptions with calls to withFilter', () => {
-      const withFilterSpy = jest.spyOn(graphqlSubscriptions, 'withFilter').mockReturnValue((() => {}) as any)
+      withFilterSpy.mockReturnValue(() => {})
       const asyncIteratorSpy = jest.spyOn(EventManager.pubsub, 'asyncIterableIterator').mockReturnValue('' as any)
       const filterDeckOwnerSpy = jest.spyOn(SubscriptionResolver as any, 'filterDeckOwner').mockResolvedValue('')
       const filterPlayerOnGameSpy = jest.spyOn(SubscriptionResolver as any, 'filterPlayerOnGame').mockResolvedValue('')
@@ -672,7 +682,7 @@ function testFilterDeckOwner({
     })
   }
 
-  const getNestedPropertySpy = jest.spyOn(utils, 'getNestedProperty').mockReturnValue(deck)
+  getNestedPropertySpy.mockReturnValue(deck)
 
   const errorSpy = jest.fn().mockImplementation()
   const debugSpy = jest.fn().mockImplementation()
@@ -758,7 +768,7 @@ function testFilterPlayerOnGame({
     })
   }
 
-  const getNestedPropertySpy = jest.spyOn(utils, 'getNestedProperty').mockReturnValue(game)
+  getNestedPropertySpy.mockReturnValue(game)
 
   const errorSpy = jest.fn().mockImplementation()
   const debugSpy = jest.fn().mockImplementation()

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import BasicAuth from '../../src/auth/basic-auth.js'
 import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'

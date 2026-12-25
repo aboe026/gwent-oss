@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import GamesQuery from '../../src/graphql/resolvers/queries/games-query.js'

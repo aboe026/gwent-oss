@@ -4982,6 +4982,7 @@ __metadata:
     "@gwent-oss/test-utils": "workspace:*"
     "@gwent-oss/utils": "workspace:*"
     "@gwent-oss/validators": "workspace:*"
+    "@jest/globals": "npm:30.5.2"
     "@types/basic-auth": "npm:1.1.8"
     "@types/body-parser": "npm:2.2.0"
     "@types/cookie-parser": "npm:1.4.10"

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationAddGameArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'

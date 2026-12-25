@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationPlayPassArgs } from '@gwent-oss/graphql-schema/resolver-typings'

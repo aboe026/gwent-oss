@@ -1,6 +1,15 @@
-import * as env from '../../src/env.js'
-import * as nodeUtils from '@gwent-oss/node-utils'
-import SessionUtil from '../../src/util/session-util.js'
+import { jest } from '@jest/globals'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const getFileContentsSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
+  getFileContents: getFileContentsSpy,
+}))
+
+const { default: SessionUtil } = await import('../../src/util/session-util.js')
 
 describe('session-util', () => {
   describe('getSessionSecret', () => {
@@ -35,11 +44,11 @@ async function testGetSessionSecret({
   envCalls: any[][]
 }) {
   const sessionSecretFile = 'session-secret-file.txt'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     SESSION_SECRET: envResponse,
     SESSION_SECRET_FILE: sessionSecretFile,
   } as any)
-  const getFileContentsSpy = jest.spyOn(nodeUtils, 'getFileContents').mockResolvedValue(getFileContentsResponse)
+  getFileContentsSpy.mockResolvedValue(getFileContentsResponse)
   const debugSpy = jest.fn().mockImplementation()
   const traceSpy = jest.fn().mockImplementation()
   SessionUtil['logger'] = {

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation.js'
 import { MutationLoginArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'

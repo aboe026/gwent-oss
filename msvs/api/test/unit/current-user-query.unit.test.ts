@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import CurrentUserQuery from '../../src/graphql/resolvers/queries/current-user-query.js'
 import Permissions from '../../src/graphql/permissions.js'

@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Combat, MutationPlayUnitArgs } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -16,14 +17,19 @@ import {
 import EffectStore from '../../src/database/stores/effect-store.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
 import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
 import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
-import PlayUnitValidation, {
-  ValidatedDecoy,
-} from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation'
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 import TestUtil from '../util/test-util.js'
 import UnitStore from '../../src/database/stores/unit-store.js'
+import { ValidatedDecoy } from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation.js'
+
+const getRoundUnitsSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+
+const { default: PlayUnitValidation } =
+  await import('../../src/graphql/resolvers/mutations/play-unit/play-unit-validation.js')
 
 describe('play-unit-validation', () => {
   describe('playUnitValidation', () => {
@@ -1653,7 +1659,6 @@ async function testValidateDecoy({
   if (getFieldUnitResponse !== undefined) {
     getFieldUnitSpy.mockReturnValue(getFieldUnitResponse === null ? undefined : getFieldUnitResponse)
   }
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default')
   if (getRoundUnitsResponse) {
     getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   }

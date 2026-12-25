@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { MongoClient } from 'mongodb'
 
 import DbConnector from '../../src/database/db-connector.js'

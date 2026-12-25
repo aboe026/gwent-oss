@@ -1,4 +1,5 @@
 import { Document, Filter, FindOptions, ObjectId } from 'mongodb'
+import { jest } from '@jest/globals'
 
 import PasswordHasher from '../../src/util/password-hasher.js'
 import TestUtil from '../util/test-util.js'

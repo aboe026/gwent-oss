@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'

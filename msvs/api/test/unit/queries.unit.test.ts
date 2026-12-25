@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import ApplicationQuery from '../../src/graphql/resolvers/queries/application-query.js'
 import CurrentUserQuery from '../../src/graphql/resolvers/queries/current-user-query.js'
 import DecksQuery from '../../src/graphql/resolvers/queries/decks-query.js'

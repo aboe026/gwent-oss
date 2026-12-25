@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import LoginImplementation from '../../src/graphql/resolvers/mutations/login/login-implementation.js'
 import LoginMutation from '../../src/graphql/resolvers/mutations/login/login-mutation.js'

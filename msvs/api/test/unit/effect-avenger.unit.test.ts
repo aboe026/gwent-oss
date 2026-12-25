@@ -1,5 +1,7 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
+import { Avengings, RemovedGameUnit } from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js'
 import {
   Combat,
   EffectDbObject,
@@ -9,14 +11,16 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import deepClone from '../util/deep-clone.js'
-import EffectAvenger, {
-  Avengings,
-  RemovedGameUnit,
-} from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
 import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
 import UnitStore from '../../src/database/stores/unit-store.js'
 import TestUtil from '../util/test-util.js'
+
+const getRoundUnitsSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+
+const { default: EffectAvenger } = await import('../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js')
 
 describe('effect-avenger', () => {
   describe('avengeRemovedUnits', () => {
@@ -1753,7 +1757,7 @@ async function testAvengeRemovedUnits({
     }),
   ]
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(getEffectWithKeyResponse)
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default').mockResolvedValue(getRoundUnitsResponse)
+  getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(unitStoreGetResponse)
   const errorSpy = jest.fn().mockImplementation()
   const debugSpy = jest.fn().mockImplementation()

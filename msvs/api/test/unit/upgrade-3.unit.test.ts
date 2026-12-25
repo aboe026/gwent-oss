@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import DbConnector from '../../src/database/db-connector.js'
 import Upgrade3 from '../../src/database/upgrades/upgrade-3.js'
 import UserStore from '../../src/database/stores/user-store.js'

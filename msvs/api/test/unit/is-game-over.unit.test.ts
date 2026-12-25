@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
 import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over.js'
 import TestUtil from '../util/test-util.js'

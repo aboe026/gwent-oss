@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { Document, Filter, ObjectId, UpdateFilter } from 'mongodb'
 
 import { FactionDbObject, FactionKey } from '@gwent-oss/graphql-schema/database-typings'

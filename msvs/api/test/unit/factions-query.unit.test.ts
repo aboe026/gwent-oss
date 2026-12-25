@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
 import FactionsQuery from '../../src/graphql/resolvers/queries/factions-query.js'

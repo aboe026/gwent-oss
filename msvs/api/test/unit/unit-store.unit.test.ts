@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { FindOptions, ObjectId } from 'mongodb'
 
 import { Combat, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'

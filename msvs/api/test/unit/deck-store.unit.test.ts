@@ -1,4 +1,5 @@
 import { FindOptions, ObjectId } from 'mongodb'
+import { jest } from '@jest/globals'
 
 import { DeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import DeckStore, { AddDeckUnitInput } from '../../src/database/stores/deck-store.js'

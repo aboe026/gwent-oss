@@ -1,7 +1,14 @@
+import { jest } from '@jest/globals'
+
 import AdminDb from '../../src/database/upgrades/admin-db.js'
 import DbConnector from '../../src/database/db-connector.js'
-import * as env from '../../src/env.js'
-import Upgrade6 from '../../src/database/upgrades/upgrade-6.js'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+
+const { default: Upgrade6 } = await import('../../src/database/upgrades/upgrade-6.js')
 
 describe('upgrade-6', () => {
   describe('run', () => {
@@ -50,7 +57,7 @@ async function testRun({
   expected?: undefined | Error
 }) {
   const desiredFcv = '9.0'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     SYNC_FCV: syncFcv,
   } as any)
   const connectSpy = jest.spyOn(DbConnector, 'connect').mockImplementation()

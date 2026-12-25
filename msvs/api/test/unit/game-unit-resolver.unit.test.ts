@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Combat, GameUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { DeckUnit, FieldUnit, GameUnit, Unit, WeatherUnit } from '@gwent-oss/graphql-schema/resolver-typings'
 import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'

@@ -1,10 +1,16 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import deepClone from '../util/deep-clone.js'
 import { DeckUnitDbObject, GameDbObject, RedrawDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit.js'
 import TestUtil from '../util/test-util.js'
-import * as utils from '@gwent-oss/utils'
+
+const getRandomSubsetSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomSubset: getRandomSubsetSpy,
+}))
+
+const { default: RedrawUnit } = await import('../../src/graphql/resolvers/mutations/redraw/redraw-unit.js')
 
 describe('redraw-unit', () => {
   describe('redrawUnit', () => {
@@ -268,7 +274,6 @@ function testRedrawUnit({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const getRandomSubsetSpy = jest.spyOn(utils, 'getRandomSubset')
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }

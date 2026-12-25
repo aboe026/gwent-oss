@@ -1,9 +1,15 @@
+import { jest } from '@jest/globals'
 import { MongoError, ObjectId } from 'mongodb'
 
-import DbUpgrader from '../../src/database/db-upgrader.js'
 import Upgrade from '../../src/database/upgrades/upgrade.js'
 import UpgradeStore from '../../src/database/stores/upgrade-store.js'
-import * as utils from '@gwent-oss/utils'
+
+const sleepSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  sleep: sleepSpy,
+}))
+
+const { default: DbUpgrader } = await import('../../src/database/db-upgrader.js')
 
 describe('db-upgrader', () => {
   describe('constructor', () => {
@@ -1098,7 +1104,6 @@ async function testAquireLock({
   for (const deleteLockResponse of deleteLockResponses) {
     deleteLockSpy.mockImplementationOnce(deleteLockResponse)
   }
-  const sleepSpy = jest.spyOn(utils, 'sleep').mockImplementation()
   const traceSpy = jest.fn().mockImplementation()
   const debugSpy = jest.fn().mockImplementation()
   const infoSpy = jest.fn().mockImplementation()
@@ -1244,7 +1249,6 @@ async function testKeepLockUpdated({
   for (const isStillRunningResponse of isStillRunningResponses) {
     isStillRunningSpy.mockReturnValueOnce(isStillRunningResponse)
   }
-  const sleepSpy = jest.spyOn(utils, 'sleep')
   if (sleepCalls) {
     for (let i = 0; i < sleepCalls.length; i++) {
       sleepSpy.mockResolvedValueOnce()

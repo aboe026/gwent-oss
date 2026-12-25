@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
 import EventManager from '../../src/graphql/event-manager.js'
 import { GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'

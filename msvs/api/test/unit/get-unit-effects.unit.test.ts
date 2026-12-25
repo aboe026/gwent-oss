@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { EffectDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import EffectStore from '../../src/database/stores/effect-store.js'
 import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import AddDeckMutation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-mutation.js'
 import AddGameMutation from '../../src/graphql/resolvers/mutations/add-game/add-game-mutation.js'
 import AddUserMutation from '../../src/graphql/resolvers/mutations/add-user/add-user-mutation.js'

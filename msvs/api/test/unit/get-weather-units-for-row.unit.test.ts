@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Combat, GameDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import GetWeatherUnitsForRow, {
   PlayerWeatherUnit,
-} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
+} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row.js'
 import TestUtil from '../util/test-util.js'
 
 describe('GetWeatherUnitsForRow', () => {

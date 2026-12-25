@@ -12,7 +12,20 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
+- add testconfig.test.json to every "package" that has tests
+  - update root jest to use that for typescript, relative to {configDir}?
 - fix app-info.unit.ts VSCode type checking
+  -
+  ```
+    import type fileExists from '../src/file-exists.js'
+    const fileExistsSpy = jest.fn<typeof fileExists>()
+  ```
+  - propogate `yarn g:typecheck-tests` (make sure adding `g:typecheck` to `yarn g:lint` didn't break any places which called it without a `tsconfig.json`)
+- search for any multi-lineimports like:
+  `} from '../../src/graphql/resolvers/fields/impact-fields.js'`
+  that do not have relative import extension
+- tsc --noEmit to lint typescript files?
+  - need a "second pass" for test files?
 - functional tests for env lib
 
 - ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)

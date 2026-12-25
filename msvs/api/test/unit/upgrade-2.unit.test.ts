@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -22,18 +23,23 @@ import leaders from '../../src/database/upgrades/resources/leaders.json' with { 
 import LeaderStore, { AddLeaderInput } from '../../src/database/stores/leader-store.js'
 import units from '../../src/database/upgrades/resources/units.json' with { type: 'json' }
 import UnitStore, { AddUnitInput } from '../../src/database/stores/unit-store.js'
-import Upgrade2, {
+import {
   DlcJson,
   EffectJson,
   FactionJson,
   FactionUnits,
-  ImageType,
   KeyIdMap,
   LeaderJson,
   UnitJson,
 } from '../../src/database/upgrades/upgrade-2.js'
-import * as validators from '@gwent-oss/validators'
 import TestUtil from '../util/test-util.js'
+
+const validatePositiveIntegerSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/validators', () => ({
+  validatePositiveInteger: validatePositiveIntegerSpy,
+}))
+
+const { default: Upgrade2, ImageType } = await import('../../src/database/upgrades/upgrade-2.js')
 
 describe('upgrade-2', () => {
   const unitRequired: UnitJson = {
@@ -1470,7 +1476,6 @@ async function testCreateUnits({
     expected[factionDoc._id.toString()] = []
   }
   const validatePositiveIntegerCalls: any[][] = []
-  const validatePositiveIntegerSpy = jest.spyOn(validators, 'validatePositiveInteger')
   if (validatePositiveIntegerError) {
     validatePositiveIntegerSpy.mockImplementation(() => {
       throw Error(validatePositiveIntegerError)

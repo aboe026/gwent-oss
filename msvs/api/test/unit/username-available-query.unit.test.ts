@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'

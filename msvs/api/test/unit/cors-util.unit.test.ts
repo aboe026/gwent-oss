@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import CorsUtil from '../../src/util/cors-util.js'
 
 describe('cors-util', () => {

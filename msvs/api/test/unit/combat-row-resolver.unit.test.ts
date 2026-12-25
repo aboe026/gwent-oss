@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import CombatRowResolver from '../../src/graphql/resolvers/types/combat-row-resolver.js'
 import { FieldUnit } from '@gwent-oss/graphql-schema/resolver-typings'
 import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver.js'

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { AppInfo } from '@gwent-oss/node-utils'
 import ApplicationQuery from '../../src/graphql/resolvers/queries/application-query.js'
 import { Context } from '@gwent-oss/graphql-schema/context'

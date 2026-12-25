@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -7,13 +8,22 @@ import {
   GameDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability.js'
 import FactionStore from '../../src/database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
-import * as gwentOssUtils from '@gwent-oss/utils'
 import TestUtil from '../util/test-util.js'
 import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
+
+const getRandomItemSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomItem: getRandomItemSpy,
+}))
+const getRoundUnitsSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+
+const { default: FactionMonstersAbility } =
+  await import('../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability.js')
 
 describe('faction-monsters-ability', () => {
   describe('attemptAbility', () => {
@@ -882,13 +892,11 @@ async function testAttemptAbility({
       })
     : (monsters as FactionDbObject)
   const factionGetSpy = jest.spyOn(FactionStore, 'getByKey').mockResolvedValue(monstersFaction)
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default')
   if (getRoundUnitsResponses) {
     for (const getRoundUnitsResponse of getRoundUnitsResponses) {
       getRoundUnitsSpy.mockResolvedValueOnce(getRoundUnitsResponse)
     }
   }
-  const getRandomItemSpy = jest.spyOn(gwentOssUtils, 'getRandomItem')
   if (getRandomItemResponses) {
     for (const getRandomItemResponse of getRandomItemResponses) {
       getRandomItemSpy.mockReturnValueOnce(getRandomItemResponse)

@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
 import DecksQuery from '../../src/graphql/resolvers/queries/decks-query.js'

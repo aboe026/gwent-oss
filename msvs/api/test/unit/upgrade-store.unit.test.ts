@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import UpgradeStore, { LockDbObject, UpgradeDbObject } from '../../src/database/stores/upgrade-store.js'

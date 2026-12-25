@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { MongoError, ObjectId, ReturnDocument } from 'mongodb'
 
 import DbConnector from '../../src/database/db-connector.js'

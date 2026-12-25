@@ -1,12 +1,22 @@
-import cookieParser from 'cookie-parser'
 import { IncomingMessage } from 'http'
+import { jest } from '@jest/globals'
 import MongoStore from 'connect-mongo'
 
 import CorsUtil from '../../src/util/cors-util.js'
-import * as env from '../../src/env.js'
+import { SessionDataWithUser } from '../../src/auth/websocket-auth.js'
 import SessionUtil from '../../src/util/session-util.js'
 import TestUtil from '../util/test-util.js'
-import WebSocketAuth, { SessionDataWithUser } from '../../src/auth/websocket-auth.js'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const signedCookieSpy = jest.fn()
+jest.unstable_mockModule('cookie-parser', () => ({
+  signedCookie: signedCookieSpy,
+}))
+
+const { default: WebSocketAuth } = await import('../../src/auth/websocket-auth.js')
 
 describe('websocket-auth', () => {
   describe('authenticate', () => {
@@ -201,13 +211,12 @@ async function testAuthenticate({
   traceEnabled?: boolean
 }) {
   const corsOriginEnvVar = 'corsOriginEnvVar'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     CORS_ORIGIN: corsOriginEnvVar,
     SESSION_COOKIE_NAME: sessionCookieName,
   } as any)
   const resolveCorsOriginSpy = jest.spyOn(CorsUtil, 'resolveCorsOrigin').mockReturnValue(corsOrigin)
   const getSessionSecretSpy = jest.spyOn(SessionUtil, 'getSessionSecret').mockResolvedValue('resolvedSessionSecret')
-  const signedCookieSpy = jest.spyOn(cookieParser, 'signedCookie')
   if (signedCookieResponse !== undefined) {
     signedCookieSpy.mockReturnValue(signedCookieResponse)
   }
