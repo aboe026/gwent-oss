@@ -36,6 +36,7 @@
   "devDependencies": {
     "@gwent-oss/client-env": "workspace:*",
     "@gwent-oss/env": "workspace:*",
+    "@jest/globals": "30.5.2",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",
     "@types/react": "19.3.3",

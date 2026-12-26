@@ -1,9 +1,17 @@
+import { jest } from '@jest/globals'
 import path from 'path'
 import replaceInFile from 'replace-in-file'
 
-import ClientUtil from '../../src/client-util.js'
-import * as env from '../../src/env.js'
-import * as nodeUtils from '@gwent-oss/node-utils'
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const fileExistsSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
+  fileExists: fileExistsSpy,
+}))
+
+const { default: ClientUtil } = await import('../../src/client-util.js')
 
 describe('client-util', () => {
   describe('getDirectory', () => {
@@ -67,10 +75,10 @@ async function testGetDirectory({
   expected: string | Error
   resolvedDir?: string
 }) {
-  jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     CLIENT_DIR: clientDir,
   } as any)
-  const fileExistsSpy = jest.spyOn(nodeUtils, 'fileExists').mockResolvedValue(fileExistsResponse)
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
   const debugSpy = jest.fn().mockImplementation()
   const traceSpy = jest.fn().mockImplementation()
   ClientUtil['logger'] = {
@@ -104,8 +112,8 @@ async function testSetEnvVars({
   const emailAddress = 'james.bond@mi6.com'
   const githubLink = 'https://github.com/aboe026/gwent-oss'
   const webSocketPingIntervalSeconds = 5
-  const fileExistsSpy = jest.spyOn(nodeUtils, 'fileExists').mockResolvedValue(fileExistsResponse)
-  jest.spyOn(env, 'default').mockReturnValue({
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
+  envSpy.mockReturnValue({
     API_BASE_URL: apiUrl,
     EMAIL_ADDRESS: emailAddress,
     GITHUB_LINK: githubLink,

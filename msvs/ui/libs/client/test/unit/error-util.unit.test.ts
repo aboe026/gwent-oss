@@ -6,6 +6,7 @@ import {
   ServerParseError,
   UnconventionalError,
 } from '@apollo/client/errors'
+import { jest } from '@jest/globals'
 
 import { getErrorMessages, retryCheckingAuth } from '../../src/util/error-util.js'
 
