@@ -3,7 +3,6 @@ import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
 import DbConnector from '../../src/database/db-connector.js'
 import DbUpgrader from '../../src/database/db-upgrader.js'
 import DbUtil from './util/db-util.js'
-import * as env from '../../src/env.js'
 
 describe('upgrade-6', () => {
   const upgradeNumber = 6
@@ -19,23 +18,29 @@ describe('upgrade-6', () => {
     await AdminDb.setFeatureCompatibilityVersion(fcv)
   })
   it('does not upgrade fcv if less than desired by sync fcv false', async () => {
-    const upgrader = new DbUpgrader({})
-    await upgrader.run({
-      upgrades: allUpgrades.slice(0, upgradeNumber - 1),
-    })
+    const ogSyncFcvVal = process.env.SYNC_FCV
+    try {
+      process.env.SYNC_FCV = 'false'
+      const upgrader = new DbUpgrader({})
+      await upgrader.run({
+        upgrades: allUpgrades.slice(0, upgradeNumber - 1),
+      })
 
-    await AdminDb.setFeatureCompatibilityVersion('8.3')
-    await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual('8.3')
+      await AdminDb.setFeatureCompatibilityVersion('8.3')
+      await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual('8.3')
 
-    jest.spyOn(env, 'default').mockReturnValue({
-      SYNC_FCV: false,
-    } as any)
+      await upgrader.run({
+        upgrades: allUpgrades.slice(0, upgradeNumber),
+      })
 
-    await upgrader.run({
-      upgrades: allUpgrades.slice(0, upgradeNumber),
-    })
-
-    await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual('8.3')
+      await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual('8.3')
+    } finally {
+      if (ogSyncFcvVal === undefined) {
+        delete process.env.SYNC_FCV
+      } else {
+        process.env.SYNC_FCV = ogSyncFcvVal
+      }
+    }
   })
   it('fcv remains unchanged if already at desired', async () => {
     const upgrader = new DbUpgrader({})

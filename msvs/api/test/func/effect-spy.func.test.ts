@@ -229,8 +229,6 @@ describe('effect-spy', () => {
         userId: self.id,
       })
 
-      jest.spyOn(utils, 'getRandomNumber').mockReturnValue(0)
-
       const unitSelf1 = utils
         .sortObjectArray({
           array: gameDeck.hand,
@@ -243,11 +241,6 @@ describe('effect-spy', () => {
       const fieldUnit1 = TestUtil.getFieldUnit({
         unit: unitSelf1.unit,
       })
-      gameDeck.hand = gameDeck.hand.filter((handUnit) => handUnit.unit.id !== unitSelf1.unit.id)
-      gameDeck.hand.push(gameDeck.undrawn[0])
-      const spied1 = gameDeck.undrawn.splice(0, 1)
-      gameDeck.hand.push(gameDeck.undrawn[0])
-      const spied2 = gameDeck.undrawn.splice(0, 1)
 
       const opponentGamePlayer = expectizeGamePlayer({
         user: opponent,
@@ -268,24 +261,47 @@ describe('effect-spy', () => {
         ],
       })
 
-      await expect(
-        graphql({
-          schema,
-          source: `mutation {
-            playUnit(
-              game: "${game.id}"
-              unit: "${unitSelf1.unit.id}"
-            ) {
-              ${getGameFragment()}
-            }
-          }`,
-          contextValue: {
-            session: {
-              user: TestUtil.getDbUserFromUser(self),
-            },
+      const response = await graphql({
+        schema,
+        source: `mutation {
+          playUnit(
+            game: "${game.id}"
+            unit: "${unitSelf1.unit.id}"
+          ) {
+            ${getGameFragment()}
+          }
+        }`,
+        contextValue: {
+          session: {
+            user: TestUtil.getDbUserFromUser(self),
           },
-        })
-      ).resolves.toEqual({
+        },
+      })
+
+      const updatedGameDeck = await getGameDeck({
+        gameId: game.id,
+        userId: self.id,
+      })
+      const oldHandIds = gameDeck.hand.map((handUnit) => handUnit.unit.id)
+      const newHandIds = updatedGameDeck.hand.map((handUnit) => handUnit.unit.id)
+      const handId1Index = newHandIds.findIndex((newHandId) => !oldHandIds.includes(newHandId))
+      const handId1 = newHandIds.splice(handId1Index, 1)[0]
+      const handId2 = newHandIds.find((newUndrawnId) => !oldHandIds.includes(newUndrawnId))
+      const spiedIndex1 = gameDeck.undrawn.findIndex((handUnit) => handUnit.unit.id === handId1)
+      const spied1 = gameDeck.undrawn.splice(spiedIndex1, 1)[0]
+      if (!spied1) {
+        throw Error('Could not find first unspied unit in undrawn')
+      }
+      const spiedIndex2 = gameDeck.undrawn.findIndex((undrawn) => undrawn.unit.id === handId2)
+      const spied2 = gameDeck.undrawn.splice(spiedIndex2, 1)[0]
+      if (!spied2) {
+        throw Error('Could not find second unspied unit in undrawn')
+      }
+      gameDeck.hand = gameDeck.hand.filter((handUnit) => handUnit.unit.id !== unitSelf1.unit.id)
+      gameDeck.hand.push(spied1)
+      gameDeck.hand.push(spied2)
+
+      expect(response).toEqual({
         data: {
           playUnit: expectizeGame({
             creator: game.creator,
@@ -303,12 +319,12 @@ describe('effect-spy', () => {
                         unit: fieldUnit1,
                         impacts: [
                           TestUtil.getImpact({
-                            unit: spied1[0],
+                            unit: spied1,
                             user: self,
                             scope: self,
                           }),
                           TestUtil.getImpact({
-                            unit: spied2[0],
+                            unit: spied2,
                             user: self,
                             scope: self,
                           }),
@@ -345,8 +361,6 @@ describe('effect-spy', () => {
         userId: self.id,
       })
 
-      jest.spyOn(utils, 'getRandomNumber').mockReturnValue(0)
-
       const unitSelf1 = utils
         .sortObjectArray({
           array: gameDeck.hand,
@@ -359,11 +373,6 @@ describe('effect-spy', () => {
       const fieldUnit1 = TestUtil.getFieldUnit({
         unit: unitSelf1.unit,
       })
-      gameDeck.hand = gameDeck.hand.filter((handUnit) => handUnit.unit.id !== unitSelf1.unit.id)
-      gameDeck.hand.push(gameDeck.undrawn[0])
-      const spied1 = gameDeck.undrawn.splice(0, 1)
-      gameDeck.hand.push(gameDeck.undrawn[0])
-      const spied2 = gameDeck.undrawn.splice(0, 1)
 
       const opponentGamePlayer = expectizeGamePlayer({
         user: opponent,
@@ -384,25 +393,48 @@ describe('effect-spy', () => {
         ],
       })
 
-      await expect(
-        graphql({
-          schema,
-          source: `mutation {
-            playUnit(
-              game: "${game.id}"
-              unit: "${unitSelf1.unit.id}"
-              target: "${opponent.id}"
-            ) {
-              ${getGameFragment()}
-            }
-          }`,
-          contextValue: {
-            session: {
-              user: TestUtil.getDbUserFromUser(self),
-            },
+      const response = await graphql({
+        schema,
+        source: `mutation {
+          playUnit(
+            game: "${game.id}"
+            unit: "${unitSelf1.unit.id}"
+            target: "${opponent.id}"
+          ) {
+            ${getGameFragment()}
+          }
+        }`,
+        contextValue: {
+          session: {
+            user: TestUtil.getDbUserFromUser(self),
           },
-        })
-      ).resolves.toEqual({
+        },
+      })
+
+      const updatedGameDeck = await getGameDeck({
+        gameId: game.id,
+        userId: self.id,
+      })
+      const oldHandIds = gameDeck.hand.map((handUnit) => handUnit.unit.id)
+      const newHandIds = updatedGameDeck.hand.map((handUnit) => handUnit.unit.id)
+      const handId1Index = newHandIds.findIndex((newHandId) => !oldHandIds.includes(newHandId))
+      const handId1 = newHandIds.splice(handId1Index, 1)[0]
+      const handId2 = newHandIds.find((newUndrawnId) => !oldHandIds.includes(newUndrawnId))
+      const spiedIndex1 = gameDeck.undrawn.findIndex((handUnit) => handUnit.unit.id === handId1)
+      const spied1 = gameDeck.undrawn.splice(spiedIndex1, 1)[0]
+      if (!spied1) {
+        throw Error('Could not find first unspied unit in undrawn')
+      }
+      const spiedIndex2 = gameDeck.undrawn.findIndex((undrawn) => undrawn.unit.id === handId2)
+      const spied2 = gameDeck.undrawn.splice(spiedIndex2, 1)[0]
+      if (!spied2) {
+        throw Error('Could not find second unspied unit in undrawn')
+      }
+      gameDeck.hand = gameDeck.hand.filter((handUnit) => handUnit.unit.id !== unitSelf1.unit.id)
+      gameDeck.hand.push(spied1)
+      gameDeck.hand.push(spied2)
+
+      expect(response).toEqual({
         data: {
           playUnit: expectizeGame({
             creator: game.creator,
@@ -420,12 +452,12 @@ describe('effect-spy', () => {
                         unit: fieldUnit1,
                         impacts: [
                           TestUtil.getImpact({
-                            unit: spied1[0],
+                            unit: spied1,
                             user: self,
                             scope: self,
                           }),
                           TestUtil.getImpact({
-                            unit: spied2[0],
+                            unit: spied2,
                             user: self,
                             scope: self,
                           }),
