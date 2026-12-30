@@ -57,8 +57,8 @@ async function testRedrawImplementation({
     to,
   })
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGameEmpty ? undefined : updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   RedrawImplementation['logger'] = {
     error: errorSpy,
     trace: traceSpy,

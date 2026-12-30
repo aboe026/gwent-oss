@@ -783,8 +783,8 @@ function testApplyMorales({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectMorale['logger'] = {
     debug: debugSpy,
     trace: traceSpy,

@@ -297,9 +297,9 @@ async function testAttemptAbility({
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockReturnValue(created)
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionNorthernRealmsAbility['logger'] = {
     error: errorSpy,
     debug: debugSpy,

@@ -26,8 +26,11 @@ Existing problems in the codebase that need to be fixed.
   that do not have relative import extension
 - tsc --noEmit to lint typescript files?
   - need a "second pass" for test files?
+- prefix node imports with `node:`
+- eliminate use of `as any` for logging mocks. Just override props like `Class['logger'].debug = debugSpy`?
 - functional tests for env lib
 
+- do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?
 - ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
 - fix occurrences for some cards to be correct
 - update text on abilities to be clearer

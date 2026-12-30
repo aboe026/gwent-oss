@@ -70,9 +70,9 @@ async function testRedrawResolution({
   if (resolvedGameDeck) {
     gameDeckFromObjectSpy.mockResolvedValue(resolvedGameDeck)
   }
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   RedrawResolution['logger'] = {
     error: errorSpy,
     trace: traceSpy,

@@ -554,9 +554,9 @@ function testSetNextTurnForCurrentRound({
   traceCalls?: string[][]
 }) {
   const origGame = deepClone(game)
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   SetNextTurnForCurrentRound['logger'] = {
     error: errorSpy,
     debug: debugSpy,

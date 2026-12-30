@@ -1,10 +1,15 @@
 import { jest } from '@jest/globals'
 import { MongoError, ObjectId } from 'mongodb'
 
+import type { sleep } from '@gwent-oss/utils'
 import Upgrade from '../../src/database/upgrades/upgrade.js'
-import UpgradeStore from '../../src/database/stores/upgrade-store.js'
+import UpgradeStore, {
+  AttemptDbObject,
+  LockDbObject,
+  UpgradeDbObject,
+} from '../../src/database/stores/upgrade-store.js'
 
-const sleepSpy = jest.fn()
+const sleepSpy = jest.fn<typeof sleep>()
 jest.unstable_mockModule('@gwent-oss/utils', () => ({
   sleep: sleepSpy,
 }))
@@ -1002,6 +1007,10 @@ async function testRun({
 }) {
   DbUpgrader['running'] = running
   const upgrader = new DbUpgrader({})
+  const lock: LockDbObject = {
+    _id: new ObjectId(),
+    updated: new Date(),
+  }
   const dateSpy = jest.spyOn(global, 'Date')
   if (dateResponse) {
     dateSpy.mockImplementation(() => dateResponse)
@@ -1024,10 +1033,10 @@ async function testRun({
   if (keepLockUpdated) {
     keepLockUpdatedSpy.mockImplementation(() => keepLockUpdated)
   }
-  const deleteLockSpy = jest.spyOn(UpgradeStore, 'deleteLock').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const infoSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
+  const deleteLockSpy = jest.spyOn(UpgradeStore, 'deleteLock').mockResolvedValue(lock)
+  const errorSpy = jest.fn()
+  const infoSpy = jest.fn()
+  const debugSpy = jest.fn()
   DbUpgrader['logger'] = {
     error: errorSpy,
     info: infoSpy,
@@ -1104,10 +1113,10 @@ async function testAquireLock({
   for (const deleteLockResponse of deleteLockResponses) {
     deleteLockSpy.mockImplementationOnce(deleteLockResponse)
   }
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const infoSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const infoSpy = jest.fn()
+  const errorSpy = jest.fn()
   DbUpgrader['logger'] = {
     debug: debugSpy,
     info: infoSpy,
@@ -1165,6 +1174,17 @@ async function testExecute({
   errorCalls?: string[][]
 }) {
   const upgrader = new DbUpgrader({})
+  const attempt: AttemptDbObject = {
+    _id: new ObjectId(),
+    time: new Date(),
+    version: 1,
+  }
+  const upgrade: UpgradeDbObject = {
+    _id: new ObjectId(),
+    start: new Date(),
+    end: new Date(),
+    version: 1,
+  }
   const dateSpy = jest.spyOn(global, 'Date')
   for (const date of dates) {
     dateSpy.mockImplementationOnce(() => date)
@@ -1175,12 +1195,12 @@ async function testExecute({
       isStillRunningSpy.mockReturnValueOnce(isStillRunningResponse)
     }
   }
-  const addAttemptSpy = jest.spyOn(UpgradeStore, 'addAttempt').mockImplementation()
-  const addUpgradeSpy = jest.spyOn(UpgradeStore, 'addUpgrade').mockImplementation()
+  const addAttemptSpy = jest.spyOn(UpgradeStore, 'addAttempt').mockResolvedValue(attempt)
+  const addUpgradeSpy = jest.spyOn(UpgradeStore, 'addUpgrade').mockResolvedValue(upgrade)
   const upgrades: Upgrade[] = []
   const upgradeSpies: jest.Mock[] = []
   for (const upgradeResponse of upgradeResponses) {
-    const upgradeSpy = jest.fn()
+    const upgradeSpy = jest.fn<Upgrade['run']>()
     if (upgradeResponse instanceof Error) {
       upgradeSpy.mockRejectedValue(upgradeResponse)
     } else {
@@ -1192,9 +1212,9 @@ async function testExecute({
     })
   }
   upgrader['finished'] = false
-  const infoSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
+  const infoSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const errorSpy = jest.fn()
   DbUpgrader['logger'] = {
     info: infoSpy,
     debug: debugSpy,
@@ -1269,9 +1289,9 @@ async function testKeepLockUpdated({
       )
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   DbUpgrader['logger'] = {
     error: errorSpy,
     debug: debugSpy,
@@ -1310,7 +1330,7 @@ function testIsStillRunning({
   const upgrader = new DbUpgrader({})
   upgrader['finished'] = finished
   upgrader['start'] = start
-  const debugSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
   DbUpgrader['logger'] = {
     debug: debugSpy,
   } as any

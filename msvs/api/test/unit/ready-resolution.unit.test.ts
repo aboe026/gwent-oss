@@ -1,5 +1,4 @@
 import { jest } from '@jest/globals'
-import { ObjectId } from 'mongodb'
 
 import EventManager from '../../src/graphql/event-manager.js'
 import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
@@ -20,14 +19,13 @@ describe('ready-resolution', () => {
 
 async function testReadyResolution({ traceEnabled }: { traceEnabled?: boolean }) {
   const logPrefix = 'log-prefix'
-  const userId = new ObjectId()
   const game = TestUtil.getDbGame({})
   const resolvedGame = TestUtil.getGameFromDbGame({
     game,
   })
   const gameResolverFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const traceSpy = jest.fn()
   ReadyResolution['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -37,7 +35,6 @@ async function testReadyResolution({ traceEnabled }: { traceEnabled?: boolean })
     ReadyResolution.readyResolution({
       game,
       logPrefix,
-      userId,
     })
   ).resolves.toEqual(resolvedGame)
 

@@ -567,7 +567,7 @@ async function testSetGameTurnOrder({
   }
   getDuplicateItemsSpy.mockReturnValue(getDuplicateItemsResponse)
   randomizeOrderSpy.mockReturnValue(randomPlayerIds)
-  const scoiataelAbilitySpy = jest.spyOn(FactionScoiaTaelAbility, 'attemptAbility').mockImplementation()
+  const scoiataelAbilitySpy = jest.spyOn(FactionScoiaTaelAbility, 'attemptAbility').mockReturnValue()
   const saveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(saveResponse || undefined)
   const resolveGameSpy = jest.spyOn(GameResolver, 'fromObject')
   let resolvedGame
@@ -577,11 +577,11 @@ async function testSetGameTurnOrder({
     })
     resolveGameSpy.mockResolvedValue(resolvedGame)
   }
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   SetGameTurnOrder['logger'] = {
     error: errorSpy,
     warn: warnSpy,

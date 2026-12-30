@@ -64,8 +64,8 @@ async function testGames({
   })
   const getByUserIdSpy = jest.spyOn(GameStore, 'getByUserId').mockResolvedValue([game1, game2])
   const fromArraySpy = jest.spyOn(GameResolver, 'fromArray').mockResolvedValue([resolvedGame1, resolvedGame2])
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   GamesQuery['logger'] = {
     error: errorSpy,
     trace: traceSpy,

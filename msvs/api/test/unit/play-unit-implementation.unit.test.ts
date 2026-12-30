@@ -16,17 +16,19 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import GameStore from '../../src/database/stores/game-store.js'
+import getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'
 import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
 import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
 import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
 import TestUtil from '../util/test-util.js'
 import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
-const getRoundUnitsSpy = jest.fn()
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
   default: getRoundUnitsSpy,
 }))
-const getUnitEffectsSpy = jest.fn()
+const getUnitEffectsSpy = jest.fn<typeof getUnitEffects>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-unit-effects.js', () => ({
   default: getUnitEffectsSpy,
 }))
@@ -642,14 +644,14 @@ async function testPlayUnitImplementation({
       morales,
       weathers: scoreWeathers,
     })
-  setGameScoresSpy.mockImplementation()
-  const updateHistorySpy = jest.spyOn(UpdateHistory, 'newUnitDeployed').mockImplementation()
+  setGameScoresSpy.mockReturnValue(undefined)
+  const updateHistorySpy = jest.spyOn(UpdateHistory, 'newUnitDeployed').mockReturnValue()
   const setNextTurnForCurrentRoundSpy = jest
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
-    .mockImplementation()
+    .mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   PlayUnitImplementation['logger'] = {
     error: errorSpy,
     trace: traceSpy,

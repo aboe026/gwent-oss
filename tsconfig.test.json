@@ -1,8 +1,15 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["jest"],
+    "types": ["node", "jest"],
     "noEmit": true
   },
-  "include": ["**/src/**/*.ts", "**/*.json", "**/*.test.ts", "**/*.test.tsx", "**/test/**/*.ts"]
+  "include": [
+    "${configDir}/**/src/**/*.ts",
+    "${configDir}/**/*.json",
+    "${configDir}/**/*.test.ts",
+    "${configDir}/**/*.test.tsx",
+    "${configDir}/**/test/**/*.ts",
+    "${configDir}/**/generated/**/*"
+  ]
 }

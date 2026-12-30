@@ -251,7 +251,7 @@ async function testAddDeckValidation({
       return isAuthenticatedResponse
     }
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds')
   if (verifyMongoIdsLeaderError) {
     verifyMongoIdsSpy.mockImplementationOnce(() => {
@@ -288,8 +288,8 @@ async function testAddDeckValidation({
     deckUnitsSpy.mockResolvedValue(deckUnits)
   }
   const validateDeckSpy = jest.spyOn(ValidateDeck, 'fromDeckUnits').mockReturnValue(validateDeckResponse)
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   AddDeckValidation['logger'] = {
     warn: warnSpy,
     trace: traceSpy,

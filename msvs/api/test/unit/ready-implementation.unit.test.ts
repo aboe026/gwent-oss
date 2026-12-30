@@ -49,10 +49,10 @@ async function testReadyImplementation({
     ...game,
     updated: new Date(),
   }
-  const markPlayerReadySpy = jest.spyOn(MarkPlayerReady, 'markPlayerReady').mockImplementation()
+  const markPlayerReadySpy = jest.spyOn(MarkPlayerReady, 'markPlayerReady').mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGameEmpty ? undefined : updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   ReadyImplementation['logger'] = {
     error: errorSpy,
     trace: traceSpy,

@@ -131,7 +131,7 @@ async function testAddGameValidation({
       return isAuthenticatedResponse
     }
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const userStoreGetByNamesSpy = jest.spyOn(UserStore, 'getByNames')
   if (opponents) {
     userStoreGetByNamesSpy.mockResolvedValue(opponents)
@@ -142,8 +142,8 @@ async function testAddGameValidation({
       userResolverFromObjectSpy.mockReturnValueOnce(resolvedOpponent)
     }
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   AddGameValidation['logger'] = {
     warn: warnSpy,
     trace: traceSpy,

@@ -783,8 +783,8 @@ function testGetUnitsWithBond({
   traceCalls?: any[][]
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectBond['logger'] = {
     debug: debugSpy,
     trace: traceSpy,
@@ -841,9 +841,9 @@ function testApplyBonds({
   traceCalls?: any[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectBond['logger'] = {
     error: errorSpy,
     debug: debugSpy,

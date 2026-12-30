@@ -17,13 +17,14 @@ import {
 import EffectStore from '../../src/database/stores/effect-store.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
 import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import type getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
 import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
 import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 import TestUtil from '../util/test-util.js'
 import UnitStore from '../../src/database/stores/unit-store.js'
 import { ValidatedDecoy } from '../../src/graphql/resolvers/mutations/play-unit/play-unit-validation.js'
 
-const getRoundUnitsSpy = jest.fn()
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
   default: getRoundUnitsSpy,
 }))
@@ -1314,7 +1315,7 @@ async function testPlayUnitValidation({
       throw validateGameError
     }
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds')
   if (verifyMongoIdResponses) {
     for (const verifyMongoIdResponse of verifyMongoIdResponses) {
@@ -1341,10 +1342,10 @@ async function testPlayUnitValidation({
     roundUnits: validateDecoyRoundUnits,
   })
   const validateSpySpy = jest.spyOn(PlayUnitValidation as any, 'validateSpy').mockReturnValue(validateSpyTargetId)
-  const validateMedicSpy = jest.spyOn(PlayUnitValidation as any, 'validateMedic').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const validateMedicSpy = jest.spyOn(PlayUnitValidation as any, 'validateMedic').mockReturnValue(undefined)
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     error: errorSpy,
     warn: warnSpy,
@@ -1548,7 +1549,7 @@ function testValidateCombat({
   expected: Combat | undefined | null | Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     warn: warnSpy,
   } as any
@@ -1595,7 +1596,7 @@ function testValidateModifier({
   error?: Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     warn: warnSpy,
   } as any
@@ -1662,8 +1663,8 @@ async function testValidateDecoy({
   if (getRoundUnitsResponse) {
     getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
+  const errorSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     warn: warnSpy,
     error: errorSpy,
@@ -1735,7 +1736,7 @@ function testValidateSpy({
     logger: PlayUnitValidation['logger'],
     logPrefix,
   })
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     warn: warnSpy,
   } as any
@@ -1780,7 +1781,7 @@ function testValidateMedic({
   error?: Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   PlayUnitValidation['logger'] = {
     warn: warnSpy,
   } as any

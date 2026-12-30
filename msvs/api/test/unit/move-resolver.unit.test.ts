@@ -1183,7 +1183,7 @@ async function testFromArray({
     moveFromObjectSpy.mockResolvedValueOnce(resolvedMove)
     resolvedMoves.push(resolvedMove)
   }
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   MoveResolver['logger'] = {
     error: errorSpy,
   } as any

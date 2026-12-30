@@ -167,7 +167,7 @@ async function testUnits({
   const factionGetSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse || [])
   const unitGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue([unit])
   const unitResolverSpy = jest.spyOn(UnitResolver, 'fromArray').mockResolvedValue([resolvedUnit])
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   UnitsQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

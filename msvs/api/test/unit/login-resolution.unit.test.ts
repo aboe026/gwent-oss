@@ -20,7 +20,7 @@ async function testLoginResolution({ traceEnabled }: { traceEnabled?: boolean })
   const user = TestUtil.getDbUser({})
   const resolvedUser = TestUtil.getUserFromDbUser(user)
   const userResolverFromObjectSpy = jest.spyOn(UserResolver, 'fromObject').mockReturnValue(resolvedUser)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   LoginResolution['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

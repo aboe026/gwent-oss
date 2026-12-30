@@ -1,6 +1,8 @@
 import { jest } from '@jest/globals'
 
-const getFileContentsSpy = jest.fn()
+import getFileContents from '../src/get-file-contents.js'
+
+const getFileContentsSpy = jest.fn<typeof getFileContents>()
 jest.unstable_mockModule('../src/get-file-contents.js', () => ({
   default: getFileContentsSpy,
 }))

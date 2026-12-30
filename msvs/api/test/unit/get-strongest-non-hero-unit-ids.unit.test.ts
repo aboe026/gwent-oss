@@ -268,8 +268,8 @@ function testGetStrongestNonHeroUnits({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   GetStrongestNonHeroUnitIds['logger'] = {
     error: errorSpy,
     trace: traceSpy,

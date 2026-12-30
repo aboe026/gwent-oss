@@ -260,8 +260,8 @@ async function testAdd({ dlc = null, traceEnabled }: { dlc?: ObjectId | string |
   } as any
   const createSpy = jest.spyOn(FactionStore as any, 'create').mockResolvedValue(expected)
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionStore['logger'] = {
     debug: debugSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -306,8 +306,8 @@ async function testAdd({ dlc = null, traceEnabled }: { dlc?: ObjectId | string |
 
 async function testEdit({ input, traceEnabled }: { input: EditFactionInput; traceEnabled?: boolean }) {
   const readSpy = jest.spyOn(FactionStore as any, 'update').mockResolvedValue({})
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionStore['logger'] = {
     debug: debugSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -355,8 +355,8 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(FactionStore as any, 'readMany').mockResolvedValue([])
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionStore['logger'] = {
     isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
     debug: debugSpy,
@@ -398,8 +398,8 @@ async function testGetByKey({
 }) {
   const getSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse)
 
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionStore['logger'] = {
     error: errorSpy,
     trace: traceSpy,

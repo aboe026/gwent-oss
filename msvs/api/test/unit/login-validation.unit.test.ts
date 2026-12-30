@@ -69,16 +69,16 @@ async function testLoginValidation({
     name: args.name,
     password: args.password,
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const userStoreValidateSpy = jest.spyOn(UserStore, 'validate')
   if (userStoreValidateError) {
     userStoreValidateSpy.mockRejectedValue(userStoreValidateError)
   } else {
     userStoreValidateSpy.mockResolvedValue(user)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   LoginValidation['logger'] = {
     error: errorSpy,
     warn: warnSpy,

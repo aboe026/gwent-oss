@@ -1,3 +1,4 @@
+import { Collection, Db } from 'mongodb'
 import { jest } from '@jest/globals'
 
 import DbConnector from '../../src/database/db-connector.js'
@@ -6,12 +7,12 @@ import UserStore from '../../src/database/stores/user-store.js'
 
 describe('upgrade-3', () => {
   it('calls to create user collection and indexes', async () => {
-    const debugSpy = jest.fn().mockImplementation()
+    const debugSpy = jest.fn()
     Upgrade3.logger = {
       debug: debugSpy,
     } as any
-    const createCollectionSpy = jest.fn().mockImplementation()
-    const createIndexSpy = jest.fn().mockImplementation()
+    const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
+    const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({
       createCollection: createCollectionSpy,
       createIndex: createIndexSpy,

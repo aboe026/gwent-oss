@@ -167,7 +167,7 @@ async function testSetOrderValidation({
       isGamePlayerSpy.mockResolvedValue(isGamePlayerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds').mockImplementation(() => {
     if (verifyMongoIdsError) {
       throw verifyMongoIdsError

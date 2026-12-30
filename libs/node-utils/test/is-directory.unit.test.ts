@@ -1,6 +1,8 @@
 import { jest } from '@jest/globals'
+import type { stat } from 'fs/promises'
+import type { Stats } from 'fs'
 
-const statSpy = jest.fn()
+const statSpy = jest.fn<typeof stat>()
 jest.unstable_mockModule('fs/promises', () => ({
   stat: statSpy,
 }))
@@ -24,10 +26,10 @@ describe('is-directory', () => {
 
 async function testIsDirectory({ statsIsDirectory, expected }: { statsIsDirectory: boolean; expected: boolean }) {
   const dirPath = 'dir/path'
-  const isDirectorySpy = jest.fn().mockReturnValue(statsIsDirectory)
+  const isDirectorySpy = jest.fn<Stats['isDirectory']>().mockReturnValue(statsIsDirectory)
   statSpy.mockResolvedValue({
     isDirectory: isDirectorySpy,
-  })
+  } as unknown as Stats)
 
   await expect(isDirectory(dirPath)).resolves.toEqual(expected)
 

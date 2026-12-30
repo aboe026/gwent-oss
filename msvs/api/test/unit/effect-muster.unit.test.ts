@@ -3978,13 +3978,15 @@ async function testMusterBattlefield({
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(musterEffect)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(musterableUnits)
   const getMusterImpactSpy = jest.spyOn(EffectMuster as any, 'getMusterImpact')
-  const musterUnitToBattlefieldSpy = jest.spyOn(EffectMuster as any, 'musterUnitToBattlefield').mockImplementation()
+  const musterUnitToBattlefieldSpy = jest
+    .spyOn(EffectMuster as any, 'musterUnitToBattlefield')
+    .mockReturnValue(undefined)
   for (const getMusterImpactResponse of getMusterImpactResponses) {
     getMusterImpactSpy.mockReturnValueOnce(getMusterImpactResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectMuster['logger'] = {
     error: errorSpy,
     debug: debugSpy,
@@ -4048,9 +4050,9 @@ function testgetMusterImpact({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectMuster['logger'] = {
     error: errorSpy,
     debug: debugSpy,

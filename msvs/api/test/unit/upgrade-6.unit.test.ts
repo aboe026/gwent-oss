@@ -1,3 +1,4 @@
+import { Db } from 'mongodb'
 import { jest } from '@jest/globals'
 
 import AdminDb from '../../src/database/upgrades/admin-db.js'
@@ -60,7 +61,7 @@ async function testRun({
   envSpy.mockReturnValue({
     SYNC_FCV: syncFcv,
   } as any)
-  const connectSpy = jest.spyOn(DbConnector, 'connect').mockImplementation()
+  const connectSpy = jest.spyOn(DbConnector, 'connect').mockResolvedValue(undefined as unknown as Db)
   const getFcvSpy = jest.spyOn(AdminDb, 'getFeatureCompatibilityVersion')
   if (currentFcv) {
     getFcvSpy.mockResolvedValue(currentFcv)
@@ -69,10 +70,10 @@ async function testRun({
   if (currentDbVersion) {
     getDbVersionSpy.mockResolvedValue(currentDbVersion)
   }
-  const setFcvSpy = jest.spyOn(AdminDb, 'setFeatureCompatibilityVersion').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const setFcvSpy = jest.spyOn(AdminDb, 'setFeatureCompatibilityVersion').mockResolvedValue(undefined)
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   Upgrade6['logger'] = {
     error: errorSpy,
     debug: debugSpy,

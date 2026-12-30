@@ -1669,9 +1669,9 @@ function testScorchBattlefield({
   } else {
     scorchPlayerSpy.mockReturnValue([])
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   ScorchBattelfield['logger'] = {
     error: errorSpy,
     debug: debugSpy,
@@ -1805,7 +1805,7 @@ function testScorchPlayer({
   const strongestUnitIdsOnBattlefield = battlefieldUnits.map((unit) => unit._id.toString())
   const round = 1
   const scorchPlayerpy = jest.spyOn(ScorchBattelfield as any, 'scorchUnitsForPlayer').mockReturnValue(impacts)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   ScorchBattelfield['logger'] = {
     trace: traceSpy,
   } as any
@@ -1890,8 +1890,8 @@ function testScorchUnitsForPlayer({
       scorchUnitsInRowSpy.mockReturnValueOnce(scorchUnitsInRowResponse)
     }
   }
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   ScorchBattelfield['logger'] = {
     debug: debugSpy,
     trace: traceSpy,
@@ -1959,8 +1959,8 @@ function testGetRowsToScorch({
   const logPrefix = 'log-prefix'
   const addRowToScorchIfEligibleSpy = jest
     .spyOn(ScorchBattelfield as any, 'addRowToScorchIfEligible')
-    .mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+    .mockReturnValue(undefined)
+  const traceSpy = jest.fn()
   ScorchBattelfield['logger'] = {
     trace: traceSpy,
   } as any
@@ -2034,7 +2034,7 @@ function testAddRowToScorchIfEligible({
   expected: PlayerCombatRowDbObject[]
   traceCalls: string[][]
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   ScorchBattelfield['logger'] = {
     trace: traceSpy,
   } as any

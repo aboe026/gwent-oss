@@ -12,10 +12,11 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import deepClone from '../util/deep-clone.js'
 import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import type getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
 import UnitStore from '../../src/database/stores/unit-store.js'
 import TestUtil from '../util/test-util.js'
 
-const getRoundUnitsSpy = jest.fn()
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
   default: getRoundUnitsSpy,
 }))
@@ -1759,9 +1760,9 @@ async function testAvengeRemovedUnits({
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(getEffectWithKeyResponse)
   getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(unitStoreGetResponse)
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectAvenger['logger'] = {
     error: errorSpy,
     debug: debugSpy,

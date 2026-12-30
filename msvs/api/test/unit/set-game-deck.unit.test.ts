@@ -231,8 +231,8 @@ function testSetGameDeck({
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
   SetGameDeck['logger'] = {
     error: errorSpy,
     debug: debugSpy,

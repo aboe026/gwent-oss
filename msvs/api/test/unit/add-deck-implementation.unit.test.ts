@@ -103,9 +103,9 @@ async function testAddDeckImplementation({
     addSpy.mockResolvedValue(deck)
   }
   const statsSpy = jest.spyOn(GetUnitStats, 'fromDeckUnits').mockReturnValue({} as any)
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   AddDeckImplementation['logger'] = {
     error: errorSpy,
     warn: warnSpy,

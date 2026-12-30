@@ -52,7 +52,7 @@ function testLoginImplementation({
   traceCalls: string[][]
 }) {
   const user = TestUtil.getDbUser({})
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   LoginImplementation['logger'] = {
     trace: traceSpy,
   } as any

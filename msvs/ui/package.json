@@ -15,7 +15,7 @@
     "clean-root": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
     "clean-children": "yarn workspaces foreach --worktree --parallel --interlaced --exclude @gwent-oss/msv-ui run clean",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "run-built": "cross-env CLIENT_DIR=../../libs/client/build IMAGES_DIR=../../images yarn node build/src/index.js",
     "start": "yarn g:tsx src/index.ts",

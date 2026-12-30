@@ -183,13 +183,13 @@ async function testSetDeckValidation({
       isDeckOwnerSpy.mockResolvedValue(isDeckOwnerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const validateGameSpy = jest.spyOn(ResolverUtil.prototype, 'validateGame').mockImplementation(() => {
     if (validateGameError) {
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   SetDeckValidation['logger'] = {
     warn: warnSpy,
   } as any

@@ -263,10 +263,10 @@ async function testAttemptAbility({
 
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const addMoveSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const addMoveSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   const isTraceEnabledSpy = jest.fn().mockReturnValue(traceEnabled)
   FactionNilfgaardianEmpireAbility['logger'] = {
     error: errorSpy,

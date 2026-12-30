@@ -1558,16 +1558,16 @@ async function testAttemptAbility({
       getRandomItemSpy.mockReturnValueOnce(getRandomItemResponse)
     }
   }
-  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
+  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const dateSpy = jest.spyOn(global, 'Date')
   if (dates) {
     for (const date of dates) {
       dateSpy.mockImplementationOnce(() => date)
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   FactionSkelligeAbility['logger'] = {
     error: errorSpy,
     debug: debugSpy,

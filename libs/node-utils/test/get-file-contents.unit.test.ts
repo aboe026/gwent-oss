@@ -1,11 +1,14 @@
 import fs from 'fs/promises'
 import { jest } from '@jest/globals'
 
-const fileExistsSpy = jest.fn()
+import type fileExists from '../src/file-exists.js'
+import type isDirectory from '../src/is-directory.js'
+
+const fileExistsSpy = jest.fn<typeof fileExists>()
 jest.unstable_mockModule('../src/file-exists.js', () => ({
   default: fileExistsSpy,
 }))
-const isDirectorySpy = jest.fn()
+const isDirectorySpy = jest.fn<typeof isDirectory>()
 jest.unstable_mockModule('../src/is-directory.js', () => ({
   default: isDirectorySpy,
 }))

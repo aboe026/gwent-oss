@@ -197,7 +197,7 @@ async function testRedrawValidation({
       isGamePlayerSpy.mockResolvedValue(isGamePlayerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds')
   verifyMongoIdsSpy.mockImplementation(() => {
     if (verifyMongoIdsError) {
@@ -209,7 +209,7 @@ async function testRedrawValidation({
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   RedrawValidation['logger'] = {
     warn: warnSpy,
   } as any

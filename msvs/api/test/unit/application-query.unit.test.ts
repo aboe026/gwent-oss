@@ -29,7 +29,7 @@ async function testApplication({ traceEnabled }: { traceEnabled?: boolean }) {
   const { version } = pkgJson
   const logPrefix = `application by "${context.session?.user?._id}"`
   const getBuildNumberSpy = jest.spyOn(AppInfo, 'getBuildNumber').mockResolvedValue(build)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   ApplicationQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

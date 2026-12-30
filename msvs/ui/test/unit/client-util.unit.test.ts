@@ -1,15 +1,18 @@
 import { jest } from '@jest/globals'
 import path from 'path'
-import replaceInFile from 'replace-in-file'
+import replaceInFile, { ReplaceInFileConfig, ReplaceResult } from 'replace-in-file'
+
+import type { fileExists } from '@gwent-oss/node-utils'
 
 const envSpy = jest.fn()
 jest.unstable_mockModule('../../src/env.js', () => ({
   default: envSpy,
 }))
-const fileExistsSpy = jest.fn()
+const fileExistsSpy = jest.fn<typeof fileExists>()
 jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
   fileExists: fileExistsSpy,
 }))
+type ReplaceInFileAsync = (config: ReplaceInFileConfig) => Promise<ReplaceResult[]>
 
 const { default: ClientUtil } = await import('../../src/client-util.js')
 
@@ -79,8 +82,8 @@ async function testGetDirectory({
     CLIENT_DIR: clientDir,
   } as any)
   fileExistsSpy.mockResolvedValue(fileExistsResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   ClientUtil['logger'] = {
     debug: debugSpy,
     trace: traceSpy,
@@ -119,11 +122,18 @@ async function testSetEnvVars({
     GITHUB_LINK: githubLink,
     WEB_SOCKET_PING_INTERVAL_SECONDS: webSocketPingIntervalSeconds,
   } as any)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   ClientUtil['logger'] = {
     trace: traceSpy,
   } as any
-  const replaceInFileSpy = jest.spyOn(replaceInFile, 'replaceInFile').mockImplementation()
+  const replaceInFileSpy = jest
+    .spyOn(
+      replaceInFile as {
+        replaceInFile: ReplaceInFileAsync
+      },
+      'replaceInFile'
+    )
+    .mockResolvedValue([])
 
   const promise = ClientUtil.setEnvVars(clientDir)
   if (error) {

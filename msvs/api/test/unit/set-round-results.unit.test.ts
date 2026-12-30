@@ -445,8 +445,8 @@ function testSetRoundWinners({
   debugCalls: string[][]
   traceCalls: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   SetRoundResults['logger'] = {
     debug: debugSpy,
     trace: traceSpy,

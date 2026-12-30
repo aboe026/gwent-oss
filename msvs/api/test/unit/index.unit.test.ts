@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals'
 
+import type Api from '../../src/api.js'
 import { sleep } from '@gwent-oss/utils'
 
 const fatalSpy = jest.fn()
@@ -11,7 +12,7 @@ jest.unstable_mockModule('log4js', () => ({
     }),
   },
 }))
-const runSpy = jest.fn()
+const runSpy = jest.fn<typeof Api.run>()
 jest.unstable_mockModule('../../src/api.js', () => ({
   default: {
     run: runSpy,

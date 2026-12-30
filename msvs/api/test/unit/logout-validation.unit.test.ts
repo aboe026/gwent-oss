@@ -34,7 +34,7 @@ describe('logout-validation', () => {
 })
 
 function testLogoutValidation({ context, expected }: { context: Context; expected: ValidatedLogout }) {
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
 
   expect(LogoutValidation.logoutValidation(context, null as any)).toEqual(expected)
 

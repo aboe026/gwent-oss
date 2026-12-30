@@ -58,7 +58,7 @@ function testSettings({
   envSpy.mockReturnValue({
     SESSION_TIMEOUT_SECONDS: sessionTimeout,
   } as any)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   SettingsQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

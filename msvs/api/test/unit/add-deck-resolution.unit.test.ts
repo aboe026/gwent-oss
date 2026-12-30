@@ -39,8 +39,8 @@ async function testAddDeckResolution({ traceEnabled }: { traceEnabled?: boolean 
   const factionResolveSpy = jest.spyOn(FactionResolver, 'fromObject').mockResolvedValue(resolvedFaction)
   const leaderResolveSpy = jest.spyOn(LeaderResolver, 'fromObject').mockResolvedValue(resolvedLeader)
   const deckResolveSpy = jest.spyOn(DeckResolver, 'fromObject').mockResolvedValue(resolvedDeck)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const traceSpy = jest.fn()
   AddDeckResolution['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

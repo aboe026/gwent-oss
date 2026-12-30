@@ -80,16 +80,16 @@ async function testSetDeckResolution({
   const resolvedGameDeck = TestUtil.getGameDeckFromDbGameDeck(gameDeck)
   const gameDeckFromObjectSpy = jest.spyOn(GameDeckResolver, 'fromObject').mockResolvedValue(resolvedGameDeck)
   const gameFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
   const setGameTurnOrderSpy = jest.spyOn(SetGameTurnOrder, 'setGameTurnOrder')
   if (setGameTurnOrderError) {
     setGameTurnOrderSpy.mockRejectedValue(setGameTurnOrderError)
   } else {
     setGameTurnOrderSpy.mockResolvedValue(TestUtil.getGame({}))
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   SetDeckResolution['logger'] = {
     error: errorSpy,
     debug: debugSpy,

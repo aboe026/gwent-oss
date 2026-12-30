@@ -52,7 +52,7 @@ async function testDecks({
   })
   const getSpy = jest.spyOn(DeckStore, 'get').mockResolvedValue([deck])
   const deckResolverSpy = jest.spyOn(DeckResolver, 'fromArray').mockResolvedValue([])
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   DecksQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

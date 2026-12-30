@@ -6,7 +6,7 @@ import UpgradeStore, { LockDbObject, UpgradeDbObject } from '../../src/database/
 describe('upgrade-store', () => {
   describe('addLock', () => {
     it('calls to create method with hard-coded lock _id', async () => {
-      const traceSpy = jest.fn().mockImplementation()
+      const traceSpy = jest.fn()
       UpgradeStore['logger'] = {
         trace: traceSpy,
         isTraceEnabled: jest.fn().mockReturnValue(true),
@@ -28,7 +28,7 @@ describe('upgrade-store', () => {
   })
   describe('updateLock', () => {
     it('calls to update method with hard-coded lock _id', async () => {
-      const traceSpy = jest.fn().mockImplementation()
+      const traceSpy = jest.fn()
       UpgradeStore['logger'] = {
         trace: traceSpy,
         isTraceEnabled: jest.fn().mockReturnValue(true),
@@ -89,7 +89,7 @@ describe('upgrade-store', () => {
   })
   describe('deleteLock', () => {
     it('calls to delete method', async () => {
-      const traceSpy = jest.fn().mockImplementation()
+      const traceSpy = jest.fn()
       UpgradeStore['logger'] = {
         trace: traceSpy,
         isTraceEnabled: jest.fn().mockReturnValue(true),
@@ -262,7 +262,7 @@ async function testGetLock({
   traceCalls?: string[][]
   error?: string
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   UpgradeStore['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -301,7 +301,7 @@ async function testGetCurrentVersion({
   traceCalls?: string[][]
   error?: string
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   UpgradeStore['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -346,7 +346,7 @@ async function testAddAttempt({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   UpgradeStore['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -384,7 +384,7 @@ async function testAddUpgrade({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   UpgradeStore['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

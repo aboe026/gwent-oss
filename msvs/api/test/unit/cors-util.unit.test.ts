@@ -59,7 +59,7 @@ function testTesolveCorsOrigin({
   expected: string
   debugCalls?: string[][]
 }) {
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   CorsUtil['logger'] = {
     trace: traceSpy,
   } as any

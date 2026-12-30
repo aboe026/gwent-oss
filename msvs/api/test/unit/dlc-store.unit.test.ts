@@ -134,8 +134,8 @@ async function testAdd({ traceEnabled }: { traceEnabled?: boolean }) {
   }
   const createSpy = jest.spyOn(DlcStore as any, 'create').mockResolvedValue(expected)
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   DlcStore['logger'] = {
     debug: debugSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
@@ -179,8 +179,8 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(DlcStore as any, 'readMany').mockResolvedValue([])
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   DlcStore['logger'] = {
     isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
     debug: debugSpy,

@@ -39,7 +39,7 @@ const sharedConfig: Config = {
     '.*\\.test\\.tsx?$': [
       'ts-jest',
       {
-        tsconfig: path.join(process.env.PROJECT_CWD || '.', 'tsconfig.test.json'),
+        tsconfig: '<rootDir>/tsconfig.test.json',
       },
     ],
   },

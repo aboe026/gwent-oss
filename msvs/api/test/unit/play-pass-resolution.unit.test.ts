@@ -41,12 +41,12 @@ async function testPlayPassResolution({ roundOver, traceEnabled }: { roundOver: 
   const resolvedGameDeck1 = TestUtil.getGameDeckFromDbGameDeck(game.players[0].deck)
   const resolvedGameDeck2 = TestUtil.getGameDeckFromDbGameDeck(game.players[1].deck)
   const gameResolverFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
   const gameDeckResolverFromObjectSpy = jest
     .spyOn(GameDeckResolver, 'fromObject')
     .mockResolvedValueOnce(resolvedGameDeck1)
     .mockResolvedValueOnce(resolvedGameDeck2)
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   PlayPassResolution['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

@@ -75,9 +75,9 @@ async function testUsernameAvailable({
   expected: boolean | Error
   warnCalls?: string[][]
 }) {
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const getUserByNameSpy = jest.spyOn(UserStore, 'getByName').mockResolvedValue(getUserByNameResponse)
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   UsernameAvailableQuery['logger'] = {
     warn: warnSpy,
   } as any

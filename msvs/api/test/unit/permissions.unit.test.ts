@@ -238,7 +238,7 @@ function testIsAuthenticated({
   expected: UserDbObject | PresentableError
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
   Permissions['logger'] = {
     warn: warnSpy,
   } as any
@@ -287,8 +287,8 @@ async function testIsGamePlayer({
   } else {
     gameByIdSpy.mockResolvedValue(gameByIdResponse)
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
+  const errorSpy = jest.fn()
   Permissions['logger'] = {
     warn: warnSpy,
     error: errorSpy,
@@ -345,8 +345,8 @@ async function testIsDeckOwner({
   } else {
     deckByIdSpy.mockResolvedValue(deckByIdResponse)
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
+  const warnSpy = jest.fn()
+  const errorSpy = jest.fn()
   Permissions['logger'] = {
     warn: warnSpy,
     error: errorSpy,

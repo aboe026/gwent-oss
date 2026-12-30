@@ -72,7 +72,7 @@ async function testFactions({
   })
   const getSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue([faction])
   const factionResolverSpy = jest.spyOn(FactionResolver, 'fromArray').mockResolvedValue([resolvedFaction])
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   FactionsQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

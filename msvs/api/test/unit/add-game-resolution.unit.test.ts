@@ -34,8 +34,8 @@ async function testAddGameResolution({ traceEnabled }: { traceEnabled?: boolean 
   })
   const gameResolverFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
   const userFromIdSpy = jest.spyOn(UserResolver, 'fromId').mockResolvedValue(creator)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const traceSpy = jest.fn()
   AddGameResolution['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

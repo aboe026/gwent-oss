@@ -154,9 +154,9 @@ async function testGameDeck({
     }
   }
   const fromObjectSpy = jest.spyOn(GameDeckResolver, 'fromObject').mockResolvedValue(expected as any as GameDeck)
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   GameDeckQuery['logger'] = {
     error: errorSpy,
     warn: warnSpy,

@@ -245,7 +245,7 @@ async function testResolveFromObject({
   if (deckResponse) {
     deckSpy.mockResolvedValue(deckResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   GameDeckResolver['logger'] = {
     error: errorSpy,
   } as any

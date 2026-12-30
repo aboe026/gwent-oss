@@ -337,9 +337,9 @@ async function testAddUser({
       password: hashedPassword,
     })
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const debugSpy = jest.fn()
   UserStore['logger'] = {
     debug: debugSpy,
     warn: warnSpy,
@@ -395,7 +395,7 @@ async function testGetById({
   readOneResponse: UserDbObject | null
   error?: string
 }) {
-  const debugSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
   UserStore['logger'] = {
     debug: debugSpy,
   } as any
@@ -431,8 +431,8 @@ async function testGetByIds({
   debugEnabled?: boolean
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   UserStore['logger'] = {
     isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
     debug: debugSpy,
@@ -483,8 +483,8 @@ async function testGetByName({
     name,
   }
   const readOneSpy = jest.spyOn(UserStore as any, 'readOne').mockResolvedValue(readOneResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   UserStore['logger'] = {
     debug: debugSpy,
     trace: traceSpy,
@@ -528,8 +528,8 @@ async function testGetByNames({
     },
   }
   const readSpy = jest.spyOn(UserStore as any, 'readMany').mockResolvedValue(readResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   UserStore['logger'] = {
     isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
     debug: debugSpy,
@@ -590,10 +590,10 @@ async function testValidate({
   if (match !== undefined) {
     matchSpy.mockResolvedValue(match)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   UserStore['logger'] = {
     error: errorSpy,
     warn: warnSpy,

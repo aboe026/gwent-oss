@@ -277,9 +277,9 @@ function testRedrawUnit({
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   RedrawUnit['logger'] = {
     error: errorSpy,
     warn: warnSpy,

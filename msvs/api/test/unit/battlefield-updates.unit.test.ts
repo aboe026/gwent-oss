@@ -5243,7 +5243,7 @@ function testAddNewUnitToBattlefield({
   expected: GameDbObject | Error
   errorCalls?: string[][]
 }) {
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   BattlefieldUpdates['logger'] = {
     error: errorSpy,
   } as any

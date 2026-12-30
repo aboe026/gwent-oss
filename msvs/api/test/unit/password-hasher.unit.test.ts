@@ -1,8 +1,9 @@
 import { BinaryLike } from 'crypto'
 import { jest } from '@jest/globals'
+import { scrypt } from 'crypto'
 
 const randomBytesSpy = jest.fn()
-const scryptSpy = jest.fn()
+const scryptSpy = jest.fn<typeof scrypt>()
 const timingSafeEqualSpy = jest.fn()
 jest.unstable_mockModule('crypto', () => ({
   randomBytes: randomBytesSpy,

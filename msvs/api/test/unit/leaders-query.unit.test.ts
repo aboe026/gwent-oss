@@ -124,7 +124,7 @@ async function testLeaders({
   const factionGetSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse || [])
   const leaderGetSpy = jest.spyOn(LeaderStore, 'get').mockResolvedValue([leader])
   const leaderResolverSpy = jest.spyOn(LeaderResolver, 'fromArray').mockResolvedValue([resolvedLeader])
-  const traceSpy = jest.fn().mockImplementation()
+  const traceSpy = jest.fn()
   LeadersQuery['logger'] = {
     trace: traceSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

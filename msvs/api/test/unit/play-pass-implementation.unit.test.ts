@@ -1,7 +1,9 @@
 import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js'
+import CalculateGameEffectiveStrengths, {
+  StrengthImpacts,
+} from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js'
 import DiscardRoundUnits from '../../src/graphql/resolvers/mutations/play-pass/discard-round-units.js'
 import EffectAvenger from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js'
 import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability.js'
@@ -14,6 +16,8 @@ import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
 import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over.js'
 import IsRoundOver from '../../src/graphql/resolvers/mutations/play-pass/is-round-over.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
+import getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'
 import SetGameVictors from '../../src/graphql/resolvers/mutations/play-pass/set-game-victors.js'
 import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
 import SetRoundResults from '../../src/graphql/resolvers/mutations/play-pass/set-round-results.js'
@@ -33,11 +37,11 @@ const setGameScoresSpy = jest.fn()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/set-game-scores.js', () => ({
   default: setGameScoresSpy,
 }))
-const getUnitEffectsSpy = jest.fn()
+const getUnitEffectsSpy = jest.fn<typeof getUnitEffects>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-unit-effects.js', () => ({
   default: getUnitEffectsSpy,
 }))
-const getRoundUnitsSpy = jest.fn()
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
 jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
   default: getRoundUnitsSpy,
 }))
@@ -200,16 +204,16 @@ async function testPlayPassImplementation({
       }
   const passingDate = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => passingDate)
-  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
+  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const isRoundOverSpy = jest.spyOn(IsRoundOver, 'isRoundOver').mockReturnValue(roundOver)
-  const setRoundResultsSpy = jest.spyOn(SetRoundResults, 'setRoundResults').mockImplementation()
+  const setRoundResultsSpy = jest.spyOn(SetRoundResults, 'setRoundResults').mockReturnValue()
   const nilfgaardianEmpireAbilitySpy = jest
     .spyOn(FactionNilfgaardianEmpireAbility, 'attemptAbility')
     .mockResolvedValue()
-  const discardRoundUnitsSpy = jest.spyOn(DiscardRoundUnits, 'discardRoundUnits').mockImplementation()
+  const discardRoundUnitsSpy = jest.spyOn(DiscardRoundUnits, 'discardRoundUnits').mockReturnValue()
   const isGameOverSpy = jest.spyOn(IsGameOver, 'isGameOver').mockReturnValue(gameOver)
-  const setGameVictorsSpy = jest.spyOn(SetGameVictors, 'setGameVictors').mockImplementation()
-  const setTurnForNextRoundSpy = jest.spyOn(SetTurnForNextRound, 'setTurnForNextRound').mockImplementation()
+  const setGameVictorsSpy = jest.spyOn(SetGameVictors, 'setGameVictors').mockReturnValue()
+  const setTurnForNextRoundSpy = jest.spyOn(SetTurnForNextRound, 'setTurnForNextRound').mockReturnValue()
   const monstersAbilitySpy = jest.spyOn(FactionMonstersAbility, 'attemptAbility')
   if (monstersAbilityResponse) {
     monstersAbilitySpy.mockResolvedValue(monstersAbilityResponse)
@@ -225,13 +229,13 @@ async function testPlayPassImplementation({
   }
   const calculateEffectiveStrengthsSpy = jest
     .spyOn(CalculateGameEffectiveStrengths, 'calculateEffectiveStrengths')
-    .mockImplementation()
+    .mockReturnValue(undefined as unknown as StrengthImpacts)
   getUnitEffectsSpy.mockResolvedValue(unitEffects)
   const setNextTurnForCurrentRoundSpy = jest
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
-    .mockImplementation()
+    .mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   PlayPassImplementation['logger'] = {
     error: errorSpy,
   } as any
@@ -481,7 +485,7 @@ async function testSummonAvengers({ avengers, expected }: { avengers?: ImpactsBy
       unhanded: {},
     })
   }
-  const newUnitIndirectSpy = jest.spyOn(UpdateHistory, 'newUnitIndirect').mockImplementation()
+  const newUnitIndirectSpy = jest.spyOn(UpdateHistory, 'newUnitIndirect').mockReturnValue()
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
 

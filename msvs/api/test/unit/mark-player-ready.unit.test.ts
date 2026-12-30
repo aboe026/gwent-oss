@@ -228,10 +228,10 @@ function testMarkPlayerReady({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   MarkPlayerReady['logger'] = {
     error: errorSpy,
     warn: warnSpy,

@@ -63,9 +63,9 @@ async function testAddUserImplementation({
   } else {
     userStoreAddSpy.mockResolvedValue(user)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const warnSpy = jest.fn()
+  const traceSpy = jest.fn()
   AddUserImplementation['logger'] = {
     error: errorSpy,
     warn: warnSpy,

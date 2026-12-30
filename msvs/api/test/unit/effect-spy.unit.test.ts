@@ -1279,8 +1279,8 @@ function testSpyBattlefield({
       getRandomNumberSpy.mockReturnValueOnce(getRandomNumberResponse)
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const debugSpy = jest.fn()
   EffectSpy['logger'] = {
     error: errorSpy,
     debug: debugSpy,

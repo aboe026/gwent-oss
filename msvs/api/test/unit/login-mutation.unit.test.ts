@@ -69,7 +69,9 @@ async function testLoginMutation({
       throw implementationError
     })
   } else {
-    implementationSpy.mockImplementation()
+    implementationSpy.mockReturnValue({
+      session: {},
+    })
   }
   const resolutionSpy = jest.spyOn(LoginResolution, 'loginResolution')
   if (resolutionError) {

@@ -2,7 +2,9 @@ import fs from 'fs/promises'
 import { jest } from '@jest/globals'
 import path from 'path'
 
-const fileExistsSpy = jest.fn()
+import type fileExists from '../src/file-exists.js'
+
+const fileExistsSpy = jest.fn<typeof fileExists>()
 jest.unstable_mockModule('../src/file-exists.js', () => ({
   default: fileExistsSpy,
 }))

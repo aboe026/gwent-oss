@@ -738,7 +738,7 @@ async function testDeployMedicOrReviveUnit({
   if (unitGetResponse) {
     unitGetSpy.mockResolvedValue(unitGetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   EffectMedic['logger'] = {
     error: errorSpy,
   } as any
@@ -811,7 +811,7 @@ async function testUpdateLastMoveImpactWithUnit({
   errorCalls?: string[][]
 }) {
   const getFieldUnitSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValue(getFieldUnitResponse || undefined)
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   EffectMedic['logger'] = {
     error: errorSpy,
   } as any

@@ -666,7 +666,7 @@ function testVerifyMongoIds({
   warnCalls?: string[][]
 }) {
   const logger = log4js.getLogger('test')
-  const warnSpy = jest.spyOn(logger, 'warn').mockImplementation()
+  const warnSpy = jest.spyOn(logger, 'warn')
   const resolverUtil = new ResolverUtil({
     logger,
     logPrefix,
@@ -705,7 +705,7 @@ function testLogRequestInfo({
   const info: GraphQLResolveInfo = {} as GraphQLResolveInfo
   const logPrefix = 'prefix'
   const logger = log4js.getLogger('test')
-  const traceSpy = jest.spyOn(logger, 'trace').mockImplementation()
+  const traceSpy = jest.spyOn(logger, 'trace')
   jest.spyOn(logger, 'isTraceEnabled').mockReturnValue(traceEnabled)
   const resolverUtil = new ResolverUtil({
     logger,
@@ -752,7 +752,7 @@ function testValidateGame({
   warnCalls?: string[][]
 }) {
   const logger = log4js.getLogger('test')
-  const warnSpy = jest.spyOn(logger, 'warn').mockImplementation()
+  const warnSpy = jest.spyOn(logger, 'warn')
   const resolverUtil = new ResolverUtil({
     logger,
     logPrefix,

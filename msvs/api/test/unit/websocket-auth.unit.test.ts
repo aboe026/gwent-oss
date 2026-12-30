@@ -220,7 +220,7 @@ async function testAuthenticate({
   if (signedCookieResponse !== undefined) {
     signedCookieSpy.mockReturnValue(signedCookieResponse)
   }
-  const mongoStoreGetSpy = jest.fn().mockImplementation((sessionId, callback) => {
+  const mongoStoreGetSpy = jest.fn<MongoStore['get']>().mockImplementation((sessionId, callback) => {
     if (session instanceof Error) {
       callback(session, undefined)
     } else {
@@ -230,8 +230,8 @@ async function testAuthenticate({
   const mongoStore = {
     get: mongoStoreGetSpy,
   } as unknown as MongoStore
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
+  const traceSpy = jest.fn()
   WebSocketAuth['logger'] = {
     error: errorSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),

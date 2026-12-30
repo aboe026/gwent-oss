@@ -614,7 +614,7 @@ async function testResolveFromObject({
     users: users || resolvedUsers,
   })
   const playerRoundsFromArraySpy = jest.spyOn(PlayerRoundResolver, 'fromArray').mockResolvedValue([])
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   GamePlayerResolver['logger'] = {
     error: errorSpy,
   } as any

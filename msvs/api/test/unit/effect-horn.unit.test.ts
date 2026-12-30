@@ -414,8 +414,8 @@ function testApplyHorn({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectHorn['logger'] = {
     debug: debugSpy,
     trace: traceSpy,

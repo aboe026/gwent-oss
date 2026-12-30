@@ -1,8 +1,10 @@
+import type { ApolloServer } from '@apollo/server'
 import { Disposable } from 'graphql-ws'
 import { GraphQLFormattedError } from 'graphql'
 import { jest } from '@jest/globals'
 
 import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import { AppInfo } from '@gwent-oss/node-utils'
 import BasicAuth from '../../src/auth/basic-auth.js'
 import CorsUtil from '../../src/util/cors-util.js'
 import DbConnector from '../../src/database/db-connector.js'
@@ -40,7 +42,7 @@ const mockSchema = 'mock-schema'
 jest.unstable_mockModule('../../src/graphql/executable-schema.js', () => ({
   default: mockSchema,
 }))
-const apolloServerStartSpy = jest.fn().mockResolvedValue(undefined)
+const apolloServerStartSpy = jest.fn<ApolloServer<object>['start']>().mockResolvedValue(undefined)
 const ApolloServerMock = jest.fn()
 ApolloServerMock.prototype.start = apolloServerStartSpy
 jest.unstable_mockModule('@apollo/server', () => ({
@@ -61,7 +63,7 @@ const createServerSpy = jest.fn()
 jest.unstable_mockModule('http', () => ({
   createServer: createServerSpy,
 }))
-const getBuildNumberSpy = jest.fn()
+const getBuildNumberSpy = jest.fn<(typeof AppInfo)['getBuildNumber']>()
 jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
   AppInfo: {
     getBuildNumber: getBuildNumberSpy,

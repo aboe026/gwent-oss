@@ -1,3 +1,4 @@
+import type { Collection, FindCursor } from 'mongodb'
 import { jest } from '@jest/globals'
 import { MongoError, ObjectId, ReturnDocument } from 'mongodb'
 
@@ -28,8 +29,9 @@ describe('store', () => {
         name: 'unit-test',
       }
       const id = new ObjectId()
-      const insertOneSpy = jest.fn().mockResolvedValue({
+      const insertOneSpy = jest.fn<Collection['insertOne']>().mockResolvedValue({
         insertedId: id,
+        acknowledged: true,
       })
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         insertOne: insertOneSpy,
@@ -45,7 +47,7 @@ describe('store', () => {
   })
   describe('readOne', () => {
     it('calls to findOne with filter and options', async () => {
-      const findOneSpy = jest.fn().mockResolvedValue({})
+      const findOneSpy = jest.fn<Collection['findOne']>().mockResolvedValue({})
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOne: findOneSpy,
       })
@@ -67,7 +69,7 @@ describe('store', () => {
       expect(findOneSpy.mock.calls).toEqual([[filter, options]])
     })
     it('uses empty filter if none specified', async () => {
-      const findOneSpy = jest.fn().mockResolvedValue({})
+      const findOneSpy = jest.fn<Collection['findOne']>().mockResolvedValue({})
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOne: findOneSpy,
       })
@@ -78,7 +80,7 @@ describe('store', () => {
   })
   describe('readMany', () => {
     it('calls toArray after find with filter and options', async () => {
-      const toArraySpy = jest.fn().mockImplementation()
+      const toArraySpy = jest.fn<FindCursor['toArray']>().mockResolvedValue([])
       const findSpy = jest.fn().mockReturnValue({
         toArray: toArraySpy,
       })
@@ -99,13 +101,13 @@ describe('store', () => {
           filter,
           options,
         })
-      ).resolves.toEqual(undefined)
+      ).resolves.toEqual([])
 
       expect(findSpy.mock.calls).toEqual([[filter, options]])
       expect(toArraySpy.mock.calls).toEqual([[]])
     })
     it('uses empty filter if none specified', async () => {
-      const toArraySpy = jest.fn().mockImplementation()
+      const toArraySpy = jest.fn<FindCursor['toArray']>().mockResolvedValue([])
       const findSpy = jest.fn().mockReturnValue({
         toArray: toArraySpy,
       })
@@ -122,7 +124,7 @@ describe('store', () => {
         Store['readMany']({
           options,
         })
-      ).resolves.toEqual(undefined)
+      ).resolves.toEqual([])
 
       expect(findSpy.mock.calls).toEqual([[{}, options]])
       expect(toArraySpy.mock.calls).toEqual([[]])
@@ -134,8 +136,11 @@ describe('store', () => {
         _id: new ObjectId(),
         name: 'unit-test',
       }
-      const value = 'toast'
-      const findOneAndUpdateSpy = jest.fn().mockResolvedValue(value)
+      const value = {
+        _id: doc._id,
+        name: 'updated',
+      }
+      const findOneAndUpdateSpy = jest.fn<Collection['findOneAndUpdate']>().mockResolvedValue(value)
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOneAndUpdate: findOneAndUpdateSpy,
       })
@@ -166,8 +171,11 @@ describe('store', () => {
         _id: new ObjectId(),
         name: 'unit-test',
       }
-      const value = 'toast'
-      const findOneAndUpdateSpy = jest.fn().mockResolvedValue(value)
+      const value = {
+        _id: doc._id,
+        name: 'updated',
+      }
+      const findOneAndUpdateSpy = jest.fn<Collection['findOneAndUpdate']>().mockResolvedValue(value)
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOneAndUpdate: findOneAndUpdateSpy,
       })
@@ -201,7 +209,7 @@ describe('store', () => {
         _id: new ObjectId(),
         name: 'unit-test',
       }
-      const findOneAndUpdateSpy = jest.fn().mockResolvedValue(null)
+      const findOneAndUpdateSpy = jest.fn<Collection['findOneAndUpdate']>().mockResolvedValue(null)
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOneAndUpdate: findOneAndUpdateSpy,
       })
@@ -231,8 +239,11 @@ describe('store', () => {
   describe('delete', () => {
     it('calls out to findOneAndDelete with _id', async () => {
       const _id = new ObjectId()
-      const value = 'toast'
-      const findOneAndDeleteSpy = jest.fn().mockResolvedValue(value)
+      const value = {
+        _id: _id,
+        deleted: 'deleted',
+      }
+      const findOneAndDeleteSpy = jest.fn<Collection['findOneAndDelete']>().mockResolvedValue(value)
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOneAndDelete: findOneAndDeleteSpy,
       })
@@ -249,7 +260,7 @@ describe('store', () => {
     })
     it('throws error if doc with _id does not exist', async () => {
       const _id = new ObjectId()
-      const findOneAndDeleteSpy = jest.fn().mockResolvedValue(null)
+      const findOneAndDeleteSpy = jest.fn<Collection['findOneAndDelete']>().mockResolvedValue(null)
       jest.spyOn(Store as any, 'getCollection').mockResolvedValue({
         findOneAndDelete: findOneAndDeleteSpy,
       })

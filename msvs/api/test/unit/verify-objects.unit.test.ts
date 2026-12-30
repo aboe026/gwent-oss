@@ -188,7 +188,7 @@ function testVerifiyObjects({
 }) {
   const getMissingKeysSpy = jest.spyOn(Verifier as any, 'getMissingKeys').mockReturnValue(getMissingKeysResponse)
   const getExtraKeysSpy = jest.spyOn(Verifier as any, 'getExtraKeys').mockReturnValue(getExtraKeysResponse)
-  const errorSpy = jest.fn().mockImplementation()
+  const errorSpy = jest.fn()
   const logger = {
     error: errorSpy,
   } as any

@@ -216,7 +216,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[1]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[0],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[0]),
                 },
               }),
             ],
@@ -292,7 +292,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[1]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[0],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[0]),
                 },
               }),
             ],
@@ -320,7 +320,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[4]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[3],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[3]),
                 },
               }),
             ],

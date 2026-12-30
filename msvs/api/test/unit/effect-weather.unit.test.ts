@@ -978,7 +978,7 @@ function testWeatherBattlefield({
   expected: ImpactsByUnitId
   debugCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
   EffectWeather['logger'] = {
     debug: debugSpy,
   } as any
@@ -1025,8 +1025,8 @@ function testWeatherScores({
   debugCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
+  const debugSpy = jest.fn()
+  const traceSpy = jest.fn()
   EffectWeather['logger'] = {
     debug: debugSpy,
     isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
