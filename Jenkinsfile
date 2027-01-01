@@ -174,11 +174,11 @@ node {
                                             sh 'yarn install --immutable'
                                         }
                                     }
-                                    stage('Lint') {
-                                        sh 'yarn lint'
-                                    }
                                     stage('Build') {
                                         sh 'yarn build'
+                                    }
+                                    stage('Lint') {
+                                        sh 'yarn lint'
                                     }
                                     stage('Unit Test') {
                                         try {
