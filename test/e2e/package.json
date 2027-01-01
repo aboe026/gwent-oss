@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/test-e2e",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "E2E browser testing for gwent-oss website",
   "scripts": {

@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/client-env",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "Client-side runtime dynamic environment variables",
   "main": "build/src/env.js",

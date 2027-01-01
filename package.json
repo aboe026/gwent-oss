@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/core",
-  "type": "module",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "An open-source recreation of the card game Gwent from The Witcher 3: Wild Hunt for online multiplayer.",
+  "author": "Adam Boe",
+  "type": "module",
   "scripts": {
     "build": "yarn workspaces foreach --worktree --parallel --interlaced --topological-dev run build",
     "build-images": "yarn workspaces foreach --worktree --parallel --interlaced run build-image",

@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/msv-ui",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "React frontend to play gwent-oss.",
   "main": "src/index.ts",

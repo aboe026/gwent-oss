@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.0 - 2027-01-01
+
+### Added
+
+- Migrate from CJS to ESM ([#73](https://github.com/aboe026/gwent-oss/pull/73)) (Adam Boe)
+
 ## 0.31.0 - 2026-12-18
 
 ### Added

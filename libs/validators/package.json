@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/validators",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "Validator functions",
   "main": "build/src/index.js",

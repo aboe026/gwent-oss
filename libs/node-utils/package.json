@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/node-utils",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "Utility functions for Node.js.",
   "main": "build/src/index.js",

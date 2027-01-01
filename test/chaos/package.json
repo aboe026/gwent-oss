@@ -1,7 +1,7 @@
 {
   "name": "@gwent-oss/test-chaos",
   "type": "module",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "author": "Adam Boe",
   "description": "Non deterministic testing",
   "scripts": {
