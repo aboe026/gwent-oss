@@ -12,10 +12,6 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
-- convert eslint.config.cjs to ESM?
-
-- functional tests for env lib
-- do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?
 - fix occurrences for some cards to be correct
 - update text on abilities to be clearer
 - Medic sometimes does not show all cards that can be revived?
@@ -127,6 +123,8 @@ Existing problems in the codebase that need to be fixed.
 - move all config files (prettier, eslint, docker, jest) to `.config` directory
 - look into why cookie doesn't persist with first "yarn start" but does with "yarn watch" (or "yarn start" after "yarn watch")
 - dynamically set scenario name for e2e tests based on their fixture name, have it set on context
+- functional tests for env lib
+- do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?
 - run index analyzer during func tests?
 - change artStyle to 0 based indexing?
 - change game.round to 0 based indexing? especially since no longer rely on value of "0" to be before game starts (relying strickly on game status for that)
