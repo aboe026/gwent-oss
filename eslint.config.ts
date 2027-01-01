@@ -1,5 +1,5 @@
-import eslint from '@eslint/js'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import eslint from '@eslint/js'
 import jsdoc from 'eslint-plugin-jsdoc'
 import node from 'eslint-plugin-n'
 import tseslint from 'typescript-eslint'

@@ -8,7 +8,6 @@ import {
   UnitFragmentDoc,
   WeatherUnitFragment,
 } from '@gwent-oss/graphql-schema/apollo-typings'
-
 import getCombatImage from '../../src/util/get-combat-image.js'
 
 describe('getCombatImage', () => {

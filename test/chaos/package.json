@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/test-chaos",
-  "type": "module",
   "version": "0.32.0",
-  "author": "Adam Boe",
   "description": "Non deterministic testing",
+  "author": "Adam Boe",
+  "type": "module",
   "scripts": {
     "build": "yarn g:tsc --build",
     "build-all": "yarn g:recurse @gwent-oss/test-chaos run build",

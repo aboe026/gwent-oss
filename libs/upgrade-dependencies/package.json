@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/upgrade-dependencies",
-  "type": "module",
   "version": "0.32.0",
+  "description": "Upgrade Yarn dependencies for the entire workspace",
   "author": "Adam Boe",
-  "description": "Upgrade Yarn dependencies for the entire workspace.",
+  "type": "module",
   "main": "build/src/upgrade-dependencies.js",
   "types": "build/src/upgrade-dependencies.d.ts",
   "scripts": {

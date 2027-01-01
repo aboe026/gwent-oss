@@ -1,3 +1,4 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
@@ -15,7 +16,6 @@ import {
 import EffectStore from '../../../../database/stores/effect-store.js'
 import GetFieldUnits from '../../util/get-field-units.js'
 import getRoundUnits from '../util/get-round-units.js'
-import { GraphQLResolveInfo } from 'graphql'
 import Permissions from '../../../permissions.js'
 import PresentableError from '../../../../util/presentable-error.js'
 import ResolverUtil from '../../resolver-util.js'

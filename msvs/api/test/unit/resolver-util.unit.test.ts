@@ -1,3 +1,4 @@
+import { GraphQLResolveInfo } from 'graphql'
 import { jest } from '@jest/globals'
 import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
@@ -12,7 +13,6 @@ import {
   MoveReasonType,
   WeatherUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import { MoveType } from '@gwent-oss/graphql-schema'
 import PresentableError from '../../src/util/presentable-error.js'
 import { REDACTED } from '@gwent-oss/constants'

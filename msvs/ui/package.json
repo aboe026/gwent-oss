@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/msv-ui",
-  "type": "module",
   "version": "0.32.0",
+  "description": "Serves frontend client bundle and images to play gwent-oss",
   "author": "Adam Boe",
-  "description": "React frontend to play gwent-oss.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn g:npm-run-all --parallel build-tsc build-client",

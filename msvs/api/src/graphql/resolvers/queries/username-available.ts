@@ -1,7 +1,7 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import { GraphQLResolveInfo } from 'graphql'
 import PresentableError from '../../../util/presentable-error.js'
 import { QueryUsernameAvailableArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import ResolverUtil from '../resolver-util.js'

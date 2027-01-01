@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/node-utils",
-  "type": "module",
   "version": "0.32.0",
+  "description": "Utility functions for non-browser Node.js",
   "author": "Adam Boe",
-  "description": "Utility functions for Node.js.",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {

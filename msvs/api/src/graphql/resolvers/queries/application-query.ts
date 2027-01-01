@@ -1,10 +1,10 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 
 import { AppInfo } from '@gwent-oss/node-utils'
 import { Application } from '@gwent-oss/graphql-schema/resolver-typings'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import env from '../../../env.js'
-import { GraphQLResolveInfo } from 'graphql'
 import ResolverUtil from '../resolver-util.js'
 import pkgJson from '../../../../package.json' with { type: 'json' }
 

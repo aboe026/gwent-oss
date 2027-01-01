@@ -1,3 +1,4 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
@@ -6,7 +7,6 @@ import { DeckUnit, FactionDbObject, LeaderDbObject } from '@gwent-oss/graphql-sc
 import DeckUnitResolver from '../../types/deck-unit-resolver.js'
 import { FactionKey, MutationAddDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import FactionStore from '../../../../database/stores/faction-store.js'
-import { GraphQLResolveInfo } from 'graphql'
 import LeaderStore from '../../../../database/stores/leader-store.js'
 import Permissions from '../../../permissions.js'
 import PresentableError from '../../../../util/presentable-error.js'

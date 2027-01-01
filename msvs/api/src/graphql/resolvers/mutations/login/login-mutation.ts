@@ -1,5 +1,6 @@
-import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
+
+import { Context } from '@gwent-oss/graphql-schema/context'
 import LoginImplementation from './login-implementation.js'
 import LoginResolution from './login-resolution.js'
 import LoginValidation from './login-validation.js'

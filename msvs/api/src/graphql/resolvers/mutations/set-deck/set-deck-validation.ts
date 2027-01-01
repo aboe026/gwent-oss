@@ -1,9 +1,9 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import Permissions from '../../../permissions.js'
 import PresentableError from '../../../../util/presentable-error.js'

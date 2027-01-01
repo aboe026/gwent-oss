@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/test-e2e",
-  "type": "module",
   "version": "0.32.0",
-  "author": "Adam Boe",
   "description": "E2E browser testing for gwent-oss website",
+  "author": "Adam Boe",
+  "type": "module",
   "scripts": {
     "build": "yarn g:npm-run-all --sequential build-tsc remove-context-overrides",
     "build-all": "yarn g:recurse @gwent-oss/test-e2e run build",

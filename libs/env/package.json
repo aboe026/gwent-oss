@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/env",
-  "type": "module",
   "version": "0.32.0",
+  "description": "Parse and enforce process.env standards",
   "author": "Adam Boe",
-  "description": "Parse process.env",
+  "type": "module",
   "main": "build/src/env.js",
   "types": "build/src/env.d.ts",
   "scripts": {

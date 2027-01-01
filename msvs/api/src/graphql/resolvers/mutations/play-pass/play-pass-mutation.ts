@@ -1,6 +1,7 @@
+import { GraphQLResolveInfo } from 'graphql'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Game, MutationPlayPassArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import PlayPassImplementation from './play-pass-implementation.js'
 import PlayPassResolution from './play-pass-resolution.js'
 import PlayPassValidation from './play-pass-validation.js'

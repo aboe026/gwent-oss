@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/test-utils",
-  "type": "module",
   "version": "0.32.0",
-  "author": "Adam Boe",
   "description": "Utility functions for tests",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {

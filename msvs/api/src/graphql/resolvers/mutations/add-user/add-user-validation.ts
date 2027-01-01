@@ -1,6 +1,6 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 
-import { GraphQLResolveInfo } from 'graphql'
 import { MutationAddUserArgs } from '@gwent-oss/graphql-schema/resolver-typings'
 import { PASSWORD_REQUIREMENTS, USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
 import PresentableError from '../../../../util/presentable-error.js'

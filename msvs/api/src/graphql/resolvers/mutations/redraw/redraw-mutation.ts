@@ -1,6 +1,7 @@
+import { GraphQLResolveInfo } from 'graphql'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckUnit, MutationRedrawArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import RedrawImplementation from './redraw-implementation.js'
 import RedrawResolution from './redraw-resolution.js'
 import RedrawValidation from './redraw-validation.js'

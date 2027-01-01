@@ -1,8 +1,8 @@
+import { GraphQLResolveInfo } from 'graphql'
 import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import { GraphQLResolveInfo } from 'graphql'
 import ResolverUtil from '../../resolver-util.js'
 
 /**

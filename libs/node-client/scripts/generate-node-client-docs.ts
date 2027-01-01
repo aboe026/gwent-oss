@@ -1,5 +1,5 @@
-import graphql from 'graphql'
 import fs from 'node:fs/promises'
+import graphql from 'graphql'
 import path from 'node:path'
 
 /**

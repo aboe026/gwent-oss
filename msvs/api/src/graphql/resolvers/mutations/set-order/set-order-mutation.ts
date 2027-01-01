@@ -1,6 +1,7 @@
+import { GraphQLResolveInfo } from 'graphql'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Game, MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import SetGameTurnOrder from '../util/set-game-turn-order.js'
 import SetOrderValidation from './set-order-validation.js'
 

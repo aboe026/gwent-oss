@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/db-profiler",
-  "type": "module",
   "version": "0.32.0",
-  "author": "Adam Boe",
   "description": "Database profiler to analyze operations",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {

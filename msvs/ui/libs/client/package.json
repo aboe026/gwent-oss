@@ -1,9 +1,9 @@
 {
   "name": "@gwent-oss/client",
-  "type": "module",
   "version": "0.32.0",
+  "description": "Client browser bundle for gwent-oss website",
   "author": "Adam Boe",
-  "description": "React bundle for gwent-oss website",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn g:npm-run-all --sequential build-node build-webpack",
