@@ -1,6 +1,8 @@
+import { jest } from '@jest/globals'
+
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import TestUtil from '../util/test-util'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-effect-with-key', () => {
   const logPrefix = 'log-prefix'
@@ -116,13 +118,9 @@ function testGetEffectWithKey({
   errorCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  GetEffectWithKey['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(GetEffectWithKey['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GetEffectWithKey['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GetEffectWithKey['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>

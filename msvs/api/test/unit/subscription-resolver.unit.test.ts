@@ -1,11 +1,10 @@
-import * as graphqlSubscriptions from 'graphql-subscriptions'
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
+import type { withFilter } from 'graphql-subscriptions'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Deck, Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import EventManager from '../../src/graphql/event-manager'
-import { PubSubEvents } from '@gwent-oss/constants'
-import SubscriptionResolver, {
+import {
   DeckAddedPayload,
   DeckSetPayload,
   GameAddedPayload,
@@ -17,14 +16,26 @@ import SubscriptionResolver, {
   UnitPlayedFromDeckPayload,
   UnitPlayedOnGamePayload,
   UnitRedrawnPayload,
-} from '../../src/graphql/resolvers/subscription-resolver'
-import TestUtil from '../util/test-util'
-import * as utils from '@gwent-oss/utils'
+} from '../../src/graphql/resolvers/subscription-resolver.js'
+import EventManager from '../../src/graphql/event-manager.js'
+import { PubSubEvents } from '@gwent-oss/constants'
+import TestUtil from '../util/test-util.js'
+
+const withFilterSpy = jest.fn<typeof withFilter>()
+jest.unstable_mockModule('graphql-subscriptions', () => ({
+  withFilter: withFilterSpy,
+}))
+const getNestedPropertySpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getNestedProperty: getNestedPropertySpy,
+}))
+
+const { default: SubscriptionResolver } = await import('../../src/graphql/resolvers/subscription-resolver.js')
 
 describe('subscription-resolver', () => {
   describe('getResolvers', () => {
     it('returns subscriptions with calls to withFilter', () => {
-      const withFilterSpy = jest.spyOn(graphqlSubscriptions, 'withFilter').mockReturnValue((() => {}) as any)
+      withFilterSpy.mockReturnValue(async function* () {})
       const asyncIteratorSpy = jest.spyOn(EventManager.pubsub, 'asyncIterableIterator').mockReturnValue('' as any)
       const filterDeckOwnerSpy = jest.spyOn(SubscriptionResolver as any, 'filterDeckOwner').mockResolvedValue('')
       const filterPlayerOnGameSpy = jest.spyOn(SubscriptionResolver as any, 'filterPlayerOnGame').mockResolvedValue('')
@@ -81,17 +92,25 @@ describe('subscription-resolver', () => {
         result.unitPlayedOnGame &&
         result.unitRedrawn
       ) {
-        expect((result.deckAdded as any).subscribe()).toEqual(undefined)
-        expect((result.deckSet as any).subscribe()).toEqual(undefined)
-        expect((result.gameAdded as any).subscribe()).toEqual(undefined)
-        expect((result.gameReady as any).subscribe()).toEqual(undefined)
-        expect((result.gameSet as any).subscribe()).toEqual(undefined)
-        expect((result.orderSet as any).subscribe()).toEqual(undefined)
-        expect((result.passPlayed as any).subscribe()).toEqual(undefined)
-        expect((result.roundEndedForDeck as any).subscribe()).toEqual(undefined)
-        expect((result.unitPlayedFromDeck as any).subscribe()).toEqual(undefined)
-        expect((result.unitPlayedOnGame as any).subscribe()).toEqual(undefined)
-        expect((result.unitRedrawn as any).subscribe()).toEqual(undefined)
+        const subscriptions = [
+          result.deckAdded,
+          result.deckSet,
+          result.gameAdded,
+          result.gameReady,
+          result.gameSet,
+          result.orderSet,
+          result.passPlayed,
+          result.roundEndedForDeck,
+          result.unitPlayedFromDeck,
+          result.unitPlayedOnGame,
+          result.unitRedrawn,
+        ]
+
+        for (const subscription of subscriptions) {
+          const iterator = (subscription as any).subscribe()
+
+          expect(iterator[Symbol.asyncIterator]()).toBe(iterator)
+        }
 
         expect(withFilterSpy.mock.calls).toEqual([
           [expect.any(Function), expect.any(Function)],
@@ -672,17 +691,12 @@ function testFilterDeckOwner({
     })
   }
 
-  const getNestedPropertySpy = jest.spyOn(utils, 'getNestedProperty').mockReturnValue(deck)
+  getNestedPropertySpy.mockReturnValue(deck)
 
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SubscriptionResolver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>
@@ -758,17 +772,12 @@ function testFilterPlayerOnGame({
     })
   }
 
-  const getNestedPropertySpy = jest.spyOn(utils, 'getNestedProperty').mockReturnValue(game)
+  getNestedPropertySpy.mockReturnValue(game)
 
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SubscriptionResolver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>
@@ -835,13 +844,9 @@ function testScopeToUser({
   errorCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

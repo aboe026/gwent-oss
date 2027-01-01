@@ -1,12 +1,12 @@
-import ApiClient, { AddDeckInput } from '../util/api-client'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import { E2eHelper } from '../util/e2e-helper'
-import E2eUtil from '../util/e2e-util'
+import ApiClient, { AddDeckInput } from '../util/api-client.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import { E2eHelper } from '../util/e2e-helper.js'
+import E2eUtil from '../util/e2e-util.js'
 import { FactionKey, Game, User } from '@gwent-oss/node-client'
-import GamePage from '../page-objects/game-page'
-import HomePage from '../page-objects/home-page'
-import LoginPage from '../page-objects/login-page'
-import { PlayerTurn } from '../components/game-player-info'
+import GamePage from '../page-objects/game-page.js'
+import HomePage from '../page-objects/home-page.js'
+import LoginPage from '../page-objects/login-page.js'
+import { PlayerTurn } from '../components/game-player-info.js'
 
 interface GameOrderingTestCtx extends E2eCtx {
   scenario: string

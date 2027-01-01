@@ -1,4 +1,4 @@
-import { ImpactsByUnitId } from '../../resolver-util'
+import { ImpactsByUnitId } from '../../resolver-util.js'
 
 /**
  * Merge multiple Impacts into a single one.

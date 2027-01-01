@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -9,14 +9,14 @@ import {
   PlayerCombatRowDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../resolver-util'
-import PresentableError from '../../../../util/presentable-error'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to modify the battlefield if a decoy unit is played.
  */
 export default class EffectDecoy {
-  private static logger = getLogger('EffectDecoy')
+  private static logger = log4js.getLogger('EffectDecoy')
 
   /**
    * Switch a unit on the battlefield with a Decoy unit.

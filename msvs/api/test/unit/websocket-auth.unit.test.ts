@@ -1,12 +1,22 @@
-import cookieParser from 'cookie-parser'
-import { IncomingMessage } from 'http'
+import { IncomingMessage } from 'node:http'
+import { jest } from '@jest/globals'
 import MongoStore from 'connect-mongo'
 
-import CorsUtil from '../../src/util/cors-util'
-import * as env from '../../src/env'
-import SessionUtil from '../../src/util/session-util'
-import TestUtil from '../util/test-util'
-import WebSocketAuth, { SessionDataWithUser } from '../../src/auth/websocket-auth'
+import CorsUtil from '../../src/util/cors-util.js'
+import { SessionDataWithUser } from '../../src/auth/websocket-auth.js'
+import SessionUtil from '../../src/util/session-util.js'
+import TestUtil from '../util/test-util.js'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const signedCookieSpy = jest.fn()
+jest.unstable_mockModule('cookie-parser', () => ({
+  signedCookie: signedCookieSpy,
+}))
+
+const { default: WebSocketAuth } = await import('../../src/auth/websocket-auth.js')
 
 describe('websocket-auth', () => {
   describe('authenticate', () => {
@@ -201,17 +211,16 @@ async function testAuthenticate({
   traceEnabled?: boolean
 }) {
   const corsOriginEnvVar = 'corsOriginEnvVar'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     CORS_ORIGIN: corsOriginEnvVar,
     SESSION_COOKIE_NAME: sessionCookieName,
-  } as any)
+  })
   const resolveCorsOriginSpy = jest.spyOn(CorsUtil, 'resolveCorsOrigin').mockReturnValue(corsOrigin)
   const getSessionSecretSpy = jest.spyOn(SessionUtil, 'getSessionSecret').mockResolvedValue('resolvedSessionSecret')
-  const signedCookieSpy = jest.spyOn(cookieParser, 'signedCookie')
   if (signedCookieResponse !== undefined) {
     signedCookieSpy.mockReturnValue(signedCookieResponse)
   }
-  const mongoStoreGetSpy = jest.fn().mockImplementation((sessionId, callback) => {
+  const mongoStoreGetSpy = jest.fn<MongoStore['get']>().mockImplementation((sessionId, callback) => {
     if (session instanceof Error) {
       callback(session, undefined)
     } else {
@@ -221,13 +230,9 @@ async function testAuthenticate({
   const mongoStore = {
     get: mongoStoreGetSpy,
   } as unknown as MongoStore
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  WebSocketAuth['logger'] = {
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(WebSocketAuth['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(WebSocketAuth['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(WebSocketAuth['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     WebSocketAuth.authenticate({

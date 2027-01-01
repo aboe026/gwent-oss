@@ -1,17 +1,17 @@
-import { getLogger } from 'log4js'
-
 import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
+
 import { MutationLoginArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../../../database/stores/user-store'
+import UserStore from '../../../../database/stores/user-store.js'
 
 /**
  * A class for validating the login GraphQL Mutation.
  */
 export default class LoginValidation {
-  private static logger = getLogger('LoginValidation')
+  private static logger = log4js.getLogger('LoginValidation')
 
   /**
    * Validates the inputs for logging in a user.

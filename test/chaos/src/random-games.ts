@@ -1,4 +1,4 @@
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 
 import createGwentOssClient, {
   Combat,
@@ -14,7 +14,7 @@ import createGwentOssClient, {
   User,
   WeatherUnit,
 } from '@gwent-oss/node-client'
-import env from './env'
+import env from './env.js'
 import { getRandomItem, getRandomNumber, RandomizeDeckUnits, randomizeOrder, toTitleCase } from '@gwent-oss/utils'
 import { MAX_REDRAWS } from '@gwent-oss/constants'
 

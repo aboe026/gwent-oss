@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
-import DbUtil from './util/db-util'
-import UpgradeStore from '../../src/database/stores/upgrade-store'
+import DbUtil from './util/db-util.js'
+import UpgradeStore from '../../src/database/stores/upgrade-store.js'
 
 describe('upgrade-store', () => {
   beforeEach(async () => {

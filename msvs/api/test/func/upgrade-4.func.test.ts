@@ -1,9 +1,9 @@
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import DeckStore from '../../src/database/stores/deck-store'
-import { verifyCollectionNames } from './util/expect-util'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import { verifyCollectionNames } from './util/expect-util.js'
 
 describe('upgrade-4', () => {
   const upgradeNumber = 4

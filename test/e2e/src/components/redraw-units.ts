@@ -1,6 +1,6 @@
 import { Selector, t } from 'testcafe'
 
-import { E2eHelper } from '../util/e2e-helper'
+import { E2eHelper } from '../util/e2e-helper.js'
 import { HTML_CLASSES, HTML_IDS, MAX_REDRAWS } from '@gwent-oss/constants'
 
 const container = Selector(`#${HTML_IDS.GameRedrawContainer}`)

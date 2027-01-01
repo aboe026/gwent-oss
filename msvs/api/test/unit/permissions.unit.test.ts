@@ -1,13 +1,14 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckStore from '../../src/database/stores/deck-store'
-import GameStore from '../../src/database/stores/game-store'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import GameStore from '../../src/database/stores/game-store.js'
 import { NOT_AUTHENTICATED_MESSAGE, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import PresentableError from '../../src/util/presentable-error'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import PresentableError from '../../src/util/presentable-error.js'
+import TestUtil from '../util/test-util.js'
 
 describe('permissions', () => {
   describe('isAuthenticated', () => {
@@ -237,10 +238,7 @@ function testIsAuthenticated({
   expected: UserDbObject | PresentableError
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn().mockImplementation()
-  Permissions['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   if (expected instanceof PresentableError) {
     expect(() =>
@@ -286,12 +284,8 @@ async function testIsGamePlayer({
   } else {
     gameByIdSpy.mockResolvedValue(gameByIdResponse)
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  Permissions['logger'] = {
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(Permissions['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   const promise = Permissions.isGamePlayer({
     gameId,
@@ -344,12 +338,8 @@ async function testIsDeckOwner({
   } else {
     deckByIdSpy.mockResolvedValue(deckByIdResponse)
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  Permissions['logger'] = {
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(Permissions['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   const promise = Permissions.isDeckOwner({
     deckId,

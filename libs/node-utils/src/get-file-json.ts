@@ -1,4 +1,4 @@
-import getFileContents from './get-file-contents'
+import getFileContents from './get-file-contents.js'
 
 /**
  * Gets the contents of a file as JSON.

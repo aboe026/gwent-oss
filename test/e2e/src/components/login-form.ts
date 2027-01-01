@@ -1,7 +1,7 @@
 import { Selector, t } from 'testcafe'
 
 import { HTML_IDS } from '@gwent-oss/constants'
-import { PASSWORD } from '../util/e2e-constants'
+import { PASSWORD } from '../util/e2e-constants.js'
 
 const container = Selector(`#${HTML_IDS.LoginDialogContainer}`)
 

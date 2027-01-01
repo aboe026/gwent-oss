@@ -1,22 +1,22 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { getDuplicateItems } from '@gwent-oss/utils'
-import { GraphQLResolveInfo } from 'graphql'
 import { MutationAddGameArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { PLAYER_COUNTS } from '@gwent-oss/constants'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
-import UserResolver from '../../types/user-resolver'
-import UserStore from '../../../../database/stores/user-store'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
+import UserResolver from '../../types/user-resolver.js'
+import UserStore from '../../../../database/stores/user-store.js'
 
 /**
  * A class for validating the addGame GraphQL Mutation.
  */
 export default class AddGameValidation {
-  private static logger = getLogger('AddGameValidation')
+  private static logger = log4js.getLogger('AddGameValidation')
 
   /**
    * Validates the inputs for adding a new game.

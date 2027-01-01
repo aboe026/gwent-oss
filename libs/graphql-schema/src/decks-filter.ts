@@ -1,4 +1,4 @@
-import { FactionKey } from '../generated/resolver-typings'
+import { FactionKey } from '../generated/resolver-typings.js'
 
 export enum SORT_FIELD {
   Agile = 'stats.agile',

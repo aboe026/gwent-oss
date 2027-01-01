@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -7,7 +7,7 @@ import { Context } from '@gwent-oss/graphql-schema/context'
  * A class for implementing the logout GraphQL Mutation.
  */
 export default class LogoutImplementation {
-  private static logger = getLogger('LogoutImplementation')
+  private static logger = log4js.getLogger('LogoutImplementation')
 
   /**
    * Remove a user's session from the GraphQL context so they are not longer authenticated.

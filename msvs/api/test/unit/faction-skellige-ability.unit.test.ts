@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals'
+
 import {
   Combat,
   FactionDbObject,
@@ -6,14 +8,20 @@ import {
   RoundResult,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import FactionSkelligeAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability'
-import FactionStore from '../../src/database/stores/faction-store'
-import * as gwentOssUtils from '@gwent-oss/utils'
+import deepClone from '../util/deep-clone.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
+
+const getRandomItemSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomItem: getRandomItemSpy,
+}))
+
+const { default: FactionSkelligeAbility } =
+  await import('../../src/graphql/resolvers/mutations/play-pass/faction-skellige-ability.js')
 
 describe('FactionSkelligeAbility', () => {
   describe('attemptAbility', () => {
@@ -1545,28 +1553,22 @@ async function testAttemptAbility({
       getUnitsSpy.mockResolvedValueOnce(getUnitsResponse)
     }
   }
-  const getRandomItemSpy = jest.spyOn(gwentOssUtils, 'getRandomItem')
   if (getRandomItemResponses) {
     for (const getRandomItemResponse of getRandomItemResponses) {
       getRandomItemSpy.mockReturnValueOnce(getRandomItemResponse)
     }
   }
-  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
+  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const dateSpy = jest.spyOn(global, 'Date')
   if (dates) {
     for (const date of dates) {
       dateSpy.mockImplementationOnce(() => date)
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  FactionSkelligeAbility['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(FactionSkelligeAbility['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(FactionSkelligeAbility['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(FactionSkelligeAbility['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(FactionSkelligeAbility['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = FactionSkelligeAbility.attemptAbility({
     game,

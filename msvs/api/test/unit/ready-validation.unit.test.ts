@@ -1,10 +1,11 @@
+import { jest } from '@jest/globals'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationReadyArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import ReadyValidation, { ValidatedReady } from '../../src/graphql/resolvers/mutations/ready/ready-validation'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import ReadyValidation, { ValidatedReady } from '../../src/graphql/resolvers/mutations/ready/ready-validation.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-validation', () => {
   it('throws error if isAuthenticated throws error', async () => {
@@ -107,7 +108,7 @@ async function testReadyValidation({
       isGamePlayerSpy.mockResolvedValue(isGamePlayerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const validateGameSpy = jest.spyOn(ResolverUtil.prototype, 'validateGame').mockImplementation(() => {
     if (validateGameError) {
       throw validateGameError

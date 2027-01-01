@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -11,10 +12,10 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { PlayerWeatherUnit } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import TestUtil from '../util/test-util'
+import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { PlayerWeatherUnit } from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-weather', () => {
   describe('weatherBattlefield', () => {
@@ -977,10 +978,7 @@ function testWeatherBattlefield({
   expected: ImpactsByUnitId
   debugCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  EffectWeather['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(EffectWeather['logger'], 'debug').mockImplementation(() => {})
 
   expect(
     EffectWeather.weatherBattlefield({
@@ -1024,13 +1022,9 @@ function testWeatherScores({
   debugCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectWeather['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(EffectWeather['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectWeather['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectWeather['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectWeather.weatherScores({

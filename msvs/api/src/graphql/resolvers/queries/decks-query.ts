@@ -1,18 +1,18 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import DeckResolver from '../types/deck-resolver'
-import DeckStore from '../../../database/stores/deck-store'
+import DeckResolver from '../types/deck-resolver.js'
+import DeckStore from '../../../database/stores/deck-store.js'
 import { Deck } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class for executing the decks GraphQL Query.
  */
 export default class DecksQuery {
-  private static logger = getLogger('DecksQuery')
+  private static logger = log4js.getLogger('DecksQuery')
 
   /**
    * Gets the users Decks they have created.

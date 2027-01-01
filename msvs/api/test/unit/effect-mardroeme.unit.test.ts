@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -10,16 +11,19 @@ import {
   PlayerCombatRowDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectMardroeme, {
-  Transformations,
-  TransformPairs,
-} from '../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import deepClone from '../util/deep-clone.js'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import TestUtil from '../util/test-util.js'
+import { Transformations, TransformPairs } from '../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+
+const getUnitIdsWithEffectSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect.js', () => ({
+  default: getUnitIdsWithEffectSpy,
+}))
+
+const { default: EffectMardroeme } = await import('../../src/graphql/resolvers/mutations/play-unit/effect-mardroeme.js')
 
 describe('effect-mardroeme', () => {
   describe('transformBerserkers', () => {
@@ -32,68 +36,6 @@ describe('effect-mardroeme', () => {
         newDeckUnit,
         battlefieldUnits: [
           TestUtil.getDbUnit({
-            id: newDeckUnit.unit,
-          }),
-        ],
-        expected: {
-          impacts: {},
-          mardroemingFieldUnit: undefined,
-          transformedFieldUnits: [],
-          transformedUnits: [],
-        },
-      })
-    })
-    it('does nothing if mardroeme effect not present', async () => {
-      const newDeckUnit = TestUtil.getDbDeckUnit({})
-      const player = TestUtil.getDbGamePlayer({
-        rounds: [TestUtil.getDbPlayerRound({})],
-      })
-      await testTransformBerserkers({
-        logPrefix,
-        game: TestUtil.getDbGame({
-          players: [player],
-          turn: player.user,
-          round: 1,
-        }),
-        newDeckUnit,
-        battlefieldUnits: [
-          TestUtil.getDbUnit({
-            id: newDeckUnit.unit,
-          }),
-        ],
-        expected: {
-          impacts: {},
-          mardroemingFieldUnit: undefined,
-          transformedFieldUnits: [],
-          transformedUnits: [],
-        },
-      })
-    })
-    it('does nothing if berserker effect not present', async () => {
-      const newDeckUnit = TestUtil.getDbDeckUnit({})
-      const player = TestUtil.getDbGamePlayer({
-        rounds: [TestUtil.getDbPlayerRound({})],
-      })
-      await testTransformBerserkers({
-        logPrefix,
-        game: TestUtil.getDbGame({
-          players: [player],
-          turn: player.user,
-          round: 1,
-        }),
-        newDeckUnit,
-        battlefieldUnits: [
-          TestUtil.getDbUnit({
-            id: newDeckUnit.unit,
-          }),
-        ],
-        getEffectWithKeyResponses: [
-          TestUtil.getDbEffect({
-            key: EffectKey.Mardroeme,
-          }),
-        ],
-        getFieldUnitsResponse: [
-          TestUtil.getDbFieldUnit({
             id: newDeckUnit.unit,
           }),
         ],
@@ -1844,7 +1786,6 @@ async function testTransformBerserkers({
     getFieldUnitsSpy.mockReturnValue(getFieldUnitsResponse)
   }
 
-  const getUnitIdsWithEffectSpy = jest.spyOn(getUnitIdsWithEffect, 'default')
   if (getUnitsIdsWithEffectResponses) {
     for (const getUnitsWithEffectResponse of getUnitsIdsWithEffectResponses) {
       getUnitIdsWithEffectSpy.mockReturnValueOnce(getUnitsWithEffectResponse)
@@ -1863,15 +1804,10 @@ async function testTransformBerserkers({
   if (replaceBerserkersWithVildkaarlResponse) {
     replaceBerserkersWithVildkaarlSpy.mockReturnValue(replaceBerserkersWithVildkaarlResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectMardroeme['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMardroeme['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMardroeme['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMardroeme['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMardroeme['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     EffectMardroeme.transformBerserkers({

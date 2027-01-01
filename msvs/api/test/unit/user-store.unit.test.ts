@@ -1,9 +1,10 @@
 import { Document, Filter, FindOptions, ObjectId } from 'mongodb'
+import { jest } from '@jest/globals'
 
-import PasswordHasher from '../../src/util/password-hasher'
-import TestUtil from '../util/test-util'
+import PasswordHasher from '../../src/util/password-hasher.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('user-store', () => {
   describe('add', () => {
@@ -336,14 +337,9 @@ async function testAddUser({
       password: hashedPassword,
     })
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    debug: debugSpy,
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UserStore['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(UserStore['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
 
   const promise = UserStore.add(username, password)
   if (error) {
@@ -394,10 +390,7 @@ async function testGetById({
   readOneResponse: UserDbObject | null
   error?: string
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
   const getByIdsSpy = jest.spyOn(UserStore as any, 'readOne').mockResolvedValue(readOneResponse)
 
   const promise = UserStore.getById(id)
@@ -430,14 +423,10 @@ async function testGetByIds({
   debugEnabled?: boolean
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UserStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UserStore['logger'], 'isDebugEnabled').mockReturnValue(Boolean(debugEnabled))
+  jest.spyOn(UserStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const getByIdsSpy = jest.spyOn(UserStore as any, 'readMany').mockResolvedValue(readResponse)
   const filter: Filter<Document> = {
     _id: {
@@ -482,13 +471,9 @@ async function testGetByName({
     name,
   }
   const readOneSpy = jest.spyOn(UserStore as any, 'readOne').mockResolvedValue(readOneResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UserStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UserStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(UserStore.getByName(name, options)).resolves.toEqual(expected)
 
@@ -527,14 +512,10 @@ async function testGetByNames({
     },
   }
   const readSpy = jest.spyOn(UserStore as any, 'readMany').mockResolvedValue(readResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UserStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UserStore['logger'], 'isDebugEnabled').mockReturnValue(Boolean(debugEnabled))
+  jest.spyOn(UserStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(UserStore.getByNames([name], options)).resolves.toEqual(
     readResponse.length > 0
@@ -589,17 +570,11 @@ async function testValidate({
   if (match !== undefined) {
     matchSpy.mockResolvedValue(match)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  UserStore['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(UserStore['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(UserStore['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(UserStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UserStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UserStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const filter: Filter<Document> = {
     name: username,
   }

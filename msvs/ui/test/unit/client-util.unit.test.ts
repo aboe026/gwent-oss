@@ -1,9 +1,20 @@
-import path from 'path'
-import replaceInFile from 'replace-in-file'
+import { jest } from '@jest/globals'
+import path from 'node:path'
+import replaceInFile, { ReplaceInFileConfig, ReplaceResult } from 'replace-in-file'
 
-import ClientUtil from '../../src/client-util'
-import * as env from '../../src/env'
-import * as nodeUtils from '@gwent-oss/node-utils'
+import type { fileExists } from '@gwent-oss/node-utils'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const fileExistsSpy = jest.fn<typeof fileExists>()
+jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
+  fileExists: fileExistsSpy,
+}))
+type ReplaceInFileAsync = (config: ReplaceInFileConfig) => Promise<ReplaceResult[]>
+
+const { default: ClientUtil } = await import('../../src/client-util.js')
 
 describe('client-util', () => {
   describe('getDirectory', () => {
@@ -27,7 +38,7 @@ describe('client-util', () => {
     })
     it('returns client directory if relative path', async () => {
       const clientDir = 'client-dir'
-      const resolvedDir = path.join(__dirname, '..', '..', 'src', clientDir)
+      const resolvedDir = path.join(import.meta.dirname, '..', '..', 'src', clientDir)
       await testGetDirectory({
         clientDir,
         fileExistsResponse: true,
@@ -67,16 +78,12 @@ async function testGetDirectory({
   expected: string | Error
   resolvedDir?: string
 }) {
-  jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     CLIENT_DIR: clientDir,
-  } as any)
-  const fileExistsSpy = jest.spyOn(nodeUtils, 'fileExists').mockResolvedValue(fileExistsResponse)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  ClientUtil['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  })
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
+  const debugSpy = jest.spyOn(ClientUtil['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(ClientUtil['logger'], 'trace').mockImplementation(() => {})
 
   const promise = ClientUtil.getDirectory()
   if (expected instanceof Error) {
@@ -104,18 +111,22 @@ async function testSetEnvVars({
   const emailAddress = 'james.bond@mi6.com'
   const githubLink = 'https://github.com/aboe026/gwent-oss'
   const webSocketPingIntervalSeconds = 5
-  const fileExistsSpy = jest.spyOn(nodeUtils, 'fileExists').mockResolvedValue(fileExistsResponse)
-  jest.spyOn(env, 'default').mockReturnValue({
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
+  envSpy.mockReturnValue({
     API_BASE_URL: apiUrl,
     EMAIL_ADDRESS: emailAddress,
     GITHUB_LINK: githubLink,
     WEB_SOCKET_PING_INTERVAL_SECONDS: webSocketPingIntervalSeconds,
-  } as any)
-  const traceSpy = jest.fn().mockImplementation()
-  ClientUtil['logger'] = {
-    trace: traceSpy,
-  } as any
-  const replaceInFileSpy = jest.spyOn(replaceInFile, 'replaceInFile').mockImplementation()
+  })
+  const traceSpy = jest.spyOn(ClientUtil['logger'], 'trace').mockImplementation(() => {})
+  const replaceInFileSpy = jest
+    .spyOn(
+      replaceInFile as {
+        replaceInFile: ReplaceInFileAsync
+      },
+      'replaceInFile'
+    )
+    .mockResolvedValue([])
 
   const promise = ClientUtil.setEnvVars(clientDir)
   if (error) {

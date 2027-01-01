@@ -1,4 +1,4 @@
-import combineUnitStats from '../../src/combine-unit-stats'
+import combineUnitStats from '../../src/combine-unit-stats.js'
 
 const neutralStats = {
   agile: 1,

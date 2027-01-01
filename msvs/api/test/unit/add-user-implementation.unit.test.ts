@@ -1,6 +1,8 @@
-import AddUserImplementation from '../../src/graphql/resolvers/mutations/add-user/add-user-implementation'
-import TestUtil from '../util/test-util'
-import UserStore from '../../src/database/stores/user-store'
+import { jest } from '@jest/globals'
+
+import AddUserImplementation from '../../src/graphql/resolvers/mutations/add-user/add-user-implementation.js'
+import TestUtil from '../util/test-util.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('add-user-implementation', () => {
   const logPrefix = 'log-prefix'
@@ -61,15 +63,10 @@ async function testAddUserImplementation({
   } else {
     userStoreAddSpy.mockResolvedValue(user)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  AddUserImplementation['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(AddUserImplementation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(AddUserImplementation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddUserImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddUserImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AddUserImplementation.addUserImplementation({
     logPrefix,

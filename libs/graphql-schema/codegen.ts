@@ -1,12 +1,13 @@
 import { CodegenConfig } from '@graphql-codegen/cli'
 import { DIRECTIVES } from '@graphql-codegen/typescript-mongodb'
-import fs from 'fs'
+import fs from 'node:fs'
 import { makeExecutableSchema } from '@graphql-tools/schema'
-import path from 'path'
+import path from 'node:path'
 import { printSchema } from 'graphql/utilities'
 
 const config: CodegenConfig = {
   schema: './src/schema.gql',
+  importExtension: '.js',
   generates: {
     // emit complete SDL for tools (like VSCode extension GraphQL.vscode-graphql)
     './generated/complete-schema.gql': {
@@ -31,12 +32,12 @@ const config: CodegenConfig = {
       plugins: [
         {
           add: {
-            content: "import gql from 'graphql-tag';\nexport const typeDefs = gql`",
+            content: "import { gql } from 'graphql-tag';\nexport const typeDefs = gql`",
           },
         },
         {
           add: {
-            content: getSchemaWithoutDirectives(path.join(__dirname, 'src', 'schema.gql')),
+            content: getSchemaWithoutDirectives(path.join(import.meta.dirname, 'src', 'schema.gql')),
           },
         },
         {
@@ -54,8 +55,8 @@ const config: CodegenConfig = {
         {
           add: {
             content: [
-              `import { MoveType } from '../src/move-type'`,
-              `import { EffectReasonType } from '../src/effect-reason-type'`,
+              `import { MoveType } from '../src/move-type.js'`,
+              `import { EffectReasonType } from '../src/effect-reason-type.js'`,
             ].join('\n'),
           },
         },
@@ -65,7 +66,7 @@ const config: CodegenConfig = {
     './generated/resolver-typings.ts': {
       plugins: ['typescript', 'typescript-resolvers'],
       config: {
-        contextType: '../src/context#Context',
+        contextType: '../src/context.js#Context',
       },
     },
     // typings for use by Apollo/React in the frontend browser code

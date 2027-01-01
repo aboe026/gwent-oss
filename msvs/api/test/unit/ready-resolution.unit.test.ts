@@ -1,10 +1,10 @@
-import { ObjectId } from 'mongodb'
+import { jest } from '@jest/globals'
 
-import EventManager from '../../src/graphql/event-manager'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
+import EventManager from '../../src/graphql/event-manager.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution'
-import TestUtil from '../util/test-util'
+import ReadyResolution from '../../src/graphql/resolvers/mutations/ready/ready-resolution.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-resolution', () => {
   it('returns resolved game', async () => {
@@ -19,24 +19,19 @@ describe('ready-resolution', () => {
 
 async function testReadyResolution({ traceEnabled }: { traceEnabled?: boolean }) {
   const logPrefix = 'log-prefix'
-  const userId = new ObjectId()
   const game = TestUtil.getDbGame({})
   const resolvedGame = TestUtil.getGameFromDbGame({
     game,
   })
   const gameResolverFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  ReadyResolution['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const traceSpy = jest.spyOn(ReadyResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ReadyResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     ReadyResolution.readyResolution({
       game,
       logPrefix,
-      userId,
     })
   ).resolves.toEqual(resolvedGame)
 

@@ -1,7 +1,8 @@
-import { Context } from '@gwent-oss/graphql-schema/context'
 import { GraphQLResolveInfo } from 'graphql'
-import LogoutImplementation from './logout-implementation'
-import LogoutValidation from './logout-validation'
+
+import { Context } from '@gwent-oss/graphql-schema/context'
+import LogoutImplementation from './logout-implementation.js'
+import LogoutValidation from './logout-validation.js'
 
 /**
  * A class for executing the logout GraphQL Mutation.

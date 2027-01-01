@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -15,17 +15,17 @@ import {
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from './get-effect-with-key'
-import GetFieldUnits from '../../util/get-field-units'
-import GetStrongestNonHeroUnitIds from './get-strongest-non-hero-unit-ids'
-import { ImpactsByUnitId } from '../../resolver-util'
-import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units'
+import GetEffectWithKey from './get-effect-with-key.js'
+import GetFieldUnits from '../../util/get-field-units.js'
+import GetStrongestNonHeroUnitIds from './get-strongest-non-hero-unit-ids.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import { PlayersToDeckUnitDbObjects } from '../util/players-to-deck-units.js'
 
 /**
  * A class to modify the battlefield if a scorching unit is played.
  */
 export default class EffectScorch {
-  private static logger = getLogger('EffectScorch')
+  private static logger = log4js.getLogger('EffectScorch')
 
   /**
    * Potentially remove units from the battlefield if a scorching unit is played.

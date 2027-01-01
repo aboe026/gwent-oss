@@ -1,9 +1,11 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import GamesQuery from '../../src/graphql/resolvers/queries/games-query'
-import GameStore from '../../src/database/stores/game-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import GamesQuery from '../../src/graphql/resolvers/queries/games-query.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('games-query', () => {
@@ -62,13 +64,8 @@ async function testGames({
   })
   const getByUserIdSpy = jest.spyOn(GameStore, 'getByUserId').mockResolvedValue([game1, game2])
   const fromArraySpy = jest.spyOn(GameResolver, 'fromArray').mockResolvedValue([resolvedGame1, resolvedGame2])
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  GamesQuery['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(GamesQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GamesQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = GamesQuery.games(context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

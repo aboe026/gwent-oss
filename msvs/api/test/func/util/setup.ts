@@ -1,7 +1,7 @@
-import allUpgrades from '../../../src/database/upgrades/all-upgrades'
-import DbConnector from '../../../src/database/db-connector'
-import DbUpgrader from '../../../src/database/db-upgrader'
-import DbUtil from './db-util'
+import allUpgrades from '../../../src/database/upgrades/all-upgrades.js'
+import DbConnector from '../../../src/database/db-connector.js'
+import DbUpgrader from '../../../src/database/db-upgrader.js'
+import DbUtil from './db-util.js'
 
 beforeEach(async () => {
   await DbUtil.deleteDatabase()

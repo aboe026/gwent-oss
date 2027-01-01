@@ -1,9 +1,10 @@
-import AddDeckImplementation from './add-deck-implementation'
-import AddDeckResolution from './add-deck-resolution'
-import AddDeckValidation from './add-deck-validation'
+import { GraphQLResolveInfo } from 'graphql'
+
+import AddDeckImplementation from './add-deck-implementation.js'
+import AddDeckResolution from './add-deck-resolution.js'
+import AddDeckValidation from './add-deck-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Deck, MutationAddDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import { GraphQLResolveInfo } from 'graphql'
 
 /**
  * A class for executing the addDeck GraphQL Mutation.

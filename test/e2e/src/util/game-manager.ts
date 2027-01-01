@@ -1,4 +1,4 @@
-import ApiClient from './api-client'
+import ApiClient from './api-client.js'
 import {
   AvengingExpected,
   BondingExpected,
@@ -10,7 +10,7 @@ import {
   ScorchingExpected,
   SpyingExpected,
   WeatheringExpected,
-} from './e2e-helper'
+} from './e2e-helper.js'
 import {
   Combat,
   DeckUnit,
@@ -24,9 +24,9 @@ import {
   MoveReasonType,
   WeatherUnit,
 } from '@gwent-oss/node-client'
-import E2eUtil from './e2e-util'
+import E2eUtil from './e2e-util.js'
 import { ensureUnitsInHand, setTurnOrder } from '@gwent-oss/test-utils'
-import env from './e2e-env'
+import env from './e2e-env.js'
 import GamePage, {
   GamePlayerExpected,
   HighlightedBattlefieldCard,
@@ -36,11 +36,11 @@ import GamePage, {
   HistoryMove,
   HistoryPass,
   RoundScores,
-} from '../page-objects/game-page'
+} from '../page-objects/game-page.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import LoginPage from '../page-objects/login-page'
-import { PlayerTurn } from '../components/game-player-info'
-import { RedrawPair } from '../components/redraw-units'
+import LoginPage from '../page-objects/login-page.js'
+import { PlayerTurn } from '../components/game-player-info.js'
+import { RedrawPair } from '../components/redraw-units.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
 import { toTitleCase } from '@gwent-oss/utils'
 

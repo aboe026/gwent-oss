@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
-import { IncomingMessage } from 'http'
+import { IncomingMessage } from 'node:http'
+import log4js from 'log4js'
 import MongoStore from 'connect-mongo'
 import { parse } from 'cookie'
 import { SessionData } from 'express-session'
 import { signedCookie } from 'cookie-parser'
 
-import CorsUtil from '../util/cors-util'
-import env from '../env'
-import SessionUtil from '../util/session-util'
+import CorsUtil from '../util/cors-util.js'
+import env from '../env.js'
+import SessionUtil from '../util/session-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 /**
  * A class for handling authentication for WebSockets.
  */
 export default class WebSocketAuth {
-  private static logger = getLogger('WebSocketAuth')
+  private static logger = log4js.getLogger('WebSocketAuth')
 
   /**
    * Attempt to authenticate a WebSocket.

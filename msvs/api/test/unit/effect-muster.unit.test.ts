@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -9,15 +10,15 @@ import {
   GameUnitOrigin,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import EffectMuster, {
   MusterForPlayer,
   Musterings,
-} from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
+} from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('effect-muster', () => {
   describe('musterBattlefield', () => {
@@ -3977,19 +3978,16 @@ async function testMusterBattlefield({
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(musterEffect)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(musterableUnits)
   const getMusterImpactSpy = jest.spyOn(EffectMuster as any, 'getMusterImpact')
-  const musterUnitToBattlefieldSpy = jest.spyOn(EffectMuster as any, 'musterUnitToBattlefield').mockImplementation()
+  const musterUnitToBattlefieldSpy = jest
+    .spyOn(EffectMuster as any, 'musterUnitToBattlefield')
+    .mockReturnValue(undefined)
   for (const getMusterImpactResponse of getMusterImpactResponses) {
     getMusterImpactSpy.mockReturnValueOnce(getMusterImpactResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectMuster['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMuster['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMuster['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMuster['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMuster['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = EffectMuster.musterBattlefield({
     battlefieldUnits,
@@ -4047,15 +4045,10 @@ function testgetMusterImpact({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectMuster['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMuster['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMuster['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMuster['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMuster['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

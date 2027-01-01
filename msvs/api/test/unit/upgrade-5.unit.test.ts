@@ -1,15 +1,15 @@
-import DbConnector from '../../src/database/db-connector'
-import GameStore from '../../src/database/stores/game-store'
-import Upgrade5 from '../../src/database/upgrades/upgrade-5'
+import { Collection, Db } from 'mongodb'
+import { jest } from '@jest/globals'
+
+import DbConnector from '../../src/database/db-connector.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import Upgrade5 from '../../src/database/upgrades/upgrade-5.js'
 
 describe('upgrade-5', () => {
   it('calls to create game collections and indexes', async () => {
-    const debugSpy = jest.fn().mockImplementation()
-    Upgrade5.logger = {
-      debug: debugSpy,
-    } as any
-    const createCollectionSpy = jest.fn().mockImplementation()
-    const createIndexSpy = jest.fn().mockImplementation()
+    const debugSpy = jest.spyOn(Upgrade5['logger'], 'debug').mockImplementation(() => {})
+    const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
+    const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({
       createCollection: createCollectionSpy,
       createIndex: createIndexSpy,

@@ -6,8 +6,9 @@ import {
   ServerParseError,
   UnconventionalError,
 } from '@apollo/client/errors'
+import { jest } from '@jest/globals'
 
-import { getErrorMessages, retryCheckingAuth } from '../../src/util/error-util'
+import { CheckAuth, getErrorMessages, retryCheckingAuth } from '../../src/util/error-util.js'
 
 describe('error-util', () => {
   describe('getErrorMessages', () => {
@@ -166,7 +167,7 @@ function testGetErrorMessage({
   expected: string
   errorCalls?: any[][]
 }) {
-  const errorSpy = jest.spyOn(console, 'error').mockImplementation()
+  const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   expect(getErrorMessages(error)).toEqual(expected)
 
@@ -180,7 +181,7 @@ async function testRetryCheckingAuth({
   method: () => Promise<any>
   checkAuthCalls?: any[][]
 }) {
-  const checkAuthSpy = jest.fn().mockImplementation()
+  const checkAuthSpy = jest.fn<CheckAuth>().mockReturnValue()
 
   await expect(
     retryCheckingAuth({

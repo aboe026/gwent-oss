@@ -26,15 +26,15 @@ import {
   UnitStats,
   User,
 } from '@gwent-oss/graphql-schema/resolver-typings'
-import dlcs from '../../../src/database/upgrades/resources/dlcs.json'
-import effects from '../../../src/database/upgrades/resources/effects.json'
-import factions from '../../../src/database/upgrades/resources/factions.json'
+import dlcs from '../../../src/database/upgrades/resources/dlcs.json' with { type: 'json' }
+import effects from '../../../src/database/upgrades/resources/effects.json' with { type: 'json' }
+import factions from '../../../src/database/upgrades/resources/factions.json' with { type: 'json' }
 import { GetUnitStats, sortObjectArray } from '@gwent-oss/utils'
-import leaders from '../../../src/database/upgrades/resources/leaders.json'
+import leaders from '../../../src/database/upgrades/resources/leaders.json' with { type: 'json' }
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
-import UnitResolver from '../../../src/graphql/resolvers/types/unit-resolver'
-import units from '../../../src/database/upgrades/resources/units.json'
-import Upgrade2, { ImageType } from '../../../src/database/upgrades/upgrade-2'
+import UnitResolver from '../../../src/graphql/resolvers/types/unit-resolver.js'
+import units from '../../../src/database/upgrades/resources/units.json' with { type: 'json' }
+import Upgrade2, { ImageType } from '../../../src/database/upgrades/upgrade-2.js'
 
 export async function verifyCollectionNames({
   db,

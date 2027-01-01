@@ -1,7 +1,7 @@
 import { Combat, FactionKey } from '@gwent-oss/node-client'
-import createGameManager from '../util/game-manager'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import GamePage from '../page-objects/game-page'
+import createGameManager from '../util/game-manager.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import GamePage from '../page-objects/game-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

@@ -1,5 +1,5 @@
 import { ObjectId } from 'mongodb'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 
 describe('deep-clone', () => {
   it('clones string', () => {

@@ -1,13 +1,13 @@
-import ApiClient, { AddDeckInput } from '../util/api-client'
-import Banner from '../components/banner'
-import DeckPage from '../page-objects/deck-page'
-import DecksPage from '../page-objects/decks-page'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import { E2eHelper } from '../util/e2e-helper'
-import E2eUtil from '../util/e2e-util'
+import ApiClient, { AddDeckInput } from '../util/api-client.js'
+import Banner from '../components/banner.js'
+import DeckPage from '../page-objects/deck-page.js'
+import DecksPage from '../page-objects/decks-page.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import { E2eHelper } from '../util/e2e-helper.js'
+import E2eUtil from '../util/e2e-util.js'
 import { FactionKey, User } from '@gwent-oss/node-client'
-import HomePage from '../page-objects/home-page'
-import LoginPage from '../page-objects/login-page'
+import HomePage from '../page-objects/home-page.js'
+import LoginPage from '../page-objects/login-page.js'
 
 interface DecksSubscriptionTestCtx extends E2eCtx {
   north: AddDeckInput

@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import GameStore from '../../src/database/stores/game-store'
-import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready'
-import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready.js'
+import ReadyImplementation from '../../src/graphql/resolvers/mutations/ready/ready-implementation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('ready-implementation', () => {
   const logPrefix = 'log-prefix'
@@ -48,15 +49,11 @@ async function testReadyImplementation({
     ...game,
     updated: new Date(),
   }
-  const markPlayerReadySpy = jest.spyOn(MarkPlayerReady, 'markPlayerReady').mockImplementation()
+  const markPlayerReadySpy = jest.spyOn(MarkPlayerReady, 'markPlayerReady').mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGameEmpty ? undefined : updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  ReadyImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(ReadyImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(ReadyImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ReadyImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = ReadyImplementation.readyImplementation({
     game,

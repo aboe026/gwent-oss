@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { GraphQLClient } from 'graphql-request'
 
-import { getSdk } from '../generated/node-sdk'
+import { getSdk } from '../generated/node-sdk.js'
 import { sleep } from '@gwent-oss/utils'
 
 type Sdk = ReturnType<typeof getSdk>
@@ -42,7 +42,7 @@ export interface GwentOssClientOptions {
   waitMs?: number
 }
 
-export * from '../generated/node-sdk'
+export * from '../generated/node-sdk.js'
 
 /**
  * Creates an instance of a GwentOssClient, which can be used to interact with a gwent-oss GraphQL API.

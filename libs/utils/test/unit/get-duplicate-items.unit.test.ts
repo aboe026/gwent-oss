@@ -1,4 +1,4 @@
-import getDuplicateItems from '../../src/get-duplicate-items'
+import getDuplicateItems from '../../src/get-duplicate-items.js'
 
 describe('getDuplicateItems', () => {
   it('returns empty array if empty array provied', () => {

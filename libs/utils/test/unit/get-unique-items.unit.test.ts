@@ -1,4 +1,4 @@
-import getUniqueItems from '../../src/get-unique-items'
+import getUniqueItems from '../../src/get-unique-items.js'
 
 describe('getUniqueItems', () => {
   it('returns empty array if given empty array', () => {

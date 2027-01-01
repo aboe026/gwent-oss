@@ -1,10 +1,10 @@
-import DeckUnitResolver from './deck-unit-resolver'
+import DeckUnitResolver from './deck-unit-resolver.js'
 import { FieldUnitDbObject, GameUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FieldUnitResolver from './field-unit-resolver'
+import FieldUnitResolver from './field-unit-resolver.js'
 import { GameUnit, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import UnitResolver from './unit-resolver'
-import WeatherUnitResolver from './weather-unit-resolver'
+import UnitResolver from './unit-resolver.js'
+import WeatherUnitResolver from './weather-unit-resolver.js'
 
 /**
  * A class to convert GameUnit database objects to their GraphQL equivalent.

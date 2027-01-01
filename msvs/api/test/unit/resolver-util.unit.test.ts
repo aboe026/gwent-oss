@@ -1,4 +1,6 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import { jest } from '@jest/globals'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -11,15 +13,14 @@ import {
   MoveReasonType,
   WeatherUnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import PresentableError from '../../src/util/presentable-error'
+import PresentableError from '../../src/util/presentable-error.js'
 import { REDACTED } from '@gwent-oss/constants'
-import ResolverUtil, { GamePlayerResponse, MoveUsersAndUnits } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil, { GamePlayerResponse, MoveUsersAndUnits } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('resolver-util', () => {
   describe('verifyMongoIds', () => {
@@ -664,8 +665,8 @@ function testVerifyMongoIds({
   logPrefix?: string
   warnCalls?: string[][]
 }) {
-  const logger = getLogger('test')
-  const warnSpy = jest.spyOn(logger, 'warn').mockImplementation()
+  const logger = log4js.getLogger('test')
+  const warnSpy = jest.spyOn(logger, 'warn')
   const resolverUtil = new ResolverUtil({
     logger,
     logPrefix,
@@ -703,8 +704,8 @@ function testLogRequestInfo({
 }) {
   const info: GraphQLResolveInfo = {} as GraphQLResolveInfo
   const logPrefix = 'prefix'
-  const logger = getLogger('test')
-  const traceSpy = jest.spyOn(logger, 'trace').mockImplementation()
+  const logger = log4js.getLogger('test')
+  const traceSpy = jest.spyOn(logger, 'trace')
   jest.spyOn(logger, 'isTraceEnabled').mockReturnValue(traceEnabled)
   const resolverUtil = new ResolverUtil({
     logger,
@@ -750,8 +751,8 @@ function testValidateGame({
   expected: GamePlayerResponse | PresentableError
   warnCalls?: string[][]
 }) {
-  const logger = getLogger('test')
-  const warnSpy = jest.spyOn(logger, 'warn').mockImplementation()
+  const logger = log4js.getLogger('test')
+  const warnSpy = jest.spyOn(logger, 'warn')
   const resolverUtil = new ResolverUtil({
     logger,
     logPrefix,

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -9,14 +9,14 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
 import { getRandomNumber } from '@gwent-oss/utils'
-import { ImpactsByUnitId } from '../../resolver-util'
-import PresentableError from '../../../../util/presentable-error'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import PresentableError from '../../../../util/presentable-error.js'
 
 /**
  * A class to modify the battlefield if a spying unit is played.
  */
 export default class EffectSpy {
-  private static logger = getLogger('EffectSpy')
+  private static logger = log4js.getLogger('EffectSpy')
 
   /**
    * If spy, deploy to opponents battlefield and draw up to 2 random units from undrawn into hand.

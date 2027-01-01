@@ -1,9 +1,11 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
-import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver'
-import DecksQuery from '../../src/graphql/resolvers/queries/decks-query'
-import DeckStore from '../../src/database/stores/deck-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
+import DecksQuery from '../../src/graphql/resolvers/queries/decks-query.js'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('decks-query', () => {
@@ -50,11 +52,8 @@ async function testDecks({
   })
   const getSpy = jest.spyOn(DeckStore, 'get').mockResolvedValue([deck])
   const deckResolverSpy = jest.spyOn(DeckResolver, 'fromArray').mockResolvedValue([])
-  const traceSpy = jest.fn().mockImplementation()
-  DecksQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(DecksQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DecksQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = DecksQuery.decks(context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

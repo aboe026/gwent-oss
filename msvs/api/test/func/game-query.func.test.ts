@@ -1,12 +1,12 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addDeck, addGame, addUser, ready, setDeck } from './util/graphql-util'
-import { expectizeGame, expectizeGamePlayer, expectizePlayerRound } from './util/expect-util'
+import { addDeck, addGame, addUser, ready, setDeck } from './util/graphql-util.js'
+import { expectizeGame, expectizeGamePlayer, expectizePlayerRound } from './util/expect-util.js'
 import { FactionKey, GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
-import { getGameFragment } from './util/fragment-util'
+import { getGameFragment } from './util/fragment-util.js'
 import { NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('game-query', () => {
   describe('game', () => {

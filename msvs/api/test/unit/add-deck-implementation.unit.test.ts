@@ -1,10 +1,11 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import AddDeckImplementation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-implementation'
-import DeckStore from '../../src/database/stores/deck-store'
+import AddDeckImplementation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-implementation.js'
+import DeckStore from '../../src/database/stores/deck-store.js'
 import { GetUnitStats } from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
-import { ValidatedAddDeck } from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation'
+import TestUtil from '../util/test-util.js'
+import { ValidatedAddDeck } from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation.js'
 
 describe('add-deck-implementation', () => {
   const logPrefix = 'log-prefix'
@@ -102,15 +103,10 @@ async function testAddDeckImplementation({
     addSpy.mockResolvedValue(deck)
   }
   const statsSpy = jest.spyOn(GetUnitStats, 'fromDeckUnits').mockReturnValue({} as any)
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  AddDeckImplementation['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(AddDeckImplementation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(AddDeckImplementation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddDeckImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddDeckImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AddDeckImplementation.addDeckImplementation(input)
   if (deckStoreAddError) {

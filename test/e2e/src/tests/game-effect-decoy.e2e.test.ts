@@ -1,8 +1,8 @@
 import { Combat, EffectKey, FactionKey } from '@gwent-oss/node-client'
-import createGameManager from '../util/game-manager'
-import { E2eCtx, getFixtureCtx, getTestCtx, getScenario } from '../util/e2e-ctx'
-import FullCard from '../components/full-card'
-import GamePage from '../page-objects/game-page'
+import createGameManager from '../util/game-manager.js'
+import { E2eCtx, getFixtureCtx, getTestCtx, getScenario } from '../util/e2e-ctx.js'
+import FullCard from '../components/full-card.js'
+import GamePage from '../page-objects/game-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

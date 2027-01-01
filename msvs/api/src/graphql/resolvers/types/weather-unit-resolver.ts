@@ -1,5 +1,5 @@
 import { Unit, WeatherUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import UnitResolver from './unit-resolver'
+import UnitResolver from './unit-resolver.js'
 import { WeatherUnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 /**

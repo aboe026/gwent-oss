@@ -1,15 +1,15 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameUnitOrigin, Impact, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameUnitResolver from './game-unit-resolver'
+import GameUnitResolver from './game-unit-resolver.js'
 import { ImpactDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import ResolverUtil from '../resolver-util'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class to convert Impact database objects to their GraphQL equivalent.
  */
 export default class ImpactResolver {
-  private static logger = getLogger('ImpactResolver')
+  private static logger = log4js.getLogger('ImpactResolver')
 
   /**
    * Converts a single Impact database object to a single Impact GraphQL object.

@@ -1,6 +1,6 @@
 import { Selector, t } from 'testcafe'
 
-import E2eUtil from '../util/e2e-util'
+import E2eUtil from '../util/e2e-util.js'
 import { HTML_IDS } from '@gwent-oss/constants'
 
 export default class HomePage {

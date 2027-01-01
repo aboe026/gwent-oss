@@ -1,19 +1,19 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import { GraphQLResolveInfo } from 'graphql'
-import PresentableError from '../../../util/presentable-error'
+import PresentableError from '../../../util/presentable-error.js'
 import { QueryUsernameAvailableArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import ResolverUtil from '../resolver-util'
+import ResolverUtil from '../resolver-util.js'
 import { USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import UserStore from '../../../database/stores/user-store'
+import UserStore from '../../../database/stores/user-store.js'
 import { validateUsername } from '@gwent-oss/validators'
 
 /**
  * A class for executing the usernameAvailable GraphQL Query.
  */
 export default class UsernameAvailableQuery {
-  private static logger = getLogger('UsernameAvailableQuery')
+  private static logger = log4js.getLogger('UsernameAvailableQuery')
 
   /**
    * Checks whether or not a username is available to use.

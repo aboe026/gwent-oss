@@ -1,12 +1,14 @@
-import EventManager from '../../src/graphql/event-manager'
+import { jest } from '@jest/globals'
+
+import EventManager from '../../src/graphql/event-manager.js'
 import { FactionKey, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import PresentableError from '../../src/util/presentable-error'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import PresentableError from '../../src/util/presentable-error.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import SetDeckResolution from '../../src/graphql/resolvers/mutations/set-deck/set-deck-resolution'
-import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order'
-import TestUtil from '../util/test-util'
+import SetDeckResolution from '../../src/graphql/resolvers/mutations/set-deck/set-deck-resolution.js'
+import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-deck-resolution', () => {
   const logPrefix = 'log-prefix'
@@ -78,22 +80,17 @@ async function testSetDeckResolution({
   const resolvedGameDeck = TestUtil.getGameDeckFromDbGameDeck(gameDeck)
   const gameDeckFromObjectSpy = jest.spyOn(GameDeckResolver, 'fromObject').mockResolvedValue(resolvedGameDeck)
   const gameFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
   const setGameTurnOrderSpy = jest.spyOn(SetGameTurnOrder, 'setGameTurnOrder')
   if (setGameTurnOrderError) {
     setGameTurnOrderSpy.mockRejectedValue(setGameTurnOrderError)
   } else {
     setGameTurnOrderSpy.mockResolvedValue(TestUtil.getGame({}))
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetDeckResolution['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetDeckResolution['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetDeckResolution['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetDeckResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetDeckResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetDeckResolution.setDeckResolution({
     game,

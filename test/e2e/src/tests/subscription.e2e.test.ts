@@ -1,11 +1,11 @@
 import { createClient } from 'graphql-ws'
-import crypto from 'crypto'
+import crypto from 'node:crypto'
 import { serialize } from 'cookie'
 import urlJoin from 'url-join'
 import WebSocket from 'ws'
 
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import env from '../util/e2e-env'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import env from '../util/e2e-env.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

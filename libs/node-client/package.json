@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/node-client",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "A Node.js client/SDK for the gwent-oss GraphQL API",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/node-client.js",
   "types": "build/src/node-client.d.ts",
   "scripts": {
@@ -12,7 +13,7 @@
     "build-node": "yarn g:tsc --build",
     "clean": "yarn g:rimraf build coverage generated results tsconfig.tsbuildinfo",
     "codegen": "graphql-codegen --config codegen.ts",
-    "generate-docs": "yarn g:ts-node scripts/generate-node-client-docs.ts",
+    "generate-docs": "yarn g:tsx scripts/generate-node-client-docs.ts",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
     "watch": "yarn g:npm-run-all --parallel watch-codegen watch-node",

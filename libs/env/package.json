@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/env",
-  "version": "0.31.0",
+  "version": "0.32.0",
+  "description": "Parse and enforce process.env standards",
   "author": "Adam Boe",
-  "description": "Parse process.env",
+  "type": "module",
   "main": "build/src/env.js",
   "types": "build/src/env.d.ts",
   "scripts": {
@@ -10,7 +11,7 @@
     "build-all": "yarn g:recurse @gwent-oss/env run build",
     "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "test-unit": "yarn g:jest --test-type=unit",
     "watch": "yarn g:tsc --watch"
@@ -20,6 +21,7 @@
     "envalid": "8.2.0"
   },
   "devDependencies": {
+    "@jest/globals": "30.5.2",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",
     "jest-junit": "17.0.0",

@@ -1,12 +1,13 @@
 {
   "name": "@gwent-oss/db-profiler",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "Database profiler to analyze operations",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {
-    "analyze": "yarn g:ts-node scripts/analyze.ts",
+    "analyze": "yarn g:tsx scripts/analyze.ts",
     "build": "yarn g:tsc --build",
     "build-all": "yarn g:recurse @gwent-oss/db-profiler run build",
     "clean": "yarn g:rimraf build tsconfig.tsbuildinfo",

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -7,17 +7,17 @@ import {
   MoveFactionDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../../database/stores/faction-store'
+import FactionStore from '../../../../database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import { getRandomItem } from '@gwent-oss/utils'
-import getRoundUnits from '../util/get-round-units'
-import UpdateHistory from '../util/update-history'
+import getRoundUnits from '../util/get-round-units.js'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Monsters faction.
  */
 export default class FactionMonstersAbility {
-  private static logger = getLogger('FactionMonstersAbility')
+  private static logger = log4js.getLogger('FactionMonstersAbility')
 
   /**
    * If applicable, trigger the faction ability for Monsters and preserve a random unit on the battlefield for the next round.

@@ -1,5 +1,12 @@
-import * as getFileContents from '../src/get-file-contents'
-import getFileJson from '../src/get-file-json'
+import { jest } from '@jest/globals'
+
+import getFileContents from '../src/get-file-contents.js'
+
+const getFileContentsSpy = jest.fn<typeof getFileContents>()
+jest.unstable_mockModule('../src/get-file-contents.js', () => ({
+  default: getFileContentsSpy,
+}))
+const { default: getFileJson } = await import('../src/get-file-json.js')
 
 describe('get-file-json', () => {
   const filePath = 'file-path'
@@ -38,7 +45,7 @@ async function testGetFileJson({
   contents: string | undefined
   expected: any | undefined | Error
 }) {
-  const getContentsSpy = jest.spyOn(getFileContents, 'default').mockResolvedValue(contents)
+  getFileContentsSpy.mockResolvedValue(contents)
 
   const promise = getFileJson(filePath)
   if (expected instanceof Error) {
@@ -47,5 +54,5 @@ async function testGetFileJson({
     await expect(promise).resolves.toEqual(expected)
   }
 
-  expect(getContentsSpy.mock.calls).toEqual([[filePath]])
+  expect(getFileContentsSpy.mock.calls).toEqual([[filePath]])
 }

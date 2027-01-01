@@ -1,10 +1,11 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Combat, GameDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import GetWeatherUnitsForRow, {
   PlayerWeatherUnit,
-} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row.js'
+import TestUtil from '../util/test-util.js'
 
 describe('GetWeatherUnitsForRow', () => {
   describe('getWeatherUnitsForRow', () => {
@@ -244,10 +245,7 @@ function testGetWeatherUnitsForRow({
   expected: PlayerWeatherUnit[] | Error
   errorCalls?: string[][]
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  GetWeatherUnitsForRow['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(GetWeatherUnitsForRow['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

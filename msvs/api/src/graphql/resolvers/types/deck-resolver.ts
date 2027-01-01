@@ -2,13 +2,13 @@ import { ObjectId } from 'mongodb'
 
 import { Deck, DeckUnit, Faction, Leader, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckUnitResolver from './deck-unit-resolver'
-import FactionResolver from './faction-resolver'
-import FactionStore from '../../../database/stores/faction-store'
+import DeckUnitResolver from './deck-unit-resolver.js'
+import FactionResolver from './faction-resolver.js'
+import FactionStore from '../../../database/stores/faction-store.js'
 import { getUniqueItems } from '@gwent-oss/utils'
-import LeaderResolver from './leader-resolver'
-import UnitResolver from './unit-resolver'
-import UserResolver from './user-resolver'
+import LeaderResolver from './leader-resolver.js'
+import UnitResolver from './unit-resolver.js'
+import UserResolver from './user-resolver.js'
 
 /**
  * A class to convert Deck database objects to their GraphQL equivalent.

@@ -1,9 +1,11 @@
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import { jest } from '@jest/globals'
+
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UsernameAvailableQuery from '../../src/graphql/resolvers/queries/username-available'
+import UsernameAvailableQuery from '../../src/graphql/resolvers/queries/username-available.js'
 import { USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('username-available', () => {
   describe('invalid', () => {
@@ -73,12 +75,9 @@ async function testUsernameAvailable({
   expected: boolean | Error
   warnCalls?: string[][]
 }) {
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const getUserByNameSpy = jest.spyOn(UserStore, 'getByName').mockResolvedValue(getUserByNameResponse)
-  const warnSpy = jest.fn().mockImplementation()
-  UsernameAvailableQuery['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(UsernameAvailableQuery['logger'], 'warn').mockImplementation(() => {})
 
   const promise = UsernameAvailableQuery.usernameAvailable({ name }, {}, null as any)
   if (expected instanceof Error) {

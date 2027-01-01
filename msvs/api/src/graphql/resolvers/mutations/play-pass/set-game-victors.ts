@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
@@ -7,7 +7,7 @@ import { GameDbObject, GameStatus, RoundResult } from '@gwent-oss/graphql-schema
  * A class to set the victors on a game when it is over.
  */
 export default class SetGameVictors {
-  private static logger = getLogger('SetGameVictors')
+  private static logger = log4js.getLogger('SetGameVictors')
 
   /**
    * Set the victors on a game base on round winners, marking the game as DONE.

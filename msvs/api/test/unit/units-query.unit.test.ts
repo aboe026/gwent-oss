@@ -1,14 +1,15 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { FactionKey, QueryUnitsArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionStore from '../../src/database/stores/faction-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
-import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver'
-import UnitsQuery from '../../src/graphql/resolvers/queries/units-query'
-import UnitStore from '../../src/database/stores/unit-store'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
+import UnitResolver from '../../src/graphql/resolvers/types/unit-resolver.js'
+import UnitsQuery from '../../src/graphql/resolvers/queries/units-query.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('units-query', () => {
   describe('units', () => {
@@ -166,11 +167,8 @@ async function testUnits({
   const factionGetSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse || [])
   const unitGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue([unit])
   const unitResolverSpy = jest.spyOn(UnitResolver, 'fromArray').mockResolvedValue([resolvedUnit])
-  const traceSpy = jest.fn().mockImplementation()
-  UnitsQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(UnitsQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UnitsQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = UnitsQuery.units(args, context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

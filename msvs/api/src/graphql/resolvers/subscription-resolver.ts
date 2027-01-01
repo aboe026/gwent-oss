@@ -1,9 +1,9 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { withFilter } from 'graphql-subscriptions'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Deck, DeckUnit, Game, GameDeck, SubscriptionResolvers } from '@gwent-oss/graphql-schema/resolver-typings'
-import EventManager from '../event-manager'
+import EventManager from '../event-manager.js'
 import { getNestedProperty } from '@gwent-oss/utils'
 import { PubSubEvents } from '@gwent-oss/constants'
 
@@ -11,7 +11,7 @@ import { PubSubEvents } from '@gwent-oss/constants'
  * A class for publising the events of the GraphQL Subscriptions defined in the schema.
  */
 export default class SubscriptionResolver {
-  private static logger = getLogger('SubscriptionResolver')
+  private static logger = log4js.getLogger('SubscriptionResolver')
 
   /**
    * Get the methods correlating to the GraphQL Subscriptions defined in the schema.

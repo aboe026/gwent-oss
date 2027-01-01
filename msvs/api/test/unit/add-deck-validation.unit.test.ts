@@ -1,16 +1,17 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import AddDeckValidation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation'
+import AddDeckValidation from '../../src/graphql/resolvers/mutations/add-deck/add-deck-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckUnit, FactionKey, MutationAddDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
 import { FactionDbObject, LeaderDbObject, UnitDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderStore from '../../src/database/stores/leader-store'
-import Permissions from '../../src/graphql/permissions'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 import { ValidateDeck } from '@gwent-oss/validators'
 
 describe('add-deck-validation', () => {
@@ -250,7 +251,7 @@ async function testAddDeckValidation({
       return isAuthenticatedResponse
     }
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds')
   if (verifyMongoIdsLeaderError) {
     verifyMongoIdsSpy.mockImplementationOnce(() => {
@@ -287,13 +288,9 @@ async function testAddDeckValidation({
     deckUnitsSpy.mockResolvedValue(deckUnits)
   }
   const validateDeckSpy = jest.spyOn(ValidateDeck, 'fromDeckUnits').mockReturnValue(validateDeckResponse)
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  AddDeckValidation['logger'] = {
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const warnSpy = jest.spyOn(AddDeckValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddDeckValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddDeckValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AddDeckValidation.addDeckValidation(args, context, null as any)
   if (error) {

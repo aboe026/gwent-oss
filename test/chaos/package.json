@@ -1,15 +1,16 @@
 {
   "name": "@gwent-oss/test-chaos",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "Non deterministic testing",
+  "author": "Adam Boe",
+  "type": "module",
   "scripts": {
     "build": "yarn g:tsc --build",
     "build-all": "yarn g:recurse @gwent-oss/test-chaos run build",
     "clean": "yarn g:rimraf build tsconfig.tsbuildinfo",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
-    "random-games": "yarn g:ts-node src/random-games.ts",
+    "random-games": "yarn g:tsx src/random-games.ts",
     "watch": "yarn build --watch"
   },
   "dependencies": {

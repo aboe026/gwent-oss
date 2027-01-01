@@ -1,19 +1,19 @@
-import DbConnector from '../../src/database/db-connector'
-import DlcStore from '../../src/database/stores/dlc-store'
-import EffectStore from '../../src/database/stores/effect-store'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderStore from '../../src/database/stores/leader-store'
-import UnitStore from '../../src/database/stores/unit-store'
-import Upgrade1 from '../../src/database/upgrades/upgrade-1'
+import { Collection, Db } from 'mongodb'
+import { jest } from '@jest/globals'
+
+import DbConnector from '../../src/database/db-connector.js'
+import DlcStore from '../../src/database/stores/dlc-store.js'
+import EffectStore from '../../src/database/stores/effect-store.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import Upgrade1 from '../../src/database/upgrades/upgrade-1.js'
 
 describe('upgrade-1', () => {
   it('calls to create resource collection and indexes', async () => {
-    const debugSpy = jest.fn().mockImplementation()
-    Upgrade1.logger = {
-      debug: debugSpy,
-    } as any
-    const createCollectionSpy = jest.fn().mockImplementation()
-    const createIndexSpy = jest.fn().mockImplementation()
+    const debugSpy = jest.spyOn(Upgrade1['logger'], 'debug').mockImplementation(() => {})
+    const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
+    const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({
       createCollection: createCollectionSpy,
       createIndex: createIndexSpy,

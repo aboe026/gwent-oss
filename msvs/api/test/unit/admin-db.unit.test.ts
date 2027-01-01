@@ -1,5 +1,8 @@
-import AdminDb from '../../src/database/upgrades/admin-db'
-import DbConnector from '../../src/database/db-connector'
+import type { Db } from 'mongodb'
+import { jest } from '@jest/globals'
+
+import AdminDb from '../../src/database/upgrades/admin-db.js'
+import DbConnector from '../../src/database/db-connector.js'
 
 describe('admin-db', () => {
   describe('getDatabaseVersion', () => {
@@ -46,7 +49,7 @@ describe('admin-db', () => {
 async function testGetDatabaseVersion({ traceEnabled }: { traceEnabled?: boolean }) {
   const version = '9.0.8'
   const db = {
-    command: jest.fn().mockResolvedValue({
+    command: jest.fn<Db['command']>().mockResolvedValue({
       version,
     }),
   }
@@ -54,11 +57,8 @@ async function testGetDatabaseVersion({ traceEnabled }: { traceEnabled?: boolean
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const traceSpy = jest.fn().mockImplementation()
-  AdminDb['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(AdminDb.getDatabaseVersion()).resolves.toEqual(version)
 
@@ -87,7 +87,7 @@ async function testGetDatabaseVersion({ traceEnabled }: { traceEnabled?: boolean
 async function testGetFeatureCompatibilityVersion({ traceEnabled }: { traceEnabled?: boolean }) {
   const version = '9.0'
   const db = {
-    command: jest.fn().mockResolvedValue({
+    command: jest.fn<Db['command']>().mockResolvedValue({
       featureCompatibilityVersion: {
         version,
       },
@@ -97,11 +97,8 @@ async function testGetFeatureCompatibilityVersion({ traceEnabled }: { traceEnabl
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const traceSpy = jest.fn().mockImplementation()
-  AdminDb['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual(version)
 
@@ -141,7 +138,7 @@ async function testSetFeatureCompatibilityVersion({
 }) {
   const version = '9.0'
   const db = {
-    command: jest.fn().mockResolvedValue({
+    command: jest.fn<Db['command']>().mockResolvedValue({
       ok: resultOk,
     }),
   }
@@ -149,13 +146,9 @@ async function testSetFeatureCompatibilityVersion({
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  AdminDb['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(AdminDb['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AdminDb.setFeatureCompatibilityVersion(version)
   if (error) {

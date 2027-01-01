@@ -1,10 +1,10 @@
-import ApiClient from '../util/api-client'
-import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx'
-import { E2eHelper } from '../util/e2e-helper'
+import ApiClient from '../util/api-client.js'
+import { E2eCtx, getFixtureCtx, getScenario, getTestCtx } from '../util/e2e-ctx.js'
+import { E2eHelper } from '../util/e2e-helper.js'
 import { FactionKey, GamePlayer } from '@gwent-oss/node-client'
 import { FILTER_FIELD } from '@gwent-oss/graphql-schema/games-filter'
-import GamesPage, { GameInList } from '../page-objects/games-page'
-import LoginPage from '../page-objects/login-page'
+import GamesPage, { GameInList } from '../page-objects/games-page.js'
+import LoginPage from '../page-objects/login-page.js'
 
 interface GamesFilterTestCtx extends E2eCtx {
   username1: string

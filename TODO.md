@@ -12,7 +12,6 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
-- ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
 - fix occurrences for some cards to be correct
 - update text on abilities to be clearer
 - Medic sometimes does not show all cards that can be revived?
@@ -124,6 +123,8 @@ Existing problems in the codebase that need to be fixed.
 - move all config files (prettier, eslint, docker, jest) to `.config` directory
 - look into why cookie doesn't persist with first "yarn start" but does with "yarn watch" (or "yarn start" after "yarn watch")
 - dynamically set scenario name for e2e tests based on their fixture name, have it set on context
+- functional tests for env lib
+- do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?
 - run index analyzer during func tests?
 - change artStyle to 0 based indexing?
 - change game.round to 0 based indexing? especially since no longer rely on value of "0" to be before game starts (relying strickly on game status for that)
@@ -144,6 +145,7 @@ Existing problems in the codebase that need to be fixed.
 - split builds from tests (e2e, unit/func?). Shortens builds time and allows for easier e2e re-run if flaky
   - how to "pass" images from main build to e2e job? Just save it in local docker registry, and not push it to the private one?
   - multiple checks in GitHub PR
+- try to remove as many `as any` type casts as possible
 - why does jest have delay now? new tsconfig.test.json?
 
 ## Features
@@ -217,7 +219,7 @@ Bugs found in external dependencies that have not been resolved (and require wor
 
 | Description                                                                                                                                                                                                              | Workaround                                                                                                                                                                                                                  | Issue Link                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Webpack cannot reference parent yarn workspace g:ts-node script                                                                                                                                                          | Need to list duplicate `ts-node` devDependency in [msvs/ui/libs/client/package.json](./msvs/ui/libs/client/package.json)                                                                                                    | https://github.com/TypeStrong/ts-loader/issues/1510 |
+| Webpack cannot reference parent yarn workspace g:tsx script                                                                                                                                                              | Need to list duplicate `tsx` devDependency in [msvs/ui/libs/client/package.json](./msvs/ui/libs/client/package.json)                                                                                                        | https://github.com/TypeStrong/ts-loader/issues/1510 |
 | Webpack cannot use typescript references in webpack.config.ts without first building references                                                                                                                          | Need to have `yarn g:tsc --build` before webpack commands in [msvs/ui/libs/client/package.json](./msvs/ui/libs/client/package.json) `build` script (and have to run `yarn g:rimraf build/src` after webpack build finishes) | https://github.com/webpack/webpack/issues/16324     |
 | Nodemon not restarting on file creation                                                                                                                                                                                  | Need to run `yarn build` in [msvs/api](./msvs/api/) before running `yarn watch` for first time                                                                                                                              | https://github.com/remy/nodemon/issues/2074         |
 | TestCafe not working on TypeScript files                                                                                                                                                                                 | Need to run `yarn build` on e2e TypeScript files and have TestCafe run using the compiled javascript                                                                                                                        |                                                     |

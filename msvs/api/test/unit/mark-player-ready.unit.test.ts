@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready'
-import deepClone from '../util/deep-clone'
-import TestUtil from '../util/test-util'
+import MarkPlayerReady from '../../src/graphql/resolvers/mutations/ready/mark-player-ready.js'
+import deepClone from '../util/deep-clone.js'
+import TestUtil from '../util/test-util.js'
 
 describe('mark-player-ready', () => {
   const logPrefix = 'test-log-prefix'
@@ -227,17 +228,11 @@ function testMarkPlayerReady({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  MarkPlayerReady['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(MarkPlayerReady['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(MarkPlayerReady['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(MarkPlayerReady['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(MarkPlayerReady['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(MarkPlayerReady['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const origGame = deepClone(game)
 
   if (error) {

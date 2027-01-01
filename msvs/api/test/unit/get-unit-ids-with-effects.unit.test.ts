@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
 import { EffectDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect'
-import TestUtil from '../util/test-util'
+import getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-unit-ids-with-effects', () => {
   describe('getUnitIdsWithEffect', () => {

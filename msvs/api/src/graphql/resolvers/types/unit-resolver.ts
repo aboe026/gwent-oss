@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Combat, Effect, Unit } from '@gwent-oss/graphql-schema/resolver-typings'
@@ -9,22 +9,22 @@ import {
   FactionDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import DlcResolver from './dlc-resolver'
-import DlcStore from '../../../database/stores/dlc-store'
-import EffectResolver from './effect-resolver'
-import EffectStore from '../../../database/stores/effect-store'
-import FactionResolver from './faction-resolver'
-import FactionStore from '../../../database/stores/faction-store'
+import DlcResolver from './dlc-resolver.js'
+import DlcStore from '../../../database/stores/dlc-store.js'
+import EffectResolver from './effect-resolver.js'
+import EffectStore from '../../../database/stores/effect-store.js'
+import FactionResolver from './faction-resolver.js'
+import FactionStore from '../../../database/stores/faction-store.js'
 import { getUniqueItems, toTitleCase } from '@gwent-oss/utils'
-import { prettyPrintList } from '../../../util/string-util'
-import UnitStore from '../../../database/stores/unit-store'
-import Verifier from '../../../util/verifier'
+import { prettyPrintList } from '../../../util/string-util.js'
+import UnitStore from '../../../database/stores/unit-store.js'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert Unit database objects to their GraphQL equivalent.
  */
 export default class UnitResolver {
-  private static logger = getLogger('UnitResolver')
+  private static logger = log4js.getLogger('UnitResolver')
 
   /**
    * Converts a single Unit database object to a single Unit GraphQL object.

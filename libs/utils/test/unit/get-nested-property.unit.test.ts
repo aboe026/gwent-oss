@@ -1,4 +1,4 @@
-import getNestedProperty from '../../src/get-nested-property'
+import getNestedProperty from '../../src/get-nested-property.js'
 
 describe('getNestedProperty', () => {
   it('returns undefined if undefined', () => {

@@ -1,8 +1,8 @@
 import type { Configuration } from 'webpack'
 import CopyWebpackPlugin from 'copy-webpack-plugin'
-import { fileURLToPath } from 'url'
+import { fileURLToPath } from 'node:url'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
-import path from 'path'
+import path from 'node:path'
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import WebpackShellPluginNext from 'webpack-shell-plugin-next'
 

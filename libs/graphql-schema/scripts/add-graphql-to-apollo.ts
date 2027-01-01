@@ -1,15 +1,15 @@
-import fs from 'fs/promises'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 /**
  * Adds an additional export to the index file for apollo typings
  * So frontend code has access to Documents and gql/fragment-masking in single import
  */
 ;(async () => {
-  const indexFilePath = path.join(__dirname, '..', 'generated', 'apollo', 'index.ts')
+  const indexFilePath = path.join(import.meta.dirname, '..', 'generated', 'apollo', 'index.ts')
   await ensureLineInFile({
     filePath: indexFilePath,
-    line: 'export * from "./graphql";',
+    line: 'export * from "./graphql.js";',
   })
 })().catch((err) => {
   console.error(err)

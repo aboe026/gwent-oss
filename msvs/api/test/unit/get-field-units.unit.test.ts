@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb'
 
 import { Combat, FieldUnitDbObject, GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import TestUtil from '../util/test-util'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import TestUtil from '../util/test-util.js'
 
 describe('GetFieldUnits', () => {
   describe('getFieldUnit', () => {

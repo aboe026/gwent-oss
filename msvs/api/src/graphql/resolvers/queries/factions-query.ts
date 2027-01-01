@@ -1,18 +1,18 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { Faction, QueryFactionsArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionResolver from '../types/faction-resolver'
-import FactionStore from '../../../database/stores/faction-store'
-import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import FactionResolver from '../types/faction-resolver.js'
+import FactionStore from '../../../database/stores/faction-store.js'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class for executing the factions GraphQL Query.
  */
 export default class FactionsQuery {
-  private static logger = getLogger('FactionsQuery')
+  private static logger = log4js.getLogger('FactionsQuery')
 
   /**
    * Gets all Factions available.

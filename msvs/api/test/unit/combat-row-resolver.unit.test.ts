@@ -1,8 +1,10 @@
-import CombatRowResolver from '../../src/graphql/resolvers/types/combat-row-resolver'
+import { jest } from '@jest/globals'
+
+import CombatRowResolver from '../../src/graphql/resolvers/types/combat-row-resolver.js'
 import { FieldUnit } from '@gwent-oss/graphql-schema/resolver-typings'
-import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver'
+import FieldUnitResolver from '../../src/graphql/resolvers/types/field-unit-resolver.js'
 import { PlayerCombatRowDbObject, Unit } from '@gwent-oss/graphql-schema/database-typings'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('combat-row-resolver', () => {
   describe('fromObject', () => {

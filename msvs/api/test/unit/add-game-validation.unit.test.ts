@@ -1,13 +1,15 @@
-import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation'
+import { jest } from '@jest/globals'
+
+import AddGameValidation from '../../src/graphql/resolvers/mutations/add-game/add-game-validation.js'
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { MutationAddGameArgs, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../src/graphql/permissions'
+import Permissions from '../../src/graphql/permissions.js'
 import { PLAYER_COUNTS } from '@gwent-oss/constants'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
-import UserStore from '../../src/database/stores/user-store'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('add-game-validation', () => {
   const user = TestUtil.getDbUser({})
@@ -129,7 +131,7 @@ async function testAddGameValidation({
       return isAuthenticatedResponse
     }
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const userStoreGetByNamesSpy = jest.spyOn(UserStore, 'getByNames')
   if (opponents) {
     userStoreGetByNamesSpy.mockResolvedValue(opponents)
@@ -140,13 +142,9 @@ async function testAddGameValidation({
       userResolverFromObjectSpy.mockReturnValueOnce(resolvedOpponent)
     }
   }
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  AddGameValidation['logger'] = {
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const warnSpy = jest.spyOn(AddGameValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddGameValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddGameValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   let error = expectedError
   if (!error && isAuthenticatedResponse instanceof Error) {

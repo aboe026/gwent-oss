@@ -1,11 +1,17 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { DeckDbObject, DeckUnitDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck'
+import deepClone from '../util/deep-clone.js'
 import { STARTING_HAND_SIZE } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
-import * as utils from '@gwent-oss/utils'
+import TestUtil from '../util/test-util.js'
+
+const getRandomSubsetSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomSubset: getRandomSubsetSpy,
+}))
+
+const { default: SetGameDeck } = await import('../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js')
 
 describe('set-game-deck', () => {
   describe('setGameDeck', () => {
@@ -222,16 +228,11 @@ function testSetGameDeck({
   errorCalls?: string[][]
   debugCalls?: string[][]
 }) {
-  const getRandomSubsetSpy = jest.spyOn(utils, 'getRandomSubset')
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  SetGameDeck['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-  } as any
+  const errorSpy = jest.spyOn(SetGameDeck['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetGameDeck['logger'], 'debug').mockImplementation(() => {})
   const origGame = deepClone(game)
   const origDeck = deepClone(deck)
 

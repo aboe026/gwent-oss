@@ -1,15 +1,16 @@
 {
   "name": "@gwent-oss/test-utils",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "Utility functions for tests",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {
     "build": "yarn g:tsc --build",
     "build-all": "yarn g:recurse @gwent-oss/test-utils run build",
     "clean": "yarn g:rimraf build",
-    "coverage-view": "yarn g:ts-node src/open-in-browser.ts",
+    "coverage-view": "yarn g:tsx src/open-in-browser.ts",
     "lint": "yarn g:lint",
     "lint:fix": "yarn g:lint-fix",
     "watch": "yarn g:tsc --watch"

@@ -1,12 +1,12 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addDeck, addGame, addUser, getGame, getGameDeck, ready, redraw, setDeck } from './util/graphql-util'
+import { addDeck, addGame, addUser, getGame, getGameDeck, ready, redraw, setDeck } from './util/graphql-util.js'
 import { DeckUnit, FactionKey, GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
-import { expectizeGame, expectizeGamePlayer, expectizePlayerRound } from './util/expect-util'
-import { getDeckUnitFragment } from './util/fragment-util'
+import { expectizeGame, expectizeGamePlayer, expectizePlayerRound } from './util/expect-util.js'
+import { getDeckUnitFragment } from './util/fragment-util.js'
 import { MAX_REDRAWS, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('redraw-mutation', () => {
   describe('redraw', () => {

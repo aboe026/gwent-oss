@@ -1,8 +1,9 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import SetTurnForNextRound from '../../src/graphql/resolvers/mutations/play-pass/set-turn-for-next-round'
-import TestUtil from '../util/test-util'
+import SetTurnForNextRound from '../../src/graphql/resolvers/mutations/play-pass/set-turn-for-next-round.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-turn-for-next-round', () => {
   const userId = new ObjectId()
@@ -192,13 +193,9 @@ function testSetTurnForNextRound({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetTurnForNextRound['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(SetTurnForNextRound['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetTurnForNextRound['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetTurnForNextRound['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     SetTurnForNextRound.setTurnForNextRound({

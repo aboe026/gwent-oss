@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Game, GamePlayer, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import GamePlayerResolver from './game-player-resolver'
-import GameStore from '../../../database/stores/game-store'
-import GetFieldUnits from '../util/get-field-units'
-import getWeatherUnits from '../mutations/play-unit/get-weather-units'
-import ResolverUtil from '../resolver-util'
-import Verifier from '../../../util/verifier'
+import GamePlayerResolver from './game-player-resolver.js'
+import GameStore from '../../../database/stores/game-store.js'
+import GetFieldUnits from '../util/get-field-units.js'
+import getWeatherUnits from '../mutations/play-unit/get-weather-units.js'
+import ResolverUtil from '../resolver-util.js'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert Game database objects to their GraphQL equivalent.
  */
 export default class GameResolver {
-  private static logger = getLogger('GameResolver')
+  private static logger = log4js.getLogger('GameResolver')
 
   /**
    * Converts a single Game database object to a single Game GraphQL object.

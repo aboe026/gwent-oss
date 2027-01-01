@@ -1,16 +1,16 @@
 import { Document, Filter, FindOptions, ObjectId, UpdateFilter, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { STARTING_LIVES } from '@gwent-oss/constants'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for Games a User creates.
  */
 export default class GameStore extends Store {
   static readonly COLLECTION_NAME = 'games'
-  private static logger = getLogger('GameStore')
+  private static logger = log4js.getLogger('GameStore')
 
   /**
    * Adds a game for users to play in the database.

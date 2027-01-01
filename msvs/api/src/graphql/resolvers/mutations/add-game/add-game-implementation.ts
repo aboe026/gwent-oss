@@ -1,14 +1,14 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../../../database/stores/game-store'
-import { ValidatedAddGame } from './add-game-validation'
+import GameStore from '../../../../database/stores/game-store.js'
+import { ValidatedAddGame } from './add-game-validation.js'
 
 /**
  * A class for implementing the addGame GraphQL Mutation.
  */
 export default class AddGameImplementation {
-  private static logger = getLogger('AddGameImplementation')
+  private static logger = log4js.getLogger('AddGameImplementation')
 
   /**
    * Add a Game for a user, saving it to the database.

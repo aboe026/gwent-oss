@@ -1,6 +1,6 @@
-import { access, appendFile, readFile } from 'fs/promises'
+import { access, appendFile, readFile } from 'node:fs/promises'
 import type { AggregatedResult, Config, Reporter } from '@jest/reporters'
-import path from 'path'
+import path from 'node:path'
 
 /**
  * A class defining a custom reporter for Jest in order to add dark mode to lcov HTML files.
@@ -60,7 +60,7 @@ export async function addDarkMode({
   maxWaitMilliseconds?: number
 }) {
   const baseCssPath = path.join(coverageDirectory, 'lcov-report', 'base.css')
-  const darkModeCss = await readFile(path.join(__dirname, 'dark-mode.css'), {
+  const darkModeCss = await readFile(path.join(import.meta.dirname, 'dark-mode.css'), {
     encoding: 'utf-8',
   })
   await waitForFileToExist({

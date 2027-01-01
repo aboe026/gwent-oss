@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -12,13 +12,13 @@ import {
 } from '@gwent-oss/graphql-schema/database-typings'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType, GameUnitType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../resolver-util'
+import { ImpactsByUnitId } from '../../resolver-util.js'
 
 /**
  * A class for determining the impact the Horn effect has on units effectiveStrength.
  */
 export default class EffectHorn {
-  private static logger = getLogger('EffectHorn')
+  private static logger = log4js.getLogger('EffectHorn')
 
   /**
    * Applies Horn effect to eligible units, increasing their effectiveStrenth by a factor of 2 if any Horn effects them. Does not compound with multiple horns.

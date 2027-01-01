@@ -1,4 +1,6 @@
-import CorsUtil from '../../src/util/cors-util'
+import { jest } from '@jest/globals'
+
+import CorsUtil from '../../src/util/cors-util.js'
 
 describe('cors-util', () => {
   describe('resolveCorsOrigin', () => {
@@ -57,10 +59,7 @@ function testTesolveCorsOrigin({
   expected: string
   debugCalls?: string[][]
 }) {
-  const traceSpy = jest.fn().mockImplementation()
-  CorsUtil['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(CorsUtil['logger'], 'trace').mockImplementation(() => {})
 
   expect(CorsUtil.resolveCorsOrigin(corsOrigin)).toEqual(expected)
 

@@ -1,14 +1,15 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Faction, GamePlayer, Leader, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver'
+import FactionResolver from '../../src/graphql/resolvers/types/faction-resolver.js'
 import { GamePlayerDbObject, GameStatus, GameUnitOrigin } from '@gwent-oss/graphql-schema/database-typings'
-import GamePlayerResolver from '../../src/graphql/resolvers/types/game-player-resolver'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
+import GamePlayerResolver from '../../src/graphql/resolvers/types/game-player-resolver.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import PlayerRoundResolver from '../../src/graphql/resolvers/types/player-round-resolver'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import PlayerRoundResolver from '../../src/graphql/resolvers/types/player-round-resolver.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('game-player-resolver', () => {
   describe('fromObject', () => {
@@ -613,10 +614,7 @@ async function testResolveFromObject({
     users: users || resolvedUsers,
   })
   const playerRoundsFromArraySpy = jest.spyOn(PlayerRoundResolver, 'fromArray').mockResolvedValue([])
-  const errorSpy = jest.fn().mockImplementation()
-  GamePlayerResolver['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(GamePlayerResolver['logger'], 'error').mockImplementation(() => {})
 
   const promise = GamePlayerResolver.fromObject({
     gameStatus,

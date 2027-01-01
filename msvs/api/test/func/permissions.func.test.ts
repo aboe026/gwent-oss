@@ -9,7 +9,7 @@ import {
   getUnitsInput,
   ready,
   setDeck,
-} from './util/graphql-util'
+} from './util/graphql-util.js'
 import { Combat, FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
 import {
   getDeckFragment,
@@ -21,9 +21,9 @@ import {
   getSettingFragment,
   getUnitFragment,
   getUserFragment,
-} from './util/fragment-util'
+} from './util/fragment-util.js'
 import { NOT_AUTHENTICATED_MESSAGE, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import schema from '../../src/graphql/executable-schema'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('permissions', () => {
   describe('query', () => {

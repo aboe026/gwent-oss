@@ -1,13 +1,14 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MAX_REDRAWS } from '@gwent-oss/constants'
 import { MutationRedrawArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import RedrawValidation, { ValidatedRedraw } from '../../src/graphql/resolvers/mutations/redraw/redraw-validation'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import RedrawValidation, { ValidatedRedraw } from '../../src/graphql/resolvers/mutations/redraw/redraw-validation.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('redraw-validation', () => {
   const user = TestUtil.getDbUser({})
@@ -196,7 +197,7 @@ async function testRedrawValidation({
       isGamePlayerSpy.mockResolvedValue(isGamePlayerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds')
   verifyMongoIdsSpy.mockImplementation(() => {
     if (verifyMongoIdsError) {
@@ -208,10 +209,7 @@ async function testRedrawValidation({
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn().mockImplementation()
-  RedrawValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(RedrawValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = RedrawValidation.redrawValidation(args, context, null as any)
   if (expected instanceof Error) {

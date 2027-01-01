@@ -1,24 +1,24 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
-import EventManager from '../../../event-manager'
+import EventManager from '../../../event-manager.js'
 import { FactionKey, GameDbObject, GameDeckDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import FactionScoiaTaelAbility from '../set-order/faction-scoiatael-ability'
-import FactionStore from '../../../../database/stores/faction-store'
+import FactionScoiaTaelAbility from '../set-order/faction-scoiatael-ability.js'
+import FactionStore from '../../../../database/stores/faction-store.js'
 import { Game } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameResolver from '../../types/game-resolver'
-import GameStore from '../../../../database/stores/game-store'
+import GameResolver from '../../types/game-resolver.js'
+import GameStore from '../../../../database/stores/game-store.js'
 import { getDuplicateItems, randomizeOrder } from '@gwent-oss/utils'
-import initializeNewRound from './initialize-new-round'
-import { OrderSetPayload } from '../../subscription-resolver'
-import PresentableError from '../../../../util/presentable-error'
+import initializeNewRound from './initialize-new-round.js'
+import { OrderSetPayload } from '../../subscription-resolver.js'
+import PresentableError from '../../../../util/presentable-error.js'
 import { PubSubEvents } from '@gwent-oss/constants'
 
 /**
  * A class used to set the turn order on a game.
  */
 export default class SetGameTurnOrder {
-  private static logger = getLogger('SetGameTurnOrder')
+  private static logger = log4js.getLogger('SetGameTurnOrder')
 
   /**
    * Sets the player turn order for a game.

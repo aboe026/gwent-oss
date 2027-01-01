@@ -1,7 +1,7 @@
 import { Selector, t } from 'testcafe'
 
 import { Combat, EffectKey, Faction, Leader } from '@gwent-oss/node-client'
-import E2eUtil from '../util/e2e-util'
+import E2eUtil from '../util/e2e-util.js'
 import { HTML_CLASSES, HTML_IDS, ROUTES } from '@gwent-oss/constants'
 import { SORT_FIELD } from '@gwent-oss/graphql-schema/deck-filter'
 

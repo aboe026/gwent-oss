@@ -3,8 +3,8 @@ import { ObjectId } from 'mongodb'
 import {
   mergePlayersToDeckUnitDbObjects,
   PlayersToDeckUnitDbObjects,
-} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/mutations/util/players-to-deck-units.js'
+import TestUtil from '../util/test-util.js'
 
 describe('players-to-deck-units', () => {
   describe('mergePlayersToDeckUnitDbObjects', () => {

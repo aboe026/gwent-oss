@@ -1,12 +1,25 @@
-import path from 'path'
+import { jest } from '@jest/globals'
+import path from 'node:path'
 
-import env from '../../src/env'
-import * as getEnv from '@gwent-oss/env'
+const getEnvSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/env', () => ({
+  default: getEnvSpy,
+  NODE_ENV: {
+    Dev: 'development',
+    Prod: 'production',
+  },
+  bool: jest.fn(),
+  num: jest.fn(),
+  port: jest.fn(),
+  str: jest.fn(),
+  url: jest.fn(),
+}))
+
+const { default: env } = await import('../../src/env.js')
 
 describe('env', () => {
   it('sets dotEnvFilePath to empty string if NODE_ENV is production', () => {
-    const getEnvSpy = jest.spyOn(getEnv, 'default')
-    process.env.NODE_ENV = getEnv.NODE_ENV.Prod
+    process.env.NODE_ENV = 'production'
 
     env()
 
@@ -20,15 +33,14 @@ describe('env', () => {
     ])
   })
   it('sets dotEnvFilePath to env file if NODE_ENV is development', () => {
-    const getEnvSpy = jest.spyOn(getEnv, 'default')
-    process.env.NODE_ENV = getEnv.NODE_ENV.Dev
+    process.env.NODE_ENV = 'development'
 
     env()
 
     expect(getEnvSpy.mock.calls).toEqual([
       [
         {
-          dotEnvFilePath: path.join(__dirname, '..', '..', '.env'),
+          dotEnvFilePath: path.join(import.meta.dirname, '..', '..', '.env'),
           specs: expect.any(Object),
         },
       ],

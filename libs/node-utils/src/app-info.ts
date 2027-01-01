@@ -1,14 +1,14 @@
-import fs from 'fs/promises'
-import { getLogger } from 'log4js'
-import path from 'path'
+import fs from 'node:fs/promises'
+import log4js from 'log4js'
+import path from 'node:path'
 
-import fileExists from './file-exists'
+import fileExists from './file-exists.js'
 
 /**
  * A class for getting information about the currently running instance of gwent-oss.
  */
 export default class AppInfo {
-  private static logger = getLogger('AppInfo')
+  private static logger = log4js.getLogger('AppInfo')
 
   /**
    * Resolves path of the file containing information about the application.

@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   Combat,
@@ -9,22 +9,22 @@ import {
   GameUnitDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import EffectAvenger from './effect-avenger'
-import EffectDecoy from './effect-decoy'
-import EffectMardroeme from './effect-mardroeme'
-import EffectMedic from './effect-medic'
-import EffectMuster, { MusteredOrigins } from './effect-muster'
-import EffectScorch from './effect-scorch'
-import EffectSpy from './effect-spy'
-import EffectWeather from './effect-weather'
-import { ImpactsByUnitId } from '../../resolver-util'
-import { PlayersToDeckUnitDbObjects, mergePlayersToDeckUnitDbObjects } from '../util/players-to-deck-units'
+import EffectAvenger from './effect-avenger.js'
+import EffectDecoy from './effect-decoy.js'
+import EffectMardroeme from './effect-mardroeme.js'
+import EffectMedic from './effect-medic.js'
+import EffectMuster, { MusteredOrigins } from './effect-muster.js'
+import EffectScorch from './effect-scorch.js'
+import EffectSpy from './effect-spy.js'
+import EffectWeather from './effect-weather.js'
+import { ImpactsByUnitId } from '../../resolver-util.js'
+import { PlayersToDeckUnitDbObjects, mergePlayersToDeckUnitDbObjects } from '../util/players-to-deck-units.js'
 
 /**
  * A class for altering the units present on the battlefield due to a player move.
  */
 export default class BattlefieldUpdates {
-  private static logger = getLogger('BattlefieldUpdates')
+  private static logger = log4js.getLogger('BattlefieldUpdates')
 
   /**
    * Modifies the battlefield of the current round in a game due to the deployment of a new unit. Other units on or off the battlefield may be impacted by unit effects.

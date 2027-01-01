@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/graphql-schema",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "Schema definitions for GraphQL API",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "typesVersions": {
@@ -39,14 +40,14 @@
     "./context": "./build/src/context.js"
   },
   "scripts": {
-    "add-graphql-to-apollo": "yarn g:ts-node scripts/add-graphql-to-apollo.ts",
+    "add-graphql-to-apollo": "yarn g:tsx scripts/add-graphql-to-apollo.ts",
     "build": "yarn g:npm-run-all --sequential build-codegen build-node",
     "build-all": "yarn g:recurse @gwent-oss/graphql-schema run build",
     "build-codegen": "graphql-codegen --config codegen.ts",
     "build-node": "yarn g:tsc --build",
     "clean": "yarn g:rimraf build coverage generated results tsconfig.tsbuildinfo",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "test-unit": "yarn g:jest --test-type=unit",
     "watch": "yarn g:npm-run-all --parallel watch-codegen watch-node",
@@ -74,6 +75,7 @@
     "@graphql-codegen/typescript-operations": "5.1.0",
     "@graphql-codegen/typescript-resolvers": "5.1.7",
     "@graphql-tools/schema": "11.0.10",
+    "@jest/globals": "30.5.2",
     "@parcel/watcher": "2.6.0",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",

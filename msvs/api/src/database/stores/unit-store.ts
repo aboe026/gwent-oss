@@ -1,15 +1,15 @@
 import { Document, Filter, FilterOperators, FindOptions, ObjectId, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { Combat, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for Units a User can add to their Deck.
  */
 export default class UnitStore extends Store {
   static readonly COLLECTION_NAME = 'units'
-  private static logger = getLogger('UnitStore')
+  private static logger = log4js.getLogger('UnitStore')
 
   /**
    * Add a Unit to the database.

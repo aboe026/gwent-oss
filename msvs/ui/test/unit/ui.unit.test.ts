@@ -1,28 +1,41 @@
-import express from 'express'
-import path from 'path'
+import type express from 'express'
+import { jest } from '@jest/globals'
+import path from 'node:path'
 
-import ClientUtil from '../../src/client-util'
-import * as env from '../../src/env'
-import * as nodeUtils from '@gwent-oss/node-utils'
+import { AppInfo, fileExists } from '@gwent-oss/node-utils'
+import ClientUtil from '../../src/client-util.js'
+import pkgJson from '../../package.json' with { type: 'json' }
 import { startupText } from '@gwent-oss/utils'
-import Ui from '../../src/ui'
-import { version } from '../../package.json'
 
-jest.mock('express', () => {
-  return jest.fn().mockImplementation(() => {
-    return {
-      static: jest.fn().mockImplementation(),
-    }
-  })
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const fileExistsSpy = jest.fn<typeof fileExists>()
+const getBuildNumberSpy = jest.fn<typeof AppInfo.getBuildNumber>()
+jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
+  fileExists: fileExistsSpy,
+  AppInfo: {
+    getBuildNumber: getBuildNumberSpy,
+  },
+}))
+const staticSpy = jest.fn<typeof express.static>()
+const expressSpy = Object.assign(jest.fn<typeof express>(), {
+  static: staticSpy,
 })
+jest.unstable_mockModule('express', () => ({
+  default: expressSpy,
+}))
+
+const { default: Ui } = await import('../../src/ui.js')
 
 describe('ui', () => {
   describe('run', () => {
     it('calls to other class methods and initializes express app', async () => {
-      const printStartupInfoSpy = jest.spyOn(Ui as any, 'printStartupInfo').mockImplementation()
-      const configureClientDirSpy = jest.spyOn(Ui as any, 'configureClientDir').mockImplementation()
-      const configureImagesSpy = jest.spyOn(Ui as any, 'configureImages').mockImplementation()
-      const serveSpy = jest.spyOn(Ui as any, 'serve').mockImplementation()
+      const printStartupInfoSpy = jest.spyOn(Ui as any, 'printStartupInfo').mockResolvedValue(undefined)
+      const configureClientDirSpy = jest.spyOn(Ui as any, 'configureClientDir').mockResolvedValue(undefined)
+      const configureImagesSpy = jest.spyOn(Ui as any, 'configureImages').mockResolvedValue(undefined)
+      const serveSpy = jest.spyOn(Ui as any, 'serve').mockResolvedValue(undefined)
       expect(Ui['app']).toEqual(undefined)
 
       await expect(Ui.run()).resolves.toEqual(undefined)
@@ -31,7 +44,7 @@ describe('ui', () => {
       expect(configureClientDirSpy.mock.calls).toEqual([[]])
       expect(configureImagesSpy.mock.calls).toEqual([[]])
       expect(serveSpy.mock.calls).toEqual([[]])
-      expect((express as any).mock.calls).toEqual([[]])
+      expect(expressSpy.mock.calls).toEqual([[]])
     })
   })
   describe('printStartupInfo', () => {
@@ -40,25 +53,24 @@ describe('ui', () => {
       const appInfoFilePath = 'app-info-file-path.json'
       const nodeEnv = 'DEBUG'
       const logLevel = 'INFO'
-      const getBuildNumberSpy = jest.spyOn(nodeUtils.AppInfo, 'getBuildNumber').mockResolvedValue(buildNumber)
-      jest.spyOn(env, 'default').mockReturnValue({
+      getBuildNumberSpy.mockResolvedValue(buildNumber)
+      envSpy.mockReturnValue({
         APP_INFO_FILE_PATH: appInfoFilePath,
         NODE_ENV: nodeEnv,
         LOG_LEVEL: logLevel,
-      } as any)
-      const infoSpy = jest.fn().mockImplementation()
-      const debugSpy = jest.fn().mockImplementation()
-      const traceSpy = jest.fn().mockImplementation()
-      Ui['logger'] = {
-        info: infoSpy,
-        debug: debugSpy,
-        trace: traceSpy,
-      } as any
+      })
+      const infoSpy = jest.spyOn(Ui['logger'], 'info').mockImplementation(() => {})
+      const debugSpy = jest.spyOn(Ui['logger'], 'debug').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
 
       await expect(Ui['printStartupInfo']()).resolves.toEqual(undefined)
 
       expect(getBuildNumberSpy.mock.calls).toEqual([[appInfoFilePath]])
-      expect(infoSpy.mock.calls).toEqual([[startupText], [`Version: "${version}"`], [`LOG_LEVEL: "${logLevel}"`]])
+      expect(infoSpy.mock.calls).toEqual([
+        [startupText],
+        [`Version: "${pkgJson.version}"`],
+        [`LOG_LEVEL: "${logLevel}"`],
+      ])
       expect(debugSpy.mock.calls).toEqual([[`Build: "${buildNumber}"`]])
       expect(traceSpy.mock.calls).toEqual([[`NODE_ENV: "${nodeEnv}"`]])
     })
@@ -67,7 +79,7 @@ describe('ui', () => {
     it('calls to get client dir and set env vars', async () => {
       const clientDir = 'dir'
       const getDirectorySpy = jest.spyOn(ClientUtil, 'getDirectory').mockResolvedValue(clientDir)
-      const setEnvVarsSpy = jest.spyOn(ClientUtil, 'setEnvVars').mockImplementation()
+      const setEnvVarsSpy = jest.spyOn(ClientUtil, 'setEnvVars').mockResolvedValue(undefined)
       expect(Ui['clientDir']).toEqual(undefined)
 
       await expect(Ui['configureClientDir']()).resolves.toEqual(undefined)
@@ -91,7 +103,7 @@ describe('ui', () => {
       await testConfigureImages({
         imagesDir,
         fileExistsResponse: true,
-        resolvedImagesDir: path.join(__dirname, '..', '..', 'src', imagesDir),
+        resolvedImagesDir: path.join(import.meta.dirname, '..', '..', 'src', imagesDir),
       })
     })
     it('calls server to use images dir when absolute', async () => {
@@ -105,33 +117,31 @@ describe('ui', () => {
     it('configures app and listens', async () => {
       const clientDir = 'dir'
       Ui['clientDir'] = clientDir
-      const staticSpy = jest.fn().mockImplementation()
-      express.static = staticSpy as any
-      const useSpy = jest.fn().mockImplementation()
-      const sendFileSpy = jest.fn().mockImplementation()
-      const getSpy = jest.fn().mockImplementation((path, callback) => {
-        callback(undefined, {
-          sendFile: sendFileSpy,
+      const useSpy = jest.fn()
+      const sendFileSpy = jest.fn()
+      const getSpy = jest
+        .fn<(path: string, callback: (req: unknown, res: { sendFile: typeof sendFileSpy }) => void) => void>()
+        .mockImplementation((path, callback) => {
+          callback(undefined, {
+            sendFile: sendFileSpy,
+          })
         })
-      })
-      const listenSpy = jest.fn().mockImplementation((config, callback) => {
-        callback()
-      })
+      const listenSpy = jest
+        .fn<(config: { port: number }, callback: () => void) => void>()
+        .mockImplementation((config, callback) => {
+          callback()
+        })
       Ui['app'] = {
         use: useSpy,
         get: getSpy,
         listen: listenSpy,
       } as any
-      const infoSpy = jest.fn().mockImplementation()
-      const traceSpy = jest.fn().mockImplementation()
-      Ui['logger'] = {
-        info: infoSpy,
-        trace: traceSpy,
-      } as any
+      const infoSpy = jest.spyOn(Ui['logger'], 'info').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
       const port = 3000
-      const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+      envSpy.mockReturnValue({
         PORT: port,
-      } as any)
+      })
       const resolvedPath = 'resolved/path'
       const resolveSpy = jest.spyOn(path, 'resolve').mockReturnValue(resolvedPath)
 
@@ -169,21 +179,17 @@ async function testConfigureImages({
   resolvedImagesDir?: string
 }) {
   const imagesPath = imagesDir
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     IMAGES_DIR: imagesDir,
-  } as any)
-  const existsSpy = jest.spyOn(nodeUtils, 'fileExists').mockResolvedValue(fileExistsResponse)
-  const staticResult = 'static'
-  const staticSpy = jest.fn().mockReturnValue(staticResult)
-  express.static = staticSpy as any
-  const useSpy = jest.fn().mockImplementation()
+  })
+  fileExistsSpy.mockResolvedValue(fileExistsResponse)
+  const staticResult = jest.fn() as jest.MockedFunction<ReturnType<typeof express.static>>
+  staticSpy.mockReturnValue(staticResult)
+  const useSpy = jest.fn()
   Ui['app'] = {
     use: useSpy,
   } as any
-  const traceSpy = jest.fn().mockImplementation()
-  Ui['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
 
   const promise = Ui['configureImages']()
   if (error) {
@@ -193,7 +199,7 @@ async function testConfigureImages({
   }
 
   expect(envSpy.mock.calls).toEqual([[]])
-  expect(existsSpy.mock.calls).toEqual([[resolvedImagesDir || imagesPath]])
+  expect(fileExistsSpy.mock.calls).toEqual([[resolvedImagesDir || imagesPath]])
   expect(staticSpy.mock.calls).toEqual(error ? [] : [[resolvedImagesDir || imagesPath]])
   expect(useSpy.mock.calls).toEqual(error ? [] : [['/images', staticResult]])
   expect(traceSpy.mock.calls).toEqual([

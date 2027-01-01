@@ -1,10 +1,10 @@
 import { GraphQLError, graphql } from 'graphql'
 import { ObjectId } from 'mongodb'
 
-import { addUser } from './util/graphql-util'
+import { addUser } from './util/graphql-util.js'
 import { NOT_AUTHENTICATED_MESSAGE, PASSWORD_REQUIREMENTS, USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import { PASSWORD } from './util/func-constants'
-import schema from '../../src/graphql/executable-schema'
+import { PASSWORD } from './util/func-constants.js'
+import schema from '../../src/graphql/executable-schema.js'
 
 describe('user', () => {
   describe('add', () => {

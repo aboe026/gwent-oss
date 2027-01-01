@@ -1,7 +1,7 @@
 import { t } from 'testcafe'
 
-import DeckList, { DeckInfo } from '../components/deck-list'
-import E2eUtil from '../util/e2e-util'
+import DeckList, { DeckInfo } from '../components/deck-list.js'
+import E2eUtil from '../util/e2e-util.js'
 import { ROUTES } from '@gwent-oss/constants'
 
 export default class DecksPage {

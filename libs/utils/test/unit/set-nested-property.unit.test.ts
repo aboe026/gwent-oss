@@ -1,4 +1,4 @@
-import setNestedProperty from '../../src/set-nested-property'
+import setNestedProperty from '../../src/set-nested-property.js'
 
 describe('setNestedProperty', () => {
   describe('string value', () => {

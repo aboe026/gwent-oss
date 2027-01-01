@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -8,13 +8,13 @@ import {
   MoveFactionDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import UpdateHistory from '../util/update-history'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Northern Realms faction.
  */
 export default class FactionScoiaTaelAbility {
-  private static logger = getLogger('FactionScoiaTaelAbility')
+  private static logger = log4js.getLogger('FactionScoiaTaelAbility')
 
   /**
    * If applicable, trigger the faction ability for Northern Realms and move a random unit from undrawn into hand.

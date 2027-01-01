@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/node-utils",
-  "version": "0.31.0",
+  "version": "0.32.0",
+  "description": "Utility functions for non-browser Node.js",
   "author": "Adam Boe",
-  "description": "Utility functions for Node.js.",
+  "type": "module",
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "scripts": {
@@ -10,7 +11,7 @@
     "build-all": "yarn g:recurse @gwent-oss/node-utils run build",
     "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "test-unit": "yarn g:jest --test-type=unit",
     "watch": "yarn g:tsc --watch"
@@ -19,6 +20,7 @@
     "log4js": "6.9.1"
   },
   "devDependencies": {
+    "@jest/globals": "30.5.2",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",
     "jest-junit": "17.0.0",

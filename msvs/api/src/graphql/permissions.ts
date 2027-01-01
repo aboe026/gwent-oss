@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
@@ -8,16 +8,16 @@ import {
   GamePlayerDbObject,
   UserDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import DeckStore from '../database/stores/deck-store'
-import GameStore from '../database/stores/game-store'
+import DeckStore from '../database/stores/deck-store.js'
+import GameStore from '../database/stores/game-store.js'
 import { NOT_AUTHENTICATED_MESSAGE, NOT_AUTHORIZED_MESSAGE } from '@gwent-oss/constants'
-import PresentableError from '../util/presentable-error'
+import PresentableError from '../util/presentable-error.js'
 
 /**
  * A class to enforce permission requirements when performing GraphQL operations (Mutations/Queries).
  */
 export default class Permissions {
-  private static logger = getLogger('Permissions')
+  private static logger = log4js.getLogger('Permissions')
 
   /**
    * Check if a user is authenticated (has logged in).

@@ -1,11 +1,12 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { FactionDbObject, FactionKey, GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import FactionNilfgaardianEmpireAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-nilfgaardian-empire-ability'
-import FactionStore from '../../src/database/stores/faction-store'
+import FactionNilfgaardianEmpireAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-nilfgaardian-empire-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('FactionNilfgaardianEmpireAbility', () => {
   const logPrefix = 'log-prefix'
@@ -262,17 +263,11 @@ async function testAttemptAbility({
 
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const addMoveSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  const isTraceEnabledSpy = jest.fn().mockReturnValue(traceEnabled)
-  FactionNilfgaardianEmpireAbility['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: isTraceEnabledSpy,
-  } as any
+  const addMoveSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
+  const errorSpy = jest.spyOn(FactionNilfgaardianEmpireAbility['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(FactionNilfgaardianEmpireAbility['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(FactionNilfgaardianEmpireAbility['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(FactionNilfgaardianEmpireAbility['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = FactionNilfgaardianEmpireAbility.attemptAbility({ game, logPrefix })
   if (error) {

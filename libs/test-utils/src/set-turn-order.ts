@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import { getGame, updateGame } from './db-util'
+import { getGame, updateGame } from './db-util.js'
 
 /**
  * Sets the order of player turns for a game.

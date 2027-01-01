@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -10,12 +11,12 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn'
+import deepClone from '../util/deep-clone.js'
+import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn.js'
 import { EFFECT_OPERATOR } from '@gwent-oss/constants'
 import { EffectReasonType } from '@gwent-oss/graphql-schema'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('effect-horn', () => {
   describe('applyHorn', () => {
@@ -413,13 +414,9 @@ function testApplyHorn({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectHorn['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(EffectHorn['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectHorn['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectHorn['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectHorn.applyHorn({

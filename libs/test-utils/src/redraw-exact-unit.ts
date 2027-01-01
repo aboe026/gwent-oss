@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import { getGame, updateGame } from './db-util'
+import { getGame, updateGame } from './db-util.js'
 
 /**
  * Redraw a specific unit to a users game hand.

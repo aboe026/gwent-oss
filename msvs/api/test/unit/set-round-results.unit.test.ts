@@ -1,7 +1,9 @@
-import deepClone from '../util/deep-clone'
+import { jest } from '@jest/globals'
+
+import deepClone from '../util/deep-clone.js'
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import SetRoundResults from '../../src/graphql/resolvers/mutations/play-pass/set-round-results'
-import TestUtil from '../util/test-util'
+import SetRoundResults from '../../src/graphql/resolvers/mutations/play-pass/set-round-results.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-round-results', () => {
   describe('setRoundResults', () => {
@@ -443,12 +445,8 @@ function testSetRoundWinners({
   debugCalls: string[][]
   traceCalls: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetRoundResults['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(SetRoundResults['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetRoundResults['logger'], 'trace').mockImplementation(() => {})
   const origGame = deepClone(game)
 
   expect(

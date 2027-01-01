@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -13,14 +14,14 @@ import {
   MoveUnitDbObject,
   MoveUnitReasonDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { EffectReasonType, GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
-import PresentableError from '../../src/util/presentable-error'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
+import PresentableError from '../../src/util/presentable-error.js'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
 
 describe('update-history', () => {
   describe('newUnitDeployed', () => {
@@ -1711,9 +1712,9 @@ function testNewUnitDeployed({
   if (medicingUnit) {
     move.reason.unit = medicingUnit
   }
-  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
+  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const getFieldUnitDbObjectSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValueOnce(fieldUnit)
-  const newUnitIndirectSpy = jest.spyOn(UpdateHistory as any, 'newUnitIndirect').mockImplementation()
+  const newUnitIndirectSpy = jest.spyOn(UpdateHistory, 'newUnitIndirect').mockReturnValue()
   const newUnitIndirectCalls: any[][] = []
   if (musters[deckUnit.unit.toString()]) {
     for (const muster of musters[deckUnit.unit.toString()]) {
@@ -1815,10 +1816,7 @@ function testNewUnitDeployed({
     }
   }
 
-  const errorSpy = jest.fn().mockImplementation()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>
@@ -1966,11 +1964,8 @@ function testNewUnitIndirect({
   errorCalls?: string[][]
 }) {
   const getFieldUnitDbObjectSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValue(getFieldUnitResponse)
-  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory as any, 'addMoveToPlayer').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>
@@ -2063,10 +2058,7 @@ function testAddMoveToPlayer({
   error?: Error
   errorCalls?: string[][]
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>

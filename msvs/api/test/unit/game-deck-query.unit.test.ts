@@ -1,11 +1,12 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDeck, QueryGameDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameDeckQuery from '../../src/graphql/resolvers/queries/game-deck-query'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import GameDeckQuery from '../../src/graphql/resolvers/queries/game-deck-query.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 describe('game-deck-query', () => {
@@ -153,15 +154,10 @@ async function testGameDeck({
     }
   }
   const fromObjectSpy = jest.spyOn(GameDeckResolver, 'fromObject').mockResolvedValue(expected as any as GameDeck)
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  GameDeckQuery['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(GameDeckQuery['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(GameDeckQuery['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GameDeckQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GameDeckQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = GameDeckQuery.gameDeck(args, context, null as any)
   const error =

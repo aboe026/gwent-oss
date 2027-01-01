@@ -1,7 +1,9 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
-import LogoutValidation, { ValidatedLogout } from '../../src/graphql/resolvers/mutations/logout/logout-validation'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import LogoutValidation, { ValidatedLogout } from '../../src/graphql/resolvers/mutations/logout/logout-validation.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('logout-validation', () => {
   it('returns object if no user on context', () => {
@@ -32,7 +34,7 @@ describe('logout-validation', () => {
 })
 
 function testLogoutValidation({ context, expected }: { context: Context; expected: ValidatedLogout }) {
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
 
   expect(LogoutValidation.logoutValidation(context, null as any)).toEqual(expected)
 

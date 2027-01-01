@@ -1,8 +1,10 @@
+import { jest } from '@jest/globals'
+
 import { Deck, DeckUnit, GameDeck, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver'
-import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import TestUtil from '../util/test-util'
+import DeckResolver from '../../src/graphql/resolvers/types/deck-resolver.js'
+import DeckUnitResolver from '../../src/graphql/resolvers/types/deck-unit-resolver.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import TestUtil from '../util/test-util.js'
 
 describe('game-deck-resolver', () => {
   describe('fromObject', () => {
@@ -243,10 +245,7 @@ async function testResolveFromObject({
   if (deckResponse) {
     deckSpy.mockResolvedValue(deckResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  GameDeckResolver['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(GameDeckResolver['logger'], 'error').mockImplementation(() => {})
 
   const promise = GameDeckResolver.fromObject({
     gameDeck,

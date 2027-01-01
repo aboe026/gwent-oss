@@ -1,4 +1,4 @@
-import sortObjectArray, { getSortOrder } from '../../src/sort'
+import sortObjectArray, { getSortOrder } from '../../src/sort.js'
 
 describe('sort', () => {
   describe('sortObjectArray', () => {

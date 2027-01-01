@@ -1,4 +1,4 @@
-import toTitleCase from '../../src/to-title-case'
+import toTitleCase from '../../src/to-title-case.js'
 
 describe('toTitleCase', () => {
   it('returns empty string if given empty string', () => {

@@ -1,15 +1,15 @@
 import { Document, Filter, ObjectId, WithoutId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { EffectDbObject, EffectKey } from '@gwent-oss/graphql-schema/database-typings'
-import Store from './store'
+import Store from './store.js'
 
 /**
  * Factory for possible Effects that Units can have.
  */
 export default class EffectStore extends Store {
   static readonly COLLECTION_NAME = 'effects'
-  private static logger = getLogger('EffectStore')
+  private static logger = log4js.getLogger('EffectStore')
 
   /**
    * Adds an Effect to the database.

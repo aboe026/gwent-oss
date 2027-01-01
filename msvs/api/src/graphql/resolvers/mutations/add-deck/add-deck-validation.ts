@@ -1,24 +1,24 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckUnit, FactionDbObject, LeaderDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckUnitResolver from '../../types/deck-unit-resolver'
+import DeckUnitResolver from '../../types/deck-unit-resolver.js'
 import { FactionKey, MutationAddDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionStore from '../../../../database/stores/faction-store'
-import { GraphQLResolveInfo } from 'graphql'
-import LeaderStore from '../../../../database/stores/leader-store'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
-import UnitStore from '../../../../database/stores/unit-store'
+import FactionStore from '../../../../database/stores/faction-store.js'
+import LeaderStore from '../../../../database/stores/leader-store.js'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
+import UnitStore from '../../../../database/stores/unit-store.js'
 import { ValidateDeck } from '@gwent-oss/validators'
 
 /**
  * A class for validating the addDeck GraphQL Mutation.
  */
 export default class AddDeckValidation {
-  private static logger = getLogger('AddDeckValidation')
+  private static logger = log4js.getLogger('AddDeckValidation')
 
   /**
    * Validates the inputs for adding a new deck.

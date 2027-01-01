@@ -1,7 +1,8 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates'
-import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths'
+import BattlefieldUpdates from '../../src/graphql/resolvers/mutations/play-unit/battlefield-updates.js'
+import CalculateGameEffectiveStrengths from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js'
 import { Combat } from '@gwent-oss/graphql-schema/resolver-typings'
 import {
   DeckUnitDbObject,
@@ -14,16 +15,30 @@ import {
   ImpactDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../src/database/stores/game-store'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import * as getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster'
-import PlayUnitImplementation from '../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation'
-import * as setGameScores from '../../src/graphql/resolvers/mutations/util/set-game-scores'
-import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import GameStore from '../../src/database/stores/game-store.js'
+import getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import getUnitEffects from '../../src/graphql/resolvers/mutations/util/get-unit-effects.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { MusteredOrigins } from '../../src/graphql/resolvers/mutations/play-unit/effect-muster.js'
+import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
+
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+const getUnitEffectsSpy = jest.fn<typeof getUnitEffects>()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-unit-effects.js', () => ({
+  default: getUnitEffectsSpy,
+}))
+const setGameScoresSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/set-game-scores.js', () => ({
+  default: setGameScoresSpy,
+}))
+
+const { default: PlayUnitImplementation } =
+  await import('../../src/graphql/resolvers/mutations/play-unit/play-unit-implementation.js')
 
 describe('play-unit-implementation', () => {
   const logPrefix = 'log-prefix'
@@ -593,9 +608,8 @@ async function testPlayUnitImplementation({
   const unhands = {
     [new ObjectId().toString()]: [TestUtil.getDbDeckUnit({})],
   }
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default').mockResolvedValue(units)
-  const getUnitEffectsSpy = jest
-    .spyOn(getUnitEffects, 'default')
+  getRoundUnitsSpy.mockResolvedValue(units)
+  getUnitEffectsSpy
     .mockResolvedValueOnce([unitEffect])
     .mockResolvedValueOnce([musterEffect])
     .mockResolvedValueOnce([mardroemeEffect])
@@ -630,19 +644,15 @@ async function testPlayUnitImplementation({
       morales,
       weathers: scoreWeathers,
     })
-  const setGameScoresSpy = jest.spyOn(setGameScores, 'default').mockImplementation()
-  const updateHistorySpy = jest.spyOn(UpdateHistory, 'newUnitDeployed').mockImplementation()
+  setGameScoresSpy.mockReturnValue(undefined)
+  const updateHistorySpy = jest.spyOn(UpdateHistory, 'newUnitDeployed').mockReturnValue()
   const setNextTurnForCurrentRoundSpy = jest
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
-    .mockImplementation()
+    .mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  PlayUnitImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(PlayUnitImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(PlayUnitImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(PlayUnitImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = PlayUnitImplementation.playUnitImplementation({
     combat,

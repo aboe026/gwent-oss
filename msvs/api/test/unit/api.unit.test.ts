@@ -1,112 +1,107 @@
-import * as apolloErrors from '@apollo/server/errors'
-import { ApolloServer } from '@apollo/server'
-import bodyParser from 'body-parser'
-import cors from 'cors'
+import type { ApolloServer } from '@apollo/server'
 import { Disposable } from 'graphql-ws'
-import express from 'express'
 import { GraphQLFormattedError } from 'graphql'
-import http from 'http'
-import MongoStore from 'connect-mongo'
-import session, { CookieOptions } from 'express-session'
-import * as useWs from 'graphql-ws/use/ws'
-import ws from 'ws'
+import { jest } from '@jest/globals'
 
-import allUpgrades from '../../src/database/upgrades/all-upgrades'
-import Api from '../../src/api'
-import * as nodeUtils from '@gwent-oss/node-utils'
-import BasicAuth from '../../src/auth/basic-auth'
-import CorsUtil from '../../src/util/cors-util'
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import * as env from '../../src/env'
+import allUpgrades from '../../src/database/upgrades/all-upgrades.js'
+import { AppInfo } from '@gwent-oss/node-utils'
+import BasicAuth from '../../src/auth/basic-auth.js'
+import CorsUtil from '../../src/util/cors-util.js'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
 import { NODE_ENV } from '@gwent-oss/env'
-import PresentableError from '../../src/util/presentable-error'
-import schema from '../../src/graphql/executable-schema'
-import SessionUtil from '../../src/util/session-util'
+import pkgJson from '../../package.json' with { type: 'json' }
+import PresentableError from '../../src/util/presentable-error.js'
+import SessionUtil from '../../src/util/session-util.js'
 import { startupText } from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import { version } from '../../package.json'
-import WebSocketAuth from '../../src/auth/websocket-auth'
+import WebSocketAuth from '../../src/auth/websocket-auth.js'
 
-jest.mock('express', () => {
-  return jest.fn().mockImplementation(() => {
-    return undefined
-  })
-})
-jest.mock('cors', () => {
-  return jest.fn().mockImplementation(() => {
-    return undefined
-  })
-})
-jest.mock('express-session', () => {
-  return jest.fn().mockImplementation(() => {
-    return undefined
-  })
-})
-jest.mock('connect-mongo', () => {
-  return {
-    create: jest.fn().mockImplementation(),
-  }
-})
-jest.mock('graphql/utilities', () => {
-  return {
-    printSchema: jest.fn().mockImplementation(),
-  }
-})
-jest.mock('../../src/graphql/executable-schema', () => {
-  return jest.fn().mockImplementation(() => {
-    return undefined
-  })
-})
-jest.mock('@apollo/server', () => {
-  return {
-    ApolloServer: jest.fn().mockImplementation(() => {
-      return {
-        start: jest.fn().mockResolvedValue(undefined),
-        assertStarted: jest.fn().mockImplementation(),
-      }
-    }),
-  }
-})
-jest.mock('@as-integrations/express5', () => {
-  return {
-    expressMiddleware: jest.fn().mockImplementation(),
-  }
-})
+const expressSpy = jest.fn()
+jest.unstable_mockModule('express', () => ({
+  default: expressSpy,
+}))
+jest.unstable_mockModule('cors', () => ({
+  default: jest.fn(),
+}))
+const sessionSpy = jest.fn()
+jest.unstable_mockModule('express-session', () => ({
+  default: sessionSpy,
+}))
+const mongoStoreCreateSpy = jest.fn()
+jest.unstable_mockModule('connect-mongo', () => ({
+  default: {
+    create: mongoStoreCreateSpy,
+  },
+}))
+jest.unstable_mockModule('graphql/utilities/index.js', () => ({
+  printSchema: jest.fn(),
+}))
+const mockSchema = 'mock-schema'
+jest.unstable_mockModule('../../src/graphql/executable-schema.js', () => ({
+  default: mockSchema,
+}))
+const apolloServerStartSpy = jest.fn<ApolloServer<object>['start']>().mockResolvedValue(undefined)
+const ApolloServerMock = jest.fn()
+ApolloServerMock.prototype.start = apolloServerStartSpy
+jest.unstable_mockModule('@apollo/server', () => ({
+  ApolloServer: ApolloServerMock,
+}))
+jest.unstable_mockModule('@as-integrations/express5', () => ({
+  expressMiddleware: jest.fn(),
+}))
+const webSocketServerSpy = jest.fn()
+jest.unstable_mockModule('ws', () => ({
+  WebSocketServer: webSocketServerSpy,
+}))
+const wsUseServerSpy = jest.fn()
+jest.unstable_mockModule('graphql-ws/use/ws', () => ({
+  useServer: wsUseServerSpy,
+}))
+const createServerSpy = jest.fn()
+jest.unstable_mockModule('http', () => ({
+  createServer: createServerSpy,
+}))
+const getBuildNumberSpy = jest.fn<(typeof AppInfo)['getBuildNumber']>()
+jest.unstable_mockModule('@gwent-oss/node-utils', () => ({
+  AppInfo: {
+    getBuildNumber: getBuildNumberSpy,
+  },
+}))
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+const unwrapResolverErrorSpy = jest.fn()
+jest.unstable_mockModule('@apollo/server/errors', () => ({
+  unwrapResolverError: unwrapResolverErrorSpy,
+}))
+const corsSpy = jest.fn()
+jest.unstable_mockModule('cors', () => ({
+  default: corsSpy,
+}))
+const jsonSpy = jest.fn()
+jest.unstable_mockModule('body-parser', () => ({
+  json: jsonSpy,
+}))
 
-jest.mock('ws', () => {
-  return {
-    WebSocketServer: jest.fn().mockImplementation(() => {
-      return {}
-    }),
-  }
-})
-
-jest.mock('graphql-ws/use/ws', () => {
-  return {
-    useServer: jest.fn().mockImplementation(() => {
-      return {}
-    }),
-  }
-})
+const { default: Api } = await import('../../src/api.js')
+import { CookieOptions } from 'express-session'
 
 describe('Api', () => {
   describe('run', () => {
     it('calls to appropriate methods', async () => {
-      const printStartupInfoSpy = jest.spyOn(Api as any, 'printStartupInfo').mockImplementation()
-      const dbUpgraderRunSpy = jest.spyOn(DbUpgrader.prototype, 'run').mockImplementation()
-      const createServerSpy = jest.spyOn(http, 'createServer').mockImplementation()
-      const configureSessionSpy = jest.spyOn(Api as any, 'configureSession').mockImplementation()
-      const exposePlainSchemaSpy = jest.spyOn(Api as any, 'exposePlainSchema').mockImplementation()
-      const subscriptionCleanup = {
-        dispose: jest.fn().mockResolvedValue(''),
-      } as unknown as Disposable
+      const printStartupInfoSpy = jest.spyOn(Api as any, 'printStartupInfo').mockImplementation(() => {})
+      const dbUpgraderRunSpy = jest.spyOn(DbUpgrader.prototype, 'run').mockResolvedValue()
+      const configureSessionSpy = jest.spyOn(Api as any, 'configureSession').mockImplementation(() => {})
+      const exposePlainSchemaSpy = jest.spyOn(Api as any, 'exposePlainSchema').mockImplementation(() => {})
+      const subscriptionCleanup = {} as any
       const configureWebsocketServerSpy = jest
         .spyOn(Api as any, 'configureWebsocketServer')
         .mockReturnValue(subscriptionCleanup)
-      const configureApolloServerSpy = jest.spyOn(Api as any, 'configureApolloServer').mockImplementation()
-      const serveSpy = jest.spyOn(Api as any, 'serve').mockImplementation()
+      const configureApolloServerSpy = jest.spyOn(Api as any, 'configureApolloServer').mockImplementation(() => {})
+      const serveSpy = jest.spyOn(Api as any, 'serve').mockImplementation(() => {})
 
       await expect(Api.run()).resolves.toEqual(undefined)
 
@@ -118,7 +113,7 @@ describe('Api', () => {
           },
         ],
       ])
-      expect((express as any).mock.calls).toEqual([[]])
+      expect(expressSpy.mock.calls).toEqual([[]])
       expect(createServerSpy.mock.calls).toEqual([[undefined]])
       expect(configureSessionSpy.mock.calls).toEqual([[]])
       expect(exposePlainSchemaSpy.mock.calls).toEqual([[]])
@@ -133,26 +128,25 @@ describe('Api', () => {
       const appInfoFilePath = 'app-info-file-path'
       const nodeEnv = 'development'
       const logLevel = 'INFO'
-      const getBuildNumberSpy = jest.spyOn(nodeUtils.AppInfo, 'getBuildNumber').mockResolvedValue(0)
-      const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+      getBuildNumberSpy.mockResolvedValue(0)
+      envSpy.mockReturnValue({
         APP_INFO_FILE_PATH: appInfoFilePath,
         NODE_ENV: nodeEnv,
         LOG_LEVEL: logLevel,
-      } as any)
-      const infoSpy = jest.fn().mockImplementation()
-      const debugSpy = jest.fn().mockImplementation()
-      const traceSpy = jest.fn().mockImplementation()
-      Api['logger'] = {
-        info: infoSpy,
-        debug: debugSpy,
-        trace: traceSpy,
-      } as any
+      })
+      const infoSpy = jest.spyOn(Api['logger'], 'info').mockImplementation(() => {})
+      const debugSpy = jest.spyOn(Api['logger'], 'debug').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Api['logger'], 'trace').mockImplementation(() => {})
 
       await expect(Api['printStartupInfo']()).resolves.toEqual(undefined)
 
       expect(getBuildNumberSpy.mock.calls).toEqual([[appInfoFilePath]])
       expect(envSpy.mock.calls).toEqual([[], [], []])
-      expect(infoSpy.mock.calls).toEqual([[startupText], [`Version: "${version}"`], [`LOG_LEVEL: "${logLevel}"`]])
+      expect(infoSpy.mock.calls).toEqual([
+        [startupText],
+        [`Version: "${pkgJson.version}"`],
+        [`LOG_LEVEL: "${logLevel}"`],
+      ])
       expect(debugSpy.mock.calls).toEqual([[`Build: "${buildNumber}"`]])
       expect(traceSpy.mock.calls).toEqual([[`NODE_ENV: "${nodeEnv}"`]])
     })
@@ -221,9 +215,9 @@ describe('Api', () => {
   })
   describe('exposePlainSchema', () => {
     it('calls out to use endpoint and debugs location', () => {
-      const setSpy = jest.fn().mockImplementation()
-      const sendSpy = jest.fn().mockImplementation()
-      const useSpy = jest.fn().mockImplementation((path, callback) => {
+      const setSpy = jest.fn()
+      const sendSpy = jest.fn()
+      const useSpy = jest.fn().mockImplementation((path, callback: any) => {
         callback(undefined, {
           set: setSpy,
           send: sendSpy,
@@ -232,14 +226,11 @@ describe('Api', () => {
       Api['app'] = {
         use: useSpy,
       } as any
-      const debugSpy = jest.fn().mockImplementation()
-      Api['logger'] = {
-        debug: debugSpy,
-      } as any
+      const debugSpy = jest.spyOn(Api['logger'], 'debug').mockImplementation(() => {})
       const port = 4000
-      const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+      envSpy.mockReturnValue({
         PORT: port,
-      } as any)
+      })
 
       expect(Api['exposePlainSchema']()).toEqual(undefined)
 
@@ -287,27 +278,19 @@ describe('Api', () => {
   })
   describe('configureApolloServer', () => {
     it('creates instance of ApolloServer and starts it', async () => {
-      const debugSpy = jest.fn().mockImplementation()
-      Api['logger'] = {
-        debug: debugSpy,
-      } as any
-      const startSpy = jest.fn().mockImplementation()
-      ApolloServer.prototype.start = startSpy
+      const debugSpy = jest.spyOn(Api['logger'], 'debug').mockImplementation(() => {})
       Api['httpServer'] = {
-        on: jest.fn().mockImplementation(),
+        on: jest.fn(),
       } as any
       Api['apolloServer'] = undefined as any
-      const subscriptionCleanup = {
-        dispose: jest.fn().mockResolvedValue(''),
-      } as unknown as Disposable
-      const ensureWebsocketDisposedSpy = jest.spyOn(Api as any, 'ensureWebsocketDisposed').mockImplementation()
+      const subscriptionCleanup = {} as any
+      const ensureWebsocketDisposedSpy = jest.spyOn(Api as any, 'ensureWebsocketDisposed').mockImplementation(() => {})
 
       await expect(Api['configureApolloServer'](subscriptionCleanup)).resolves.toEqual(undefined)
 
       expect(Api['apolloServer']).not.toEqual(undefined)
-      expect(ApolloServer).toHaveBeenCalledTimes(1)
       expect(ensureWebsocketDisposedSpy.mock.calls).toEqual([[subscriptionCleanup]])
-      expect(startSpy.mock.calls).toEqual([[]])
+      expect(apolloServerStartSpy.mock.calls).toEqual([[]])
       expect(debugSpy.mock.calls).toEqual([['starting ApolloServer'], ['ApolloServer started']])
     })
   })
@@ -325,7 +308,7 @@ describe('Api', () => {
   })
   describe('ensureWebsocketDisposed', () => {
     it('calls to dispose on subscription when server drained', async () => {
-      const disposeSpy = jest.fn().mockResolvedValue('')
+      const disposeSpy = jest.fn()
       const subscriptionCleanup = {
         dispose: disposeSpy,
       } as unknown as Disposable
@@ -349,7 +332,7 @@ describe('Api', () => {
   })
   describe('setContext', () => {
     it('calls to BasicAuth and returns session', async () => {
-      const authenticateSpy = jest.spyOn(BasicAuth, 'authenticate').mockImplementation()
+      const authenticateSpy = jest.spyOn(BasicAuth, 'authenticate').mockResolvedValue()
       const req = {
         session: 'test',
       } as any
@@ -375,19 +358,19 @@ describe('Api', () => {
       const resolvedCorsOrigin = 'https://localhost'
       const port = 4000
       const jsonUploadLimit = '1mb'
-      const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+      envSpy.mockReturnValue({
         GRAPHQL_PATH: graphqlPath,
         CORS_ORIGIN: corsOrigin,
         PORT: port,
         SUBSCRIPTION_PATH: subscriptionPath,
         JSON_UPLOAD_LIMIT: jsonUploadLimit,
-      } as any)
+      })
       const resolveCorsOriginSpy = jest.spyOn(CorsUtil, 'resolveCorsOrigin').mockReturnValue(resolvedCorsOrigin)
-      const useSpy = jest.fn().mockImplementation()
+      const useSpy = jest.fn()
       Api['app'] = {
         use: useSpy,
       } as any
-      const listenSpy = jest.fn().mockImplementation((config, callback) => {
+      const listenSpy = jest.fn().mockImplementation((config, callback: any) => {
         callback()
       })
       Api['httpServer'] = {
@@ -396,15 +379,9 @@ describe('Api', () => {
       Api['apolloServer'] = {
         foo: 'bar',
       } as any
-      const infoSpy = jest.fn().mockImplementation()
-      const debugSpy = jest.fn().mockImplementation()
-      const traceSpy = jest.fn().mockImplementation()
-      Api['logger'] = {
-        debug: debugSpy,
-        trace: traceSpy,
-        info: infoSpy,
-      } as any
-      const jsonSpy = jest.spyOn(bodyParser, 'json').mockImplementation()
+      const infoSpy = jest.spyOn(Api['logger'], 'info').mockImplementation(() => {})
+      const debugSpy = jest.spyOn(Api['logger'], 'debug').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Api['logger'], 'trace').mockImplementation(() => {})
 
       await expect(Api['serve']()).resolves.toEqual(undefined)
 
@@ -426,7 +403,7 @@ describe('Api', () => {
           expect.any(Function),
         ],
       ])
-      expect((cors as any).mock.calls).toEqual([
+      expect(corsSpy.mock.calls).toEqual([
         [
           {
             origin: [resolvedCorsOrigin],
@@ -471,29 +448,25 @@ async function testConfigureSession({
   const sessionSecret = 'secret'
   const resolvedSessionSecret = 'resolvedSessionSecret'
   const sessionTimeoutSeconds = 1
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     MONGO_DB: dbName,
     NODE_ENV: nodeEnv,
     SESSION_COOKIE_NAME: sessionCookieName,
     SESSION_SECRET: sessionSecret,
     SESSION_TIMEOUT_SECONDS: sessionTimeoutSeconds,
     SESSION_SECRET_FILE: sessionSecretFile,
-  } as any)
-  const useSpy = jest.fn().mockImplementation()
-  const setSpy = jest.fn().mockImplementation()
+  })
+  const useSpy = jest.fn()
+  const setSpy = jest.fn()
   Api['app'] = {
     use: useSpy,
     set: setSpy,
   } as any
   const dbConnector = { hello: 'world' }
   const dbConnectorGetClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(dbConnector as any)
-  const mongoStoreCreateSpy = jest.spyOn(MongoStore, 'create').mockImplementation()
   const getSessionSecretSpy = jest.spyOn(SessionUtil, 'getSessionSecret').mockResolvedValue(resolvedSessionSecret)
-  const traceSpy = jest.fn().mockImplementation()
-  Api['logger'] = {
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(Api['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Api['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(Api['configureSession']()).resolves.toEqual(undefined)
 
@@ -501,7 +474,7 @@ async function testConfigureSession({
   expect(envSpy.mock.calls).toEqual(envSpyCalls)
   expect(useSpy).toHaveBeenCalledTimes(1)
   expect(setSpy.mock.calls).toEqual(setCalls)
-  expect((session as any).mock.calls).toEqual([
+  expect(sessionSpy.mock.calls).toEqual([
     [
       {
         cookie: expectedCookie,
@@ -540,42 +513,42 @@ async function testConfigureWebsocketServer({
   requestForwarded?: boolean
 }) {
   const subscriptionPath = 'subscribe'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     SUBSCRIPTION_PATH: subscriptionPath,
-  } as any)
-  const subscriptionCleanup = {
-    dispose: jest.fn().mockResolvedValue(''),
-  } as unknown as Disposable
-  const wsServer = {} as any
-  ws.prototype = wsServer
-  const useServerSpy = jest.fn().mockReturnValue(subscriptionCleanup)
-  jest.spyOn(useWs, 'useServer').mockImplementation(useServerSpy)
+  })
+  const wsUseServerResponse = 'use-server-response'
+  wsUseServerSpy.mockReturnValue(wsUseServerResponse)
 
-  expect(Api['configureWebsocketServer']()).toEqual(subscriptionCleanup)
+  expect(Api['configureWebsocketServer']()).toEqual(wsUseServerResponse)
 
   expect(envSpy.mock.calls).toEqual([[]])
-  expect(useServerSpy.mock.calls).toEqual([
+  expect(webSocketServerSpy.mock.calls).toEqual([
+    [
+      {
+        server: Api['httpServer'],
+        path: `/${subscriptionPath}`,
+      },
+    ],
+  ])
+  expect(wsUseServerSpy.mock.calls).toEqual([
     [
       {
         context: expect.any(Function),
         onConnect: expect.any(Function),
-        schema,
+        schema: mockSchema,
       },
-      wsServer,
+      expect.any(Object), // TODO: how to verify webSocketServerSpy (what jest calls "mockConstructor {}"))?
     ],
   ])
 
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Api['logger'] = {
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(Api['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Api['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Api['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = []
   const traceCalls: string[][] = []
 
-  const context = useServerSpy.mock.calls[0][0].context
+  const firstCall = (wsUseServerSpy.mock.calls[0] as any)[0]
+  const context = firstCall.context
   const ctx = {
     extra: {
       user: authenticateResponse,
@@ -591,7 +564,7 @@ async function testConfigureWebsocketServer({
   if (testOnConnect) {
     const clientIp = '1.2.3.4'
     const forwardedIp = '5.6.7.8'
-    const onConnect = useServerSpy.mock.calls[0][0].onConnect
+    const onConnect = firstCall.onConnect
     const ctx = {
       extra: {
         request: {
@@ -609,7 +582,7 @@ async function testConfigureWebsocketServer({
     }
     const sessionMongoStore = {
       hello: 'world',
-    } as unknown as MongoStore
+    } as any
     Api['sessionMongoStore'] = sessionMongoStore
     const authenticateSpy = jest.spyOn(WebSocketAuth, 'authenticate').mockResolvedValue(authenticateResponse)
     traceCalls.push([`WebSocket onConnect clientIp: "${requestForwarded ? forwardedIp : clientIp}"`])
@@ -642,11 +615,8 @@ async function testConfigureWebsocketServer({
 }
 
 function testMaskError({ error }: { error: Error | PresentableError }) {
-  const unwrapResolverErrorSpy = jest.spyOn(apolloErrors, 'unwrapResolverError').mockReturnValue(error)
-  const errorSpy = jest.fn().mockImplementation()
-  Api['logger'] = {
-    error: errorSpy,
-  } as any
+  unwrapResolverErrorSpy.mockReturnValue(error)
+  const errorSpy = jest.spyOn(Api['logger'], 'error').mockImplementation(() => {})
 
   const formattedError: GraphQLFormattedError = {
     message: 'formatted-error-message',

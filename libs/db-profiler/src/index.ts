@@ -1,7 +1,7 @@
 import { Collection, Db, MongoClient, ProfilingLevel } from 'mongodb'
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 import { fileExists, getFileJson } from '@gwent-oss/node-utils'
-import path from 'path'
+import path from 'node:path'
 
 /**
  * A class for profiling a MongoDB instance for improper operations.

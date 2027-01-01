@@ -1,15 +1,15 @@
-import DbConnector from '../../src/database/db-connector'
-import DeckStore from '../../src/database/stores/deck-store'
-import Upgrade4 from '../../src/database/upgrades/upgrade-4'
+import { Collection, Db } from 'mongodb'
+import { jest } from '@jest/globals'
+
+import DbConnector from '../../src/database/db-connector.js'
+import DeckStore from '../../src/database/stores/deck-store.js'
+import Upgrade4 from '../../src/database/upgrades/upgrade-4.js'
 
 describe('upgrade-4', () => {
   it('calls to create deck collections and indexes', async () => {
-    const debugSpy = jest.fn().mockImplementation()
-    Upgrade4.logger = {
-      debug: debugSpy,
-    } as any
-    const createCollectionSpy = jest.fn().mockImplementation()
-    const createIndexSpy = jest.fn().mockImplementation()
+    const debugSpy = jest.spyOn(Upgrade4['logger'], 'debug').mockImplementation(() => {})
+    const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
+    const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({
       createCollection: createCollectionSpy,
       createIndex: createIndexSpy,

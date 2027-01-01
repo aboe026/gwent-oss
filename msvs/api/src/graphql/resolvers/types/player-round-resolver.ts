@@ -1,11 +1,11 @@
-import CombatRowResolver from './combat-row-resolver'
-import GetFieldUnits from '../util/get-field-units'
-import getWeatherUnits from '../mutations/play-unit/get-weather-units'
-import MoveResolver from './move-resolver'
+import CombatRowResolver from './combat-row-resolver.js'
+import GetFieldUnits from '../util/get-field-units.js'
+import getWeatherUnits from '../mutations/play-unit/get-weather-units.js'
+import MoveResolver from './move-resolver.js'
 import { PlayerRound, RoundResult, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { PlayerRoundDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import ResolverUtil from '../resolver-util'
-import WeatherUnitResolver from './weather-unit-resolver'
+import ResolverUtil from '../resolver-util.js'
+import WeatherUnitResolver from './weather-unit-resolver.js'
 
 /**
  * A class to convert PlayerRound database objects to their GraphQL equivalent.

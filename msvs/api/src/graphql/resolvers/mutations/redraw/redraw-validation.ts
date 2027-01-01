@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import { MAX_REDRAWS } from '@gwent-oss/constants'
 import { MutationRedrawArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the redraw GraphQL Mutation.
  */
 export default class RedrawValidation {
-  private static logger = getLogger('RedrawValidation')
+  private static logger = log4js.getLogger('RedrawValidation')
 
   /**
    * Validates the inputs for redrawing a unit for a game.

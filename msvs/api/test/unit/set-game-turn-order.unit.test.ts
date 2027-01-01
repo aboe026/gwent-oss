@@ -1,6 +1,7 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import EventManager from '../../src/graphql/event-manager'
+import EventManager from '../../src/graphql/event-manager.js'
 import {
   FactionDbObject,
   GameDbObject,
@@ -8,15 +9,25 @@ import {
   GameStatus,
 } from '@gwent-oss/graphql-schema/database-typings'
 import { FactionKey } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability'
-import FactionStore from '../../src/database/stores/faction-store'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import GameStore from '../../src/database/stores/game-store'
-import * as gwentUtils from '@gwent-oss/utils'
-import * as initializeNewRound from '../../src/graphql/resolvers/mutations/util/initialize-new-round'
+import FactionScoiaTaelAbility from '../../src/graphql/resolvers/mutations/set-order/faction-scoiatael-ability.js'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import GameStore from '../../src/database/stores/game-store.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import SetGameTurnOrder from '../../src/graphql/resolvers/mutations/util/set-game-turn-order'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
+
+const randomizeOrderSpy = jest.fn()
+const getDuplicateItemsSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  randomizeOrder: randomizeOrderSpy,
+  getDuplicateItems: getDuplicateItemsSpy,
+}))
+const initializeNewRoundSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/initialize-new-round.js', () => ({
+  default: initializeNewRoundSpy,
+}))
+
+const { default: SetGameTurnOrder } = await import('../../src/graphql/resolvers/mutations/util/set-game-turn-order.js')
 
 describe('set-game-turn-order', () => {
   const userId = new ObjectId().toString()
@@ -276,6 +287,7 @@ describe('set-game-turn-order', () => {
             deck: TestUtil.getDbGameDeck({
               from: TestUtil.getDbDeck({}),
             }),
+            user: userId,
           }),
         ],
       },
@@ -283,6 +295,7 @@ describe('set-game-turn-order', () => {
       userIds: [userId, userId],
       logPrefix,
       factionByKeyResponse: dbFaction,
+      getDuplicateItemsResponse: [userId],
       error: Error(message),
       warnCalls: [[`${logPrefix} setGameTurnOrder failed: ${message}`]],
     })
@@ -294,6 +307,7 @@ describe('set-game-turn-order', () => {
       player: game.players[0],
       logPrefix,
       factionByKeyResponse: dbFaction,
+      expectedUserIdsForOrder: [userId, opponentId],
       randomizeOrderCalls: [[[userId, opponentId]]],
       saveResponse: null,
       error: Error(message),
@@ -339,6 +353,7 @@ describe('set-game-turn-order', () => {
       logPrefix,
       factionByKeyResponse: dbFaction,
       saveResponse: updatedGame,
+      expectedUserIdsForOrder: [userId, opponentId],
       randomizeOrderCalls: [[[userId, opponentId]]],
       saveCalls: [
         [
@@ -389,6 +404,7 @@ describe('set-game-turn-order', () => {
       logPrefix,
       userIds: [userId, opponentId],
       factionByKeyResponse: dbFaction,
+      expectedUserIdsForOrder: [userId, opponentId],
       saveResponse: updatedGame,
       saveCalls: [
         [
@@ -438,6 +454,7 @@ describe('set-game-turn-order', () => {
       logPrefix,
       userIds: [opponentId, userId],
       factionByKeyResponse: dbFaction,
+      expectedUserIdsForOrder: [opponentId, userId],
       saveResponse: updatedGame,
       saveCalls: [
         [
@@ -487,6 +504,7 @@ describe('set-game-turn-order', () => {
       logPrefix,
       userIds: [userId, opponentId],
       factionByKeyResponse: dbFaction,
+      expectedUserIdsForOrder: [userId, opponentId],
       saveResponse: updatedGame,
       saveCalls: [
         [
@@ -512,8 +530,10 @@ async function testSetGameTurnOrder({
   allowImplicit = false,
   userIds,
   factionByKeyResponse,
+  getDuplicateItemsResponse = [],
   saveResponse,
   error,
+  expectedUserIdsForOrder,
   randomizeOrderCalls = [],
   saveCalls = [],
   errorCalls = [],
@@ -528,8 +548,10 @@ async function testSetGameTurnOrder({
   allowImplicit?: boolean
   userIds?: string[]
   factionByKeyResponse: FactionDbObject
+  getDuplicateItemsResponse?: string[]
   saveResponse?: GameDbObject | null
   error?: Error
+  expectedUserIdsForOrder?: string[]
   randomizeOrderCalls?: any[][]
   saveCalls?: any[][]
   errorCalls?: any[][]
@@ -539,14 +561,13 @@ async function testSetGameTurnOrder({
   traceEnabled?: boolean
 }) {
   const getFactionByKeySpy = jest.spyOn(FactionStore, 'getByKey').mockResolvedValue(factionByKeyResponse)
-  const randomizeOrderSpy = jest.spyOn(gwentUtils, 'randomizeOrder')
   const randomPlayerIds: string[] = []
   for (const player of game.players) {
     randomPlayerIds.push(player.user.toString())
   }
+  getDuplicateItemsSpy.mockReturnValue(getDuplicateItemsResponse)
   randomizeOrderSpy.mockReturnValue(randomPlayerIds)
-  const initializeNewRoundSpy = jest.spyOn(initializeNewRound, 'default').mockImplementation()
-  const scoiataelAbilitySpy = jest.spyOn(FactionScoiaTaelAbility, 'attemptAbility').mockImplementation()
+  const scoiataelAbilitySpy = jest.spyOn(FactionScoiaTaelAbility, 'attemptAbility').mockReturnValue()
   const saveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(saveResponse || undefined)
   const resolveGameSpy = jest.spyOn(GameResolver, 'fromObject')
   let resolvedGame
@@ -556,18 +577,12 @@ async function testSetGameTurnOrder({
     })
     resolveGameSpy.mockResolvedValue(resolvedGame)
   }
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetGameTurnOrder['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
+  const errorSpy = jest.spyOn(SetGameTurnOrder['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(SetGameTurnOrder['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetGameTurnOrder['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetGameTurnOrder['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetGameTurnOrder['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetGameTurnOrder.setGameTurnOrder({
     game,
@@ -614,14 +629,7 @@ async function testSetGameTurnOrder({
               scoiaTaelPlayers: game.players.filter(
                 (gamePlayer) => gamePlayer.deck.from?.faction.toString() === factionByKeyResponse._id.toString()
               ),
-              userIdsForOrder: saveResponse
-                ? gwentUtils
-                    .sortObjectArray({
-                      array: saveResponse?.players,
-                      sortProperties: ['order'],
-                    })
-                    .map((player) => player.user.toString())
-                : game.players.map((player) => player.user.toString()),
+              userIdsForOrder: expectedUserIdsForOrder,
             },
           ],
         ]

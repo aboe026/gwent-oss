@@ -1,6 +1,8 @@
+import { jest } from '@jest/globals'
+
 import { FieldUnitDbObject, UnitDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids'
-import TestUtil from '../util/test-util'
+import GetStrongestNonHeroUnitIds from '../../src/graphql/resolvers/mutations/play-unit/get-strongest-non-hero-unit-ids.js'
+import TestUtil from '../util/test-util.js'
 
 describe('get-strongest-non-hero-unit-ids', () => {
   const logPrefix = 'log-prefix'
@@ -266,13 +268,9 @@ function testGetStrongestNonHeroUnits({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  GetStrongestNonHeroUnitIds['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(GetStrongestNonHeroUnitIds['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GetStrongestNonHeroUnitIds['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GetStrongestNonHeroUnitIds['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

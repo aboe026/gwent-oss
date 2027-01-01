@@ -1,12 +1,12 @@
-import ApiClient from '../util/api-client'
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import E2eUtil from '../util/e2e-util'
-import env from '../util/e2e-env'
-import HomePage from '../page-objects/home-page'
-import LoginForm from '../components/login-form'
-import LoginPage from '../page-objects/login-page'
-import { PASSWORD } from '../util/e2e-constants'
-import SignupPage from '../page-objects/signup-page'
+import ApiClient from '../util/api-client.js'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import E2eUtil from '../util/e2e-util.js'
+import env from '../util/e2e-env.js'
+import HomePage from '../page-objects/home-page.js'
+import LoginForm from '../components/login-form.js'
+import LoginPage from '../page-objects/login-page.js'
+import { PASSWORD } from '../util/e2e-constants.js'
+import SignupPage from '../page-objects/signup-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

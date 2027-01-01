@@ -1,12 +1,14 @@
+import { jest } from '@jest/globals'
+
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationSetOrderArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 import SetOrderValidation, {
   ValidatedSetOrder,
-} from '../../src/graphql/resolvers/mutations/set-order/set-order-validation'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/mutations/set-order/set-order-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-order-validation', () => {
   it('throws error if isAuthenticated throws error', async () => {
@@ -165,7 +167,7 @@ async function testSetOrderValidation({
       isGamePlayerSpy.mockResolvedValue(isGamePlayerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const verifyMongoIdsSpy = jest.spyOn(ResolverUtil.prototype, 'verifyMongoIds').mockImplementation(() => {
     if (verifyMongoIdsError) {
       throw verifyMongoIdsError

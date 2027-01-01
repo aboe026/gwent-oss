@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import {
   FactionKey,
@@ -8,16 +8,16 @@ import {
   MoveFactionDbObject,
   RoundResult,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../../database/stores/faction-store'
+import FactionStore from '../../../../database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
 import { getRandomNumber } from '@gwent-oss/utils'
-import UpdateHistory from '../util/update-history'
+import UpdateHistory from '../util/update-history.js'
 
 /**
  * A class to handle the ability of the Northern Realms faction.
  */
 export default class FactionNorthernRealmsAbility {
-  private static logger = getLogger('FactionNorthernRealmsAbility')
+  private static logger = log4js.getLogger('FactionNorthernRealmsAbility')
 
   /**
    * If applicable, trigger the faction ability for Northern Realms and move a random unit from undrawn into hand.

@@ -1,10 +1,11 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameStore from '../../src/database/stores/game-store'
-import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation'
-import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import SetDeckImplementation from '../../src/graphql/resolvers/mutations/set-deck/set-deck-implementation.js'
+import SetGameDeck from '../../src/graphql/resolvers/mutations/set-deck/set-game-deck.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-deck-implementation', () => {
   const userId = new ObjectId()
@@ -91,15 +92,11 @@ async function testSetDeckImplementation({
 }) {
   const game = TestUtil.getDbGame({})
   const deck = TestUtil.getDbDeck({})
-  const setGameDeckSpy = jest.spyOn(SetGameDeck, 'setGameDeck').mockImplementation()
+  const setGameDeckSpy = jest.spyOn(SetGameDeck, 'setGameDeck').mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetDeckImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetDeckImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetDeckImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetDeckImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetDeckImplementation.setDeckImplementation({
     deck,

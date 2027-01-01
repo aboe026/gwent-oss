@@ -1,8 +1,6 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import CalculateGameEffectiveStrengths, {
-  StrengthImpacts,
-} from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths'
 import {
   Combat,
   DeckUnitDbObject,
@@ -10,18 +8,26 @@ import {
   PlayerCombatRowDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectBond from '../../src/graphql/resolvers/mutations/play-unit/effect-bond'
-import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn'
-import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather'
-import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import * as getUnitIdsWithEffect from '../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect'
+import deepClone from '../util/deep-clone.js'
+import EffectBond from '../../src/graphql/resolvers/mutations/play-unit/effect-bond.js'
+import EffectHorn from '../../src/graphql/resolvers/mutations/play-unit/effect-horn.js'
+import EffectWeather from '../../src/graphql/resolvers/mutations/play-unit/effect-weather.js'
+import EffectMorale from '../../src/graphql/resolvers/mutations/play-unit/effect-morale.js'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
 import GetWeatherUnitsForRow, {
   PlayerWeatherUnit,
-} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row'
-import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/mutations/play-unit/get-weather-units-for-row.js'
+import { ImpactsByUnitId } from '../../src/graphql/resolvers/resolver-util.js'
+import { StrengthImpacts } from '../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js'
+import TestUtil from '../util/test-util.js'
+
+const getUnitIdsWithEffectSpy = jest.fn()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/play-unit/get-unit-ids-with-effect.js', () => ({
+  default: getUnitIdsWithEffectSpy,
+}))
+
+const { default: CalculateGameEffectiveStrengths } =
+  await import('../../src/graphql/resolvers/mutations/util/calculate-game-effective-strengths.js')
 
 describe('calculate-game-effective-strengths', () => {
   describe('calculateEffectiveStrengths', () => {
@@ -2206,7 +2212,7 @@ function testCalculateEffectiveStrengths({
     .mockReturnValueOnce(siegeWeathers)
   const calculateEffectiveStrengthsForRowSpy = jest
     .spyOn(CalculateGameEffectiveStrengths as any, 'calculateEffectiveStrengthsForRow')
-    .mockImplementation()
+    .mockReturnValue({})
 
   const effects = [TestUtil.getDbEffect({})]
   const units = [TestUtil.getDbUnit({})]
@@ -2468,10 +2474,7 @@ function testCalculateEffectiveStrengthsForRow({
   const musteredUnitIds = [new ObjectId().toString()]
   const transformedUnitIds = [new ObjectId().toString()]
 
-  const getUnitIdsWithEffectSpy = jest
-    .spyOn(getUnitIdsWithEffect, 'default')
-    .mockReturnValueOnce(moraleIdsInRow)
-    .mockReturnValueOnce(hornIdsInRow)
+  getUnitIdsWithEffectSpy.mockReturnValueOnce(moraleIdsInRow).mockReturnValueOnce(hornIdsInRow)
   const getUnitsWithBondSpy = jest.spyOn(EffectBond, 'getUnitsWithBond').mockReturnValue(bondIdsInRow)
   const applyMoralesSpy = jest.spyOn(EffectMorale, 'applyMorales')
   if (applyMoralesResponses) {
@@ -2505,10 +2508,7 @@ function testCalculateEffectiveStrengthsForRow({
   } else {
     applyWeathersSpy.mockReturnValue({})
   }
-  const errorSpy = jest.fn().mockImplementation()
-  CalculateGameEffectiveStrengths['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(CalculateGameEffectiveStrengths['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

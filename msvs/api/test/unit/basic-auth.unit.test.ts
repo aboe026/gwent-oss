@@ -1,12 +1,14 @@
-import BasicAuth from '../../src/auth/basic-auth'
-import TestUtil from '../util/test-util'
+import { jest } from '@jest/globals'
+
+import BasicAuth from '../../src/auth/basic-auth.js'
+import TestUtil from '../util/test-util.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import UserStore from '../../src/database/stores/user-store'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('basic-auth', () => {
   describe('authenticate', () => {
     it('does not set user on session if basic auth fails', async () => {
-      await testBasicAuth({
+      await testAuthenticate({
         req: {
           headers: {},
         },
@@ -15,7 +17,7 @@ describe('basic-auth', () => {
       })
     })
     it('does not call next if not defined', async () => {
-      await testBasicAuth({
+      await testAuthenticate({
         req: {
           headers: {},
         },
@@ -28,7 +30,7 @@ describe('basic-auth', () => {
       const name = 'name'
       const password = 'password'
       const error = Error('invalid')
-      await testBasicAuth({
+      await testAuthenticate({
         req: {
           headers: {
             authorization: `Basic ${Buffer.from(`${name}:${password}`).toString('base64')}`,
@@ -45,7 +47,7 @@ describe('basic-auth', () => {
       const user = TestUtil.getDbUser({
         password: '',
       })
-      await testBasicAuth({
+      await testAuthenticate({
         req: {
           headers: {
             authorization: `Basic ${Buffer.from(`${user.name}:${password}`).toString('base64')}`,
@@ -61,7 +63,7 @@ describe('basic-auth', () => {
       const user = TestUtil.getDbUser({
         password: '',
       })
-      await testBasicAuth({
+      await testAuthenticate({
         req: {
           headers: {
             authorization: `Basic ${Buffer.from(`${user.name}:${password}`).toString('base64')}`,
@@ -76,7 +78,7 @@ describe('basic-auth', () => {
   })
 })
 
-async function testBasicAuth({
+async function testAuthenticate({
   req,
   next = true,
   validateUserError,
@@ -102,7 +104,7 @@ async function testBasicAuth({
   } else if (validateUserResponse) {
     validateUserSpy.mockResolvedValue(validateUserResponse)
   }
-  const nextSpy = jest.fn().mockImplementation()
+  const nextSpy = jest.fn<() => void>()
 
   const promise = next ? BasicAuth.authenticate(req, res, nextSpy) : BasicAuth.authenticate(req, res)
   if (error) {

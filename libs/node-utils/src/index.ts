@@ -1,7 +1,7 @@
-import AppInfo from './app-info'
-import fileExists from './file-exists'
-import getFileContents from './get-file-contents'
-import getFileJson from './get-file-json'
-import isDirectory from './is-directory'
+import AppInfo from './app-info.js'
+import fileExists from './file-exists.js'
+import getFileContents from './get-file-contents.js'
+import getFileJson from './get-file-json.js'
+import isDirectory from './is-directory.js'
 
 export { AppInfo, fileExists, getFileContents, getFileJson, isDirectory }

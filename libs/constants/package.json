@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/constants",
-  "version": "0.31.0",
+  "version": "0.32.0",
+  "description": "Defined constants to share between monorepo packages and microservices",
   "author": "Adam Boe",
-  "description": "Defined constants to share between microservices",
+  "type": "module",
   "main": "build/src/constants.js",
   "types": "build/src/constants.d.ts",
   "scripts": {

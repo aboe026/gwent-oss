@@ -1,4 +1,4 @@
-import isLetter from '../../src/is-letter'
+import isLetter from '../../src/is-letter.js'
 
 describe('is-letter', () => {
   describe('invalid', () => {

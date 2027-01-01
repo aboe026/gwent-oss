@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import GameStore from '../../src/database/stores/game-store'
-import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation'
-import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit'
-import TestUtil from '../util/test-util'
+import GameStore from '../../src/database/stores/game-store.js'
+import RedrawImplementation from '../../src/graphql/resolvers/mutations/redraw/redraw-implementation.js'
+import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit.js'
+import TestUtil from '../util/test-util.js'
 
 describe('redraw-implementation', () => {
   const logPrefix = 'log-prefix'
@@ -56,13 +57,9 @@ async function testRedrawImplementation({
     to,
   })
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGameEmpty ? undefined : updatedGame)
-  const errorSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  RedrawImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(RedrawImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(RedrawImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(RedrawImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = RedrawImplementation.redrawImplementation({
     game,

@@ -1,4 +1,4 @@
-import DbConnector from '../../../src/database/db-connector'
+import DbConnector from '../../../src/database/db-connector.js'
 
 export default class DbUtil {
   static async deleteDatabase() {

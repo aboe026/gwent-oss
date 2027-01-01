@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import FactionStore from '../../../database/stores/faction-store'
-import { GraphQLResolveInfo } from 'graphql'
+import FactionStore from '../../../database/stores/faction-store.js'
 import { Leader, QueryLeadersArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import LeaderStore from '../../../database/stores/leader-store'
-import LeaderResolver from '../types/leader-resolver'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import LeaderStore from '../../../database/stores/leader-store.js'
+import LeaderResolver from '../types/leader-resolver.js'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 
 /**
  * A class for executing the leaders GraphQL Query.
  */
 export default class LeadersQuery {
-  private static logger = getLogger('LeadersQuery')
+  private static logger = log4js.getLogger('LeadersQuery')
 
   /**
    * Gets Leaders available to build Decks with.

@@ -1,9 +1,11 @@
-import EventManager from '../../src/graphql/event-manager'
-import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver'
-import GameResolver from '../../src/graphql/resolvers/types/game-resolver'
-import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution'
+import { jest } from '@jest/globals'
+
+import EventManager from '../../src/graphql/event-manager.js'
+import GameDeckResolver from '../../src/graphql/resolvers/types/game-deck-resolver.js'
+import GameResolver from '../../src/graphql/resolvers/types/game-resolver.js'
+import PlayPassResolution from '../../src/graphql/resolvers/mutations/play-pass/play-pass-resolution.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import TestUtil from '../util/test-util'
+import TestUtil from '../util/test-util.js'
 
 describe('play-pass-resolution', () => {
   it('returns resolved game if round not over', async () => {
@@ -39,16 +41,13 @@ async function testPlayPassResolution({ roundOver, traceEnabled }: { roundOver: 
   const resolvedGameDeck1 = TestUtil.getGameDeckFromDbGameDeck(game.players[0].deck)
   const resolvedGameDeck2 = TestUtil.getGameDeckFromDbGameDeck(game.players[1].deck)
   const gameResolverFromObjectSpy = jest.spyOn(GameResolver, 'fromObject').mockResolvedValue(resolvedGame)
-  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockImplementation()
+  const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
   const gameDeckResolverFromObjectSpy = jest
     .spyOn(GameDeckResolver, 'fromObject')
     .mockResolvedValueOnce(resolvedGameDeck1)
     .mockResolvedValueOnce(resolvedGameDeck2)
-  const traceSpy = jest.fn().mockImplementation()
-  PlayPassResolution['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(PlayPassResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(PlayPassResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     PlayPassResolution.playPassResolution({

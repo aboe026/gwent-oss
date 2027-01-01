@@ -1,8 +1,9 @@
 {
   "name": "@gwent-oss/client",
-  "version": "0.31.0",
+  "version": "0.32.0",
+  "description": "Client browser bundle for gwent-oss website",
   "author": "Adam Boe",
-  "description": "React bundle for gwent-oss website",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn g:npm-run-all --sequential build-node build-webpack",
@@ -10,7 +11,7 @@
     "build-webpack": "webpack --mode=production",
     "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo && yarn workspaces foreach --worktree --parallel --interlaced run clean",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "test-unit": "yarn g:jest --test-type=unit",
     "watch": "yarn g:npm-run-all --parallel watch-tsc watch-webpack",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@gwent-oss/client-env": "workspace:*",
     "@gwent-oss/env": "workspace:*",
+    "@jest/globals": "30.5.2",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",
     "@types/react": "19.3.3",
@@ -49,7 +51,7 @@
     "mini-css-extract-plugin": "2.10.2",
     "ts-jest": "29.4.15",
     "ts-loader": "9.6.2",
-    "ts-node": "10.9.2",
+    "tsx": "4.23.16",
     "webpack": "5.113.0",
     "webpack-cli": "7.3.3",
     "webpack-shell-plugin-next": "2.3.3"

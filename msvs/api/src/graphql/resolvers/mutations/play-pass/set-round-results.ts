@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
@@ -7,7 +7,7 @@ import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-ty
  * A class to set the results of the current game round.
  */
 export default class SetRoundResults {
-  private static logger = getLogger('SetRoundResults')
+  private static logger = log4js.getLogger('SetRoundResults')
 
   /**
    * Set the results for each player in the current round of a game.

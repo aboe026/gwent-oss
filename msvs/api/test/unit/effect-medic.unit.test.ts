@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -8,12 +9,12 @@ import {
   GameUnitOrigin,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectMedic, { Medicing } from '../../src/graphql/resolvers/mutations/play-unit/effect-medic'
+import deepClone from '../util/deep-clone.js'
+import EffectMedic, { Medicing } from '../../src/graphql/resolvers/mutations/play-unit/effect-medic.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units'
-import TestUtil from '../util/test-util'
-import UnitStore from '../../src/database/stores/unit-store'
+import GetFieldUnits from '../../src/graphql/resolvers/util/get-field-units.js'
+import TestUtil from '../util/test-util.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
 
 describe('effect-medic', () => {
   describe('deployMedicOrReviveUnit', () => {
@@ -737,10 +738,7 @@ async function testDeployMedicOrReviveUnit({
   if (unitGetResponse) {
     unitGetSpy.mockResolvedValue(unitGetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  EffectMedic['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectMedic['logger'], 'error').mockImplementation(() => {})
 
   const promise = EffectMedic.deployMedicOrReviveUnit({
     game,
@@ -810,10 +808,7 @@ async function testUpdateLastMoveImpactWithUnit({
   errorCalls?: string[][]
 }) {
   const getFieldUnitSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValue(getFieldUnitResponse || undefined)
-  const errorSpy = jest.fn().mockImplementation()
-  EffectMedic['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectMedic['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

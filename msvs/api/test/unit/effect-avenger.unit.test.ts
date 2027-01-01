@@ -1,5 +1,7 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
+import { Avengings, RemovedGameUnit } from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js'
 import {
   Combat,
   EffectDbObject,
@@ -8,15 +10,18 @@ import {
   GameUnitOrigin,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectAvenger, {
-  Avengings,
-  RemovedGameUnit,
-} from '../../src/graphql/resolvers/mutations/play-unit/effect-avenger'
-import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import UnitStore from '../../src/database/stores/unit-store'
-import TestUtil from '../util/test-util'
+import deepClone from '../util/deep-clone.js'
+import GetEffectWithKey from '../../src/graphql/resolvers/mutations/play-unit/get-effect-with-key.js'
+import type getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import UnitStore from '../../src/database/stores/unit-store.js'
+import TestUtil from '../util/test-util.js'
+
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+
+const { default: EffectAvenger } = await import('../../src/graphql/resolvers/mutations/play-unit/effect-avenger.js')
 
 describe('effect-avenger', () => {
   describe('avengeRemovedUnits', () => {
@@ -1753,17 +1758,12 @@ async function testAvengeRemovedUnits({
     }),
   ]
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(getEffectWithKeyResponse)
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default').mockResolvedValue(getRoundUnitsResponse)
+  getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(unitStoreGetResponse)
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  EffectAvenger['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectAvenger['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectAvenger['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectAvenger['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectAvenger['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = EffectAvenger.avengeRemovedUnits({
     battlefieldUnits,

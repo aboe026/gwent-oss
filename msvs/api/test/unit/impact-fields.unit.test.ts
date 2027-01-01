@@ -1,8 +1,10 @@
+import { jest } from '@jest/globals'
+
 import ImpactFields, {
   ImpactFieldGetUnitInput,
   ImpactFieldGetUnitOutput,
-} from '../../src/graphql/resolvers/fields/impact-fields'
-import TestUtil from '../util/test-util'
+} from '../../src/graphql/resolvers/fields/impact-fields.js'
+import TestUtil from '../util/test-util.js'
 
 describe('impact-fields', () => {
   describe('getFields', () => {

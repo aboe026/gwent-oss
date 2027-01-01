@@ -1,4 +1,4 @@
-import getRandomNumber from './get-random-number'
+import getRandomNumber from './get-random-number.js'
 
 /**
  * Selects a random item from an array.

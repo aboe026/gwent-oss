@@ -1,9 +1,10 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round'
-import TestUtil from '../util/test-util'
+import SetNextTurnForCurrentRound from '../../src/graphql/resolvers/mutations/util/set-next-turn-for-current-round.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-next-turn-for-current-round', () => {
   const userId = new ObjectId()
@@ -553,15 +554,10 @@ function testSetNextTurnForCurrentRound({
   traceCalls?: string[][]
 }) {
   const origGame = deepClone(game)
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  SetNextTurnForCurrentRound['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetNextTurnForCurrentRound['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

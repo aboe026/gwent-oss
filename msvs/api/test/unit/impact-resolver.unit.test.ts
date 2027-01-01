@@ -1,11 +1,12 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { GameUnit, Impact, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
 import { GameUnitOrigin, ImpactDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver'
-import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
+import GameUnitResolver from '../../src/graphql/resolvers/types/game-unit-resolver.js'
+import ImpactResolver from '../../src/graphql/resolvers/types/impact-resolver.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
 
 describe('impact-resolver', () => {
   describe('fromObject', () => {
@@ -377,10 +378,7 @@ async function testFromObject({
   if (resolvedGameUnit) {
     gameUnitResolverSpy.mockResolvedValue(resolvedGameUnit)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  ImpactResolver['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(ImpactResolver['logger'], 'error').mockImplementation(() => {})
 
   const promise = ImpactResolver.fromObject({
     impact,
@@ -457,11 +455,8 @@ async function testFromArray({
       resolvedImpacts.push(resolvedImpact)
     }
   }
-  const traceSpy = jest.fn().mockImplementation()
-  ImpactResolver['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(ImpactResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ImpactResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     ImpactResolver.fromArray({

@@ -1,6 +1,8 @@
+import { jest } from '@jest/globals'
+
 import { GameDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
-import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over'
-import TestUtil from '../util/test-util'
+import IsGameOver from '../../src/graphql/resolvers/mutations/play-pass/is-game-over.js'
+import TestUtil from '../util/test-util.js'
 
 describe('is-game-over', () => {
   const game = TestUtil.getDbGame({})
@@ -391,13 +393,9 @@ function testIsGameOver({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  IsGameOver['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(IsGameOver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(IsGameOver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(IsGameOver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     IsGameOver.isGameOver({

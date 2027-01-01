@@ -1,4 +1,4 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject, GamePlayerDbObject, RoundResult } from '@gwent-oss/graphql-schema/database-typings'
@@ -8,7 +8,7 @@ import { sortObjectArray } from '@gwent-oss/utils'
  * A class to set the turn on a Game for the next round in the Game.
  */
 export default class SetTurnForNextRound {
-  private static logger = getLogger('SetTurnForNextRound')
+  private static logger = log4js.getLogger('SetTurnForNextRound')
 
   /**
    * Sets the turn on the game to the player whose turn it should be for the start of the next round.

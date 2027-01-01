@@ -1,14 +1,15 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { FactionDbObject, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { FactionKey, QueryLeadersArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import FactionStore from '../../src/database/stores/faction-store'
-import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver'
-import LeadersQuery from '../../src/graphql/resolvers/queries/leaders-query'
-import LeaderStore from '../../src/database/stores/leader-store'
-import Permissions from '../../src/graphql/permissions'
-import TestUtil from '../util/test-util'
+import FactionStore from '../../src/database/stores/faction-store.js'
+import LeaderResolver from '../../src/graphql/resolvers/types/leader-resolver.js'
+import LeadersQuery from '../../src/graphql/resolvers/queries/leaders-query.js'
+import LeaderStore from '../../src/database/stores/leader-store.js'
+import Permissions from '../../src/graphql/permissions.js'
+import TestUtil from '../util/test-util.js'
 
 describe('leaders-query', () => {
   describe('leaders', () => {
@@ -123,11 +124,8 @@ async function testLeaders({
   const factionGetSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse || [])
   const leaderGetSpy = jest.spyOn(LeaderStore, 'get').mockResolvedValue([leader])
   const leaderResolverSpy = jest.spyOn(LeaderResolver, 'fromArray').mockResolvedValue([resolvedLeader])
-  const traceSpy = jest.fn().mockImplementation()
-  LeadersQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(LeadersQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LeadersQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = LeadersQuery.leaders(args, context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

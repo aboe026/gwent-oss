@@ -1,19 +1,19 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
-import { GraphQLResolveInfo } from 'graphql'
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions from '../../../permissions'
-import PresentableError from '../../../../util/presentable-error'
-import ResolverUtil from '../../resolver-util'
+import Permissions from '../../../permissions.js'
+import PresentableError from '../../../../util/presentable-error.js'
+import ResolverUtil from '../../resolver-util.js'
 
 /**
  * A class for validating the setDeck GraphQL Mutation.
  */
 export default class SetDeckValidation {
-  private static logger = getLogger('SetDeckValidation')
+  private static logger = log4js.getLogger('SetDeckValidation')
 
   /**
    * Validates the inputs for setting a deck for a game.

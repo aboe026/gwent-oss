@@ -1,4 +1,4 @@
-import { UserDbObject } from '../generated/database-typings'
+import { UserDbObject } from '../generated/database-typings.js'
 
 /**
  * The context of an API connection.

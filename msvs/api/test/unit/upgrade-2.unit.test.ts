@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -11,29 +12,34 @@ import {
   LeaderDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import dlcs from '../../src/database/upgrades/resources/dlcs.json'
-import DlcStore, { AddDlcInput } from '../../src/database/stores/dlc-store'
-import effects from '../../src/database/upgrades/resources/effects.json'
-import EffectStore, { AddEffectInput } from '../../src/database/stores/effect-store'
-import factions from '../../src/database/upgrades/resources/factions.json'
-import FactionStore, { AddFactionInput } from '../../src/database/stores/faction-store'
+import dlcs from '../../src/database/upgrades/resources/dlcs.json' with { type: 'json' }
+import DlcStore, { AddDlcInput } from '../../src/database/stores/dlc-store.js'
+import effects from '../../src/database/upgrades/resources/effects.json' with { type: 'json' }
+import EffectStore, { AddEffectInput } from '../../src/database/stores/effect-store.js'
+import factions from '../../src/database/upgrades/resources/factions.json' with { type: 'json' }
+import FactionStore, { AddFactionInput } from '../../src/database/stores/faction-store.js'
 import { GetUnitStats } from '@gwent-oss/utils'
-import leaders from '../../src/database/upgrades/resources/leaders.json'
-import LeaderStore, { AddLeaderInput } from '../../src/database/stores/leader-store'
-import units from '../../src/database/upgrades/resources/units.json'
-import UnitStore, { AddUnitInput } from '../../src/database/stores/unit-store'
-import Upgrade2, {
+import leaders from '../../src/database/upgrades/resources/leaders.json' with { type: 'json' }
+import LeaderStore, { AddLeaderInput } from '../../src/database/stores/leader-store.js'
+import units from '../../src/database/upgrades/resources/units.json' with { type: 'json' }
+import UnitStore, { AddUnitInput } from '../../src/database/stores/unit-store.js'
+import {
   DlcJson,
   EffectJson,
   FactionJson,
   FactionUnits,
-  ImageType,
   KeyIdMap,
   LeaderJson,
   UnitJson,
-} from '../../src/database/upgrades/upgrade-2'
-import * as validators from '@gwent-oss/validators'
-import TestUtil from '../util/test-util'
+} from '../../src/database/upgrades/upgrade-2.js'
+import TestUtil from '../util/test-util.js'
+
+const validatePositiveIntegerSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/validators', () => ({
+  validatePositiveInteger: validatePositiveIntegerSpy,
+}))
+
+const { default: Upgrade2, ImageType } = await import('../../src/database/upgrades/upgrade-2.js')
 
 describe('upgrade-2', () => {
   const unitRequired: UnitJson = {
@@ -78,7 +84,7 @@ describe('upgrade-2', () => {
         factionDocs,
         factionMap,
       })
-      const createLeadersSpy = jest.spyOn(upgrade2, 'createLeaders').mockImplementation()
+      const createLeadersSpy = jest.spyOn(upgrade2, 'createLeaders').mockResolvedValue()
       const unit = TestUtil.getDbUnit({
         effects: [effectId],
       })
@@ -86,7 +92,7 @@ describe('upgrade-2', () => {
         [factionId.toString()]: [unit],
       }
       const createUnitsSpy = jest.spyOn(upgrade2, 'createUnits').mockResolvedValue(factionUnits)
-      const editFactionSpy = jest.spyOn(FactionStore, 'edit').mockImplementation()
+      const editFactionSpy = jest.spyOn(FactionStore, 'edit').mockResolvedValue(undefined as unknown as FactionDbObject)
       const stats = TestUtil.getStats()
       const getUnitStatsSpy = jest.spyOn(GetUnitStats, 'fromDeckUnits').mockReturnValue(stats)
 
@@ -1470,7 +1476,6 @@ async function testCreateUnits({
     expected[factionDoc._id.toString()] = []
   }
   const validatePositiveIntegerCalls: any[][] = []
-  const validatePositiveIntegerSpy = jest.spyOn(validators, 'validatePositiveInteger')
   if (validatePositiveIntegerError) {
     validatePositiveIntegerSpy.mockImplementation(() => {
       throw Error(validatePositiveIntegerError)
@@ -1480,13 +1485,9 @@ async function testCreateUnits({
   const normalizeUnitCalls: any[][] = []
   const addSpy = jest.spyOn(UnitStore, 'add')
   const addCalls: any[][] = []
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding units']]
   for (const unit of units) {
     validatePositiveIntegerCalls.push([
@@ -1583,13 +1584,9 @@ async function testCreateLeaders({
   const normalizeLeaderCalls: any[][] = []
   const addSpy = jest.spyOn(LeaderStore, 'add')
   const addCalls: any[][] = []
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding leaders']]
 
   for (const leader of leaders) {
@@ -1651,13 +1648,9 @@ async function testCreateFactions({ factions, traceEnabled }: { factions: Factio
   const addCalls: any[][] = []
   const factionDocs: FactionDbObject[] = []
   const factionMap: KeyIdMap = {}
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding factions']]
 
   for (const faction of factions) {
@@ -1725,13 +1718,9 @@ async function testCreateEffects({ effects, traceEnabled }: { effects: EffectJso
   const addCalls: any[][] = []
   const effectDocs: EffectDbObject[] = []
   const effectMap: KeyIdMap = {}
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding effects']]
 
   for (const effect of effects) {
@@ -1790,13 +1779,9 @@ async function testCreateDlcs({ dlcs, traceEnabled }: { dlcs: DlcJson[]; traceEn
   const addCalls: any[][] = []
   const dlcDocs: DlcDbObject[] = []
   const dlcMap: KeyIdMap = {}
-  const traceSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding dlcs']]
 
   for (const dlc of dlcs) {

@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
 import { DeckUnit } from '@gwent-oss/graphql-schema/resolver-typings'
 import { DeckUnitDbObject, GameDbObject, GameDeckDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import DeckUnitResolver from '../../types/deck-unit-resolver'
-import EventManager from '../../../event-manager'
-import GameDeckResolver from '../../types/game-deck-resolver'
-import GameResolver from '../../types/game-resolver'
-import PresentableError from '../../../../util/presentable-error'
+import DeckUnitResolver from '../../types/deck-unit-resolver.js'
+import EventManager from '../../../event-manager.js'
+import GameDeckResolver from '../../types/game-deck-resolver.js'
+import GameResolver from '../../types/game-resolver.js'
+import PresentableError from '../../../../util/presentable-error.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import { UnitRedrawnPayload } from '../../subscription-resolver'
+import { UnitRedrawnPayload } from '../../subscription-resolver.js'
 
 /**
  * A class for resolving the redraw GraphQL Mutation.
  */
 export default class RedrawResolution {
-  private static logger = getLogger('RedrawResolution')
+  private static logger = log4js.getLogger('RedrawResolution')
 
   /**
    * Resolve a game with a unit redrawn, passing it back on the request and publishing it for subscriptions.

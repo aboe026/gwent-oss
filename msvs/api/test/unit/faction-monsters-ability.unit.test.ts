@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import {
@@ -7,13 +8,23 @@ import {
   GameDbObject,
   UnitDbObject,
 } from '@gwent-oss/graphql-schema/database-typings'
-import FactionMonstersAbility from '../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability'
-import FactionStore from '../../src/database/stores/faction-store'
+import FactionStore from '../../src/database/stores/faction-store.js'
 import { GameUnitType, MoveType } from '@gwent-oss/graphql-schema'
-import * as getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units'
-import * as gwentOssUtils from '@gwent-oss/utils'
-import TestUtil from '../util/test-util'
-import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history'
+import type getRoundUnits from '../../src/graphql/resolvers/mutations/util/get-round-units.js'
+import TestUtil from '../util/test-util.js'
+import UpdateHistory from '../../src/graphql/resolvers/mutations/util/update-history.js'
+
+const getRandomItemSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomItem: getRandomItemSpy,
+}))
+const getRoundUnitsSpy = jest.fn<typeof getRoundUnits>()
+jest.unstable_mockModule('../../src/graphql/resolvers/mutations/util/get-round-units.js', () => ({
+  default: getRoundUnitsSpy,
+}))
+
+const { default: FactionMonstersAbility } =
+  await import('../../src/graphql/resolvers/mutations/play-pass/faction-monsters-ability.js')
 
 describe('faction-monsters-ability', () => {
   describe('attemptAbility', () => {
@@ -882,34 +893,27 @@ async function testAttemptAbility({
       })
     : (monsters as FactionDbObject)
   const factionGetSpy = jest.spyOn(FactionStore, 'getByKey').mockResolvedValue(monstersFaction)
-  const getRoundUnitsSpy = jest.spyOn(getRoundUnits, 'default')
   if (getRoundUnitsResponses) {
     for (const getRoundUnitsResponse of getRoundUnitsResponses) {
       getRoundUnitsSpy.mockResolvedValueOnce(getRoundUnitsResponse)
     }
   }
-  const getRandomItemSpy = jest.spyOn(gwentOssUtils, 'getRandomItem')
   if (getRandomItemResponses) {
     for (const getRandomItemResponse of getRandomItemResponses) {
       getRandomItemSpy.mockReturnValueOnce(getRandomItemResponse)
     }
   }
-  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockImplementation()
+  const updateHistorySpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const dateSpy = jest.spyOn(global, 'Date')
   if (dates) {
     for (const date of dates) {
       dateSpy.mockImplementationOnce(() => date)
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  FactionMonstersAbility['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(FactionMonstersAbility['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(FactionMonstersAbility['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(FactionMonstersAbility['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(FactionMonstersAbility['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = FactionMonstersAbility.attemptAbility({
     game,

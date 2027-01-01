@@ -1,4 +1,4 @@
-import PresentableError from '../../src/util/presentable-error'
+import PresentableError from '../../src/util/presentable-error.js'
 
 describe('presentable-error', () => {
   it('has correct name', () => {

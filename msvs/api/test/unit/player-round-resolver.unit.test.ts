@@ -1,12 +1,14 @@
-import CombatRowResolver from '../../src/graphql/resolvers/types/combat-row-resolver'
+import { jest } from '@jest/globals'
+
+import CombatRowResolver from '../../src/graphql/resolvers/types/combat-row-resolver.js'
 import { FieldUnit, Move, MoveReasonType, PlayerRound, Unit, User } from '@gwent-oss/graphql-schema/resolver-typings'
-import MoveResolver from '../../src/graphql/resolvers/types/move-resolver'
+import MoveResolver from '../../src/graphql/resolvers/types/move-resolver.js'
 import { MoveType } from '@gwent-oss/graphql-schema'
 import { PlayerRoundDbObject, RoundResult, WeatherUnit } from '@gwent-oss/graphql-schema/database-typings'
-import PlayerRoundResolver from '../../src/graphql/resolvers/types/player-round-resolver'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver'
+import PlayerRoundResolver from '../../src/graphql/resolvers/types/player-round-resolver.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import WeatherUnitResolver from '../../src/graphql/resolvers/types/weather-unit-resolver.js'
 
 describe('player-round-resolver', () => {
   describe('fromObject', () => {
@@ -214,7 +216,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[1]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[0],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[0]),
                 },
               }),
             ],
@@ -290,7 +292,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[1]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[0],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[0]),
                 },
               }),
             ],
@@ -318,7 +320,7 @@ describe('player-round-resolver', () => {
                 unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[4]),
                 reason: {
                   type: MoveReasonType.Deploy,
-                  unit: fieldUnits[3],
+                  unit: TestUtil.convertFieldDbUnitToGameDbUnit(fieldUnits[3]),
                 },
               }),
             ],

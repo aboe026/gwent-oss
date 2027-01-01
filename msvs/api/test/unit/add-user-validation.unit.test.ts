@@ -1,7 +1,11 @@
-import AddUserValidation, { ValidatedAddUser } from '../../src/graphql/resolvers/mutations/add-user/add-user-validation'
-import { PASSWORD } from '../func/util/func-constants'
+import { jest } from '@jest/globals'
+
+import AddUserValidation, {
+  ValidatedAddUser,
+} from '../../src/graphql/resolvers/mutations/add-user/add-user-validation.js'
+import { PASSWORD } from '../func/util/func-constants.js'
 import { PASSWORD_REQUIREMENTS, USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
 
 describe('add-user-validation', () => {
   describe('invalid', () => {
@@ -164,11 +168,8 @@ async function testAddUserValidation({
     name,
     password,
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  AddUserValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
+  const warnSpy = jest.spyOn(AddUserValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = AddUserValidation.addUserValidation(args, null as any)
   if (expected instanceof Error) {

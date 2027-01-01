@@ -1,16 +1,16 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 import { ObjectId } from 'mongodb'
 
 import { Effect, EffectKey } from '@gwent-oss/graphql-schema/resolver-typings'
 import { EffectDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import EffectStore from '../../../database/stores/effect-store'
-import Verifier from '../../../util/verifier'
+import EffectStore from '../../../database/stores/effect-store.js'
+import Verifier from '../../../util/verifier.js'
 
 /**
  * A class to convert Effect database objects to their GraphQL equivalent.
  */
 export default class EffectResolver {
-  private static logger = getLogger('EffectResolver')
+  private static logger = log4js.getLogger('EffectResolver')
 
   /**
    * Converts a single Effect database object to a single Effect GraphQL object.

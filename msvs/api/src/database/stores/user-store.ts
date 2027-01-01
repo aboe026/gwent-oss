@@ -1,8 +1,8 @@
 import { Document, Filter, FindOptions, ObjectId } from 'mongodb'
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
-import PasswordHasher from '../../util/password-hasher'
-import Store from './store'
+import PasswordHasher from '../../util/password-hasher.js'
+import Store from './store.js'
 import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 
 /**
@@ -10,7 +10,7 @@ import { UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
  */
 export default class UserStore extends Store {
   static readonly COLLECTION_NAME = 'users'
-  private static logger = getLogger('UserStore')
+  private static logger = log4js.getLogger('UserStore')
 
   /**
    * Add a User to the database.

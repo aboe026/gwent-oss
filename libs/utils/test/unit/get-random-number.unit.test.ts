@@ -1,4 +1,6 @@
-import getRandomNumber from '../../src/get-random-number'
+import { jest } from '@jest/globals'
+
+import getRandomNumber from '../../src/get-random-number.js'
 
 describe('getRandomNumber', () => {
   it('throws error if min is greater than max', () => {

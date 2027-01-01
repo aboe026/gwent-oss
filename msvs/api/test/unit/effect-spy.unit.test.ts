@@ -1,11 +1,18 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Combat, DeckUnitDbObject, GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import deepClone from '../util/deep-clone'
-import EffectSpy, { PotentialSpies } from '../../src/graphql/resolvers/mutations/play-unit/effect-spy'
+import deepClone from '../util/deep-clone.js'
 import { GameUnitType } from '@gwent-oss/graphql-schema'
-import TestUtil from '../util/test-util'
-import * as utils from '@gwent-oss/utils'
+import { PotentialSpies } from '../../src/graphql/resolvers/mutations/play-unit/effect-spy.js'
+import TestUtil from '../util/test-util.js'
+
+const getRandomNumberSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomNumber: getRandomNumberSpy,
+}))
+
+const { default: EffectSpy } = await import('../../src/graphql/resolvers/mutations/play-unit/effect-spy.js')
 
 describe('effect-spy', () => {
   describe('spyBattlefield', () => {
@@ -1267,18 +1274,13 @@ function testSpyBattlefield({
   errorCalls?: string[][]
   debugCalls?: string[][]
 }) {
-  const getRandomNumberSpy = jest.spyOn(utils, 'getRandomNumber')
   if (getRandomNumberResponses) {
     for (const getRandomNumberResponse of getRandomNumberResponses) {
       getRandomNumberSpy.mockReturnValueOnce(getRandomNumberResponse)
     }
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  EffectSpy['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectSpy['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectSpy['logger'], 'debug').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

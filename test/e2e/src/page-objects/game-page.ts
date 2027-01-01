@@ -14,16 +14,16 @@ import {
   UnitStats,
   WeatherUnit,
 } from '@gwent-oss/node-client'
-import Confirm from '../components/confirm'
-import DeckEditor from '../components/deck-editor'
-import DeckList, { DeckInfo } from '../components/deck-list'
-import { E2eHelper } from '../util/e2e-helper'
-import E2eUtil from '../util/e2e-util'
-import GamePlayerInfo, { PlayerTurn } from '../components/game-player-info'
+import Confirm from '../components/confirm.js'
+import DeckEditor from '../components/deck-editor.js'
+import DeckList, { DeckInfo } from '../components/deck-list.js'
+import { E2eHelper } from '../util/e2e-helper.js'
+import E2eUtil from '../util/e2e-util.js'
+import GamePlayerInfo, { PlayerTurn } from '../components/game-player-info.js'
 import { GAME_ORDER_COIN_FLIP_DURATION_SECONDS, HTML_CLASSES, HTML_IDS, ROUTES } from '@gwent-oss/constants'
 import { getImpactDescription, getNoImpactMessage, sortObjectArray, toTitleCase } from '@gwent-oss/utils'
 import { Leader } from '@gwent-oss/node-client'
-import RedrawUnits, { RedrawPair } from '../components/redraw-units'
+import RedrawUnits, { RedrawPair } from '../components/redraw-units.js'
 
 const newGameContainer = Selector(`#${HTML_IDS.GameNewContainer}`)
 const existingGameContainer = Selector(`#${HTML_IDS.GameContainer}`)

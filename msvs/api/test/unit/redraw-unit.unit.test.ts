@@ -1,10 +1,16 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import deepClone from '../util/deep-clone'
+import deepClone from '../util/deep-clone.js'
 import { DeckUnitDbObject, GameDbObject, RedrawDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import RedrawUnit from '../../src/graphql/resolvers/mutations/redraw/redraw-unit'
-import TestUtil from '../util/test-util'
-import * as utils from '@gwent-oss/utils'
+import TestUtil from '../util/test-util.js'
+
+const getRandomSubsetSpy = jest.fn()
+jest.unstable_mockModule('@gwent-oss/utils', () => ({
+  getRandomSubset: getRandomSubsetSpy,
+}))
+
+const { default: RedrawUnit } = await import('../../src/graphql/resolvers/mutations/redraw/redraw-unit.js')
 
 describe('redraw-unit', () => {
   describe('redrawUnit', () => {
@@ -268,19 +274,13 @@ function testRedrawUnit({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const getRandomSubsetSpy = jest.spyOn(utils, 'getRandomSubset')
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  RedrawUnit['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(RedrawUnit['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(RedrawUnit['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(RedrawUnit['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(RedrawUnit['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const origGame = deepClone(game)
 
   if (expected instanceof Error) {

@@ -1,4 +1,4 @@
-import groupBy from '../../src/group-by'
+import groupBy from '../../src/group-by.js'
 
 describe('groupBy', () => {
   it('returns empty array if given empty array', () => {

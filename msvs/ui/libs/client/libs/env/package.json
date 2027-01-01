@@ -1,15 +1,16 @@
 {
   "name": "@gwent-oss/client-env",
-  "version": "0.31.0",
-  "author": "Adam Boe",
+  "version": "0.32.0",
   "description": "Client-side runtime dynamic environment variables",
+  "author": "Adam Boe",
+  "type": "module",
   "main": "build/src/env.js",
   "types": "build/src/env.d.ts",
   "scripts": {
     "build": "yarn g:tsc --build",
     "clean": "yarn g:rimraf build coverage results tsconfig.tsbuildinfo",
     "coverage-view": "yarn g:coverage-view",
-    "lint": "yarn g:lint",
+    "lint": "yarn g:lint && yarn g:typecheck-tests",
     "lint:fix": "yarn g:lint-fix",
     "test-unit": "yarn g:jest --test-type=unit",
     "watch": "yarn g:tsc --build --watch"

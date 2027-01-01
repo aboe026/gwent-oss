@@ -1,4 +1,4 @@
-import formatGameStatus from '../../src/format-game-status'
+import formatGameStatus from '../../src/format-game-status.js'
 import { GameStatus } from '@gwent-oss/graphql-schema/resolver-typings'
 
 describe('formatGameStatus', () => {

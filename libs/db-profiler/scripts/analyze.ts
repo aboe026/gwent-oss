@@ -1,4 +1,4 @@
-import DbProfiler from '../src/index'
+import DbProfiler from '../src/index.js'
 import { fileExists } from '@gwent-oss/node-utils'
 
 //

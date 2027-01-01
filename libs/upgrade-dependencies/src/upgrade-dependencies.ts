@@ -1,7 +1,7 @@
-import path from 'path'
-import { replaceInFile } from 'replace-in-file'
+import path from 'node:path'
+import rif from 'replace-in-file'
 
-import execa from './execute-async'
+import execa from './execute-async.js'
 import { getFileJson } from '@gwent-oss/node-utils'
 
 const DENY_LIST: string[] = [
@@ -101,7 +101,7 @@ async function upgradePackages(
             console.warn(`Major version bump for "${packageName}" - "${packageversion}" to "${latestVersion}"`)
           }
           if (packageversion !== latestVersion) {
-            await replaceInFile({
+            await rif.replaceInFile({
               files: packageJsonFile,
               from: `"${packageName}": "${packageversion}"`,
               to: `"${packageName}": "${latestVersion}"`,

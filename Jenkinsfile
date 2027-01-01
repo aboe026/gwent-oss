@@ -174,11 +174,11 @@ node {
                                             sh 'yarn install --immutable'
                                         }
                                     }
-                                    stage('Lint') {
-                                        sh 'yarn lint'
-                                    }
                                     stage('Build') {
                                         sh 'yarn build'
+                                    }
+                                    stage('Lint') {
+                                        sh 'yarn lint'
                                     }
                                     stage('Unit Test') {
                                         try {
@@ -447,7 +447,7 @@ def runE2eTest(Map cfg) {
                 -i testcafe/testcafe:${cfg.testcafeImageTag} \
                     \'${cfg.browser} --ignore-certificate-errors\' \
                     build/src/tests \
-                    --config-file=build/.testcaferc.js \
+                    --config-file=build/.testcaferc.cjs \
                     --reporter spec,xunit:results/${cfg.suiteName}.xml \
                     --quarantine-mode \
                     --screenshots path=screenshots/,takeOnFails=true

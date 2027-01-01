@@ -1,5 +1,7 @@
+import { jest } from '@jest/globals'
+
 import { GraphQLResolveInfo, Kind } from 'graphql'
-import RequestedFields from '../../src/requested-fields'
+import RequestedFields from '../../src/requested-fields.js'
 
 describe('RequestedFields', () => {
   describe('getFieldsRequested', () => {

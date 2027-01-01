@@ -1,8 +1,9 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { GameDbObject } from '@gwent-oss/graphql-schema/database-typings'
-import IsRoundOver from '../../src/graphql/resolvers/mutations/play-pass/is-round-over'
-import TestUtil from '../util/test-util'
+import IsRoundOver from '../../src/graphql/resolvers/mutations/play-pass/is-round-over.js'
+import TestUtil from '../util/test-util.js'
 
 describe('is-round-over', () => {
   const userId = new ObjectId()
@@ -142,12 +143,8 @@ function testIsRoundOver({
   debugCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  IsRoundOver['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(IsRoundOver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(IsRoundOver['logger'], 'trace').mockImplementation(() => {})
 
   expect(
     IsRoundOver.isRoundOver({

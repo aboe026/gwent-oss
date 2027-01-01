@@ -1,8 +1,10 @@
-import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation'
+import { jest } from '@jest/globals'
+
+import LoginValidation from '../../src/graphql/resolvers/mutations/login/login-validation.js'
 import { MutationLoginArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import TestUtil from '../util/test-util'
-import UserStore from '../../src/database/stores/user-store'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import TestUtil from '../util/test-util.js'
+import UserStore from '../../src/database/stores/user-store.js'
 
 describe('login-validation', () => {
   const name = 'user-name'
@@ -67,22 +69,17 @@ async function testLoginValidation({
     name: args.name,
     password: args.password,
   })
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const userStoreValidateSpy = jest.spyOn(UserStore, 'validate')
   if (userStoreValidateError) {
     userStoreValidateSpy.mockRejectedValue(userStoreValidateError)
   } else {
     userStoreValidateSpy.mockResolvedValue(user)
   }
-  const errorSpy = jest.fn().mockImplementation()
-  const warnSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  LoginValidation['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(LoginValidation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(LoginValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(LoginValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LoginValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = LoginValidation.loginValidation(args, null as any)
   if (userStoreValidateError) {

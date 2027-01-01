@@ -1,8 +1,8 @@
-import DbConnector from '../../src/database/db-connector'
-import DbUpgrader from '../../src/database/db-upgrader'
-import DbUtil from './util/db-util'
-import UpgradeStore from '../../src/database/stores/upgrade-store'
-import { verifyCollectionNames } from './util/expect-util'
+import DbConnector from '../../src/database/db-connector.js'
+import DbUpgrader from '../../src/database/db-upgrader.js'
+import DbUtil from './util/db-util.js'
+import UpgradeStore from '../../src/database/stores/upgrade-store.js'
+import { verifyCollectionNames } from './util/expect-util.js'
 
 describe('upgrade-0', () => {
   beforeEach(async () => {

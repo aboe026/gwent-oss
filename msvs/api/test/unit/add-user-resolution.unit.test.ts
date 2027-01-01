@@ -1,6 +1,8 @@
-import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution'
-import TestUtil from '../util/test-util'
-import UserResolver from '../../src/graphql/resolvers/types/user-resolver'
+import { jest } from '@jest/globals'
+
+import AddUserResolution from '../../src/graphql/resolvers/mutations/add-user/add-user-resolution.js'
+import TestUtil from '../util/test-util.js'
+import UserResolver from '../../src/graphql/resolvers/types/user-resolver.js'
 
 describe('add-user-resolution', () => {
   it('returns resolved user', () => {
@@ -18,11 +20,8 @@ function testAddUserResolution({ traceEnabled }: { traceEnabled?: boolean }) {
   const user = TestUtil.getDbUser({})
   const resolvedUser = TestUtil.getUserFromDbUser(user)
   const userResolverFromObjectSpy = jest.spyOn(UserResolver, 'fromObject').mockReturnValue(resolvedUser)
-  const traceSpy = jest.fn().mockImplementation()
-  AddUserResolution['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AddUserResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddUserResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     AddUserResolution.addUserResolution({

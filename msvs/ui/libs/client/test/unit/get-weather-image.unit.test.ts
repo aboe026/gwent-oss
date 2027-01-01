@@ -1,4 +1,4 @@
-import getWeatherImage from '../../src/util/get-weather-image'
+import getWeatherImage from '../../src/util/get-weather-image.js'
 import { Unit } from '@gwent-oss/graphql-schema/resolver-typings'
 
 describe('getWeatherImage', () => {

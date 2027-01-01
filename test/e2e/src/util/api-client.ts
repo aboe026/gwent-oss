@@ -18,8 +18,8 @@ import createGwentOssClient, {
   Unit,
   User,
 } from '@gwent-oss/node-client'
-import E2eUtil from './e2e-util'
-import { PASSWORD } from './e2e-constants'
+import E2eUtil from './e2e-util.js'
+import { PASSWORD } from './e2e-constants.js'
 
 export default class ApiClient {
   public client: GwentOssClient

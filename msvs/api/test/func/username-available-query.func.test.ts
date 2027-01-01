@@ -1,8 +1,8 @@
 import { graphql } from 'graphql'
 
-import { addUser } from './util/graphql-util'
+import { addUser } from './util/graphql-util.js'
 import { GraphQLError } from 'graphql/error'
-import schema from '../../src/graphql/executable-schema'
+import schema from '../../src/graphql/executable-schema.js'
 import { USERNAME_REQUIREMENTS } from '@gwent-oss/constants'
 
 describe('username-available-query', () => {

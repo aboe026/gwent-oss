@@ -1,17 +1,17 @@
-import { getLogger } from 'log4js'
+import { GraphQLResolveInfo } from 'graphql'
+import log4js from 'log4js'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
-import env from '../../../env'
-import { GraphQLResolveInfo } from 'graphql'
-import Permissions from '../../permissions'
-import ResolverUtil from '../resolver-util'
+import env from '../../../env.js'
+import Permissions from '../../permissions.js'
+import ResolverUtil from '../resolver-util.js'
 import { Setting, SettingKey, SettingType } from '@gwent-oss/graphql-schema/resolver-typings'
 
 /**
  * A class for executing the settings GraphQL Query.
  */
 export default class SettingsQuery {
-  private static logger = getLogger('SettingsQuery')
+  private static logger = log4js.getLogger('SettingsQuery')
 
   /**
    * Gets the settings configured for the application.

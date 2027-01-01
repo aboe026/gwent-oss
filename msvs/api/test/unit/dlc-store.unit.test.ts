@@ -1,7 +1,8 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { DlcDbObject, DlcKey } from '@gwent-oss/graphql-schema/database-typings'
-import DlcStore, { GetDlcsInput } from '../../src/database/stores/dlc-store'
+import DlcStore, { GetDlcsInput } from '../../src/database/stores/dlc-store.js'
 
 describe('dlc-store', () => {
   describe('add', () => {
@@ -133,13 +134,9 @@ async function testAdd({ traceEnabled }: { traceEnabled?: boolean }) {
   }
   const createSpy = jest.spyOn(DlcStore as any, 'create').mockResolvedValue(expected)
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  DlcStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(DlcStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DlcStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DlcStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     DlcStore.add({
@@ -178,14 +175,10 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(DlcStore as any, 'readMany').mockResolvedValue([])
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  DlcStore['logger'] = {
-    isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(DlcStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DlcStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DlcStore['logger'], 'isDebugEnabled').mockReturnValue(Boolean(debugEnabled))
+  jest.spyOn(DlcStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(DlcStore.get(input)).resolves.toEqual([])
 

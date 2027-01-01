@@ -1,7 +1,15 @@
-import AdminDb from '../../src/database/upgrades/admin-db'
-import DbConnector from '../../src/database/db-connector'
-import * as env from '../../src/env'
-import Upgrade6 from '../../src/database/upgrades/upgrade-6'
+import { Db } from 'mongodb'
+import { jest } from '@jest/globals'
+
+import AdminDb from '../../src/database/upgrades/admin-db.js'
+import DbConnector from '../../src/database/db-connector.js'
+
+const envSpy = jest.fn()
+jest.unstable_mockModule('../../src/env.js', () => ({
+  default: envSpy,
+}))
+
+const { default: Upgrade6 } = await import('../../src/database/upgrades/upgrade-6.js')
 
 describe('upgrade-6', () => {
   describe('run', () => {
@@ -50,10 +58,10 @@ async function testRun({
   expected?: undefined | Error
 }) {
   const desiredFcv = '9.0'
-  const envSpy = jest.spyOn(env, 'default').mockReturnValue({
+  envSpy.mockReturnValue({
     SYNC_FCV: syncFcv,
-  } as any)
-  const connectSpy = jest.spyOn(DbConnector, 'connect').mockImplementation()
+  })
+  const connectSpy = jest.spyOn(DbConnector, 'connect').mockResolvedValue(undefined as unknown as Db)
   const getFcvSpy = jest.spyOn(AdminDb, 'getFeatureCompatibilityVersion')
   if (currentFcv) {
     getFcvSpy.mockResolvedValue(currentFcv)
@@ -62,15 +70,10 @@ async function testRun({
   if (currentDbVersion) {
     getDbVersionSpy.mockResolvedValue(currentDbVersion)
   }
-  const setFcvSpy = jest.spyOn(AdminDb, 'setFeatureCompatibilityVersion').mockImplementation()
-  const errorSpy = jest.fn().mockImplementation()
-  const debugSpy = jest.fn().mockImplementation()
-  const traceSpy = jest.fn().mockImplementation()
-  Upgrade6['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const setFcvSpy = jest.spyOn(AdminDb, 'setFeatureCompatibilityVersion').mockResolvedValue(undefined)
+  const errorSpy = jest.spyOn(Upgrade6['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(Upgrade6['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade6['logger'], 'trace').mockImplementation(() => {})
 
   const promise = new Upgrade6().run()
   if (expected instanceof Error) {

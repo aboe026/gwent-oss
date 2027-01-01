@@ -1,5 +1,5 @@
-import isLetter from './is-letter'
-import isPositiveInteger from './is-positive-integer'
+import isLetter from './is-letter.js'
+import isPositiveInteger from './is-positive-integer.js'
 import { PASSWORD_REQUIREMENTS } from '@gwent-oss/constants'
 
 /**

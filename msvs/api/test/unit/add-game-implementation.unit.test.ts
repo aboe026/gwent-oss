@@ -1,8 +1,9 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
-import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation'
-import GameStore from '../../src/database/stores/game-store'
-import TestUtil from '../util/test-util'
+import AddGameImplementation from '../../src/graphql/resolvers/mutations/add-game/add-game-implementation.js'
+import GameStore from '../../src/database/stores/game-store.js'
+import TestUtil from '../util/test-util.js'
 
 describe('add-game-implementation', () => {
   it('returns game', async () => {
@@ -21,11 +22,8 @@ async function testAddGameImplementation({ traceEnabled }: { traceEnabled?: bool
   const opponents = [TestUtil.getUser({})]
   const game = TestUtil.getDbGame({})
   const gameStoreAddSpy = jest.spyOn(GameStore, 'add').mockResolvedValue(game)
-  const traceSpy = jest.fn().mockImplementation()
-  AddGameImplementation['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AddGameImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddGameImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     AddGameImplementation.AddGameImplementation({

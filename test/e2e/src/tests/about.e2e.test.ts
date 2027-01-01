@@ -1,9 +1,9 @@
-import AboutPage from '../page-objects/about-page'
-import ApiClient from '../util/api-client'
-import Banner from '../components/banner'
-import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx'
-import E2eUtil from '../util/e2e-util'
-import LoginPage from '../page-objects/login-page'
+import AboutPage from '../page-objects/about-page.js'
+import ApiClient from '../util/api-client.js'
+import Banner from '../components/banner.js'
+import { E2eCtx, getFixtureCtx, getTestCtx } from '../util/e2e-ctx.js'
+import E2eUtil from '../util/e2e-util.js'
+import LoginPage from '../page-objects/login-page.js'
 
 const fixture = getFixtureCtx<E2eCtx, E2eCtx>()
 const test = getTestCtx<E2eCtx, E2eCtx>()

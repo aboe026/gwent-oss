@@ -1,12 +1,15 @@
+import { jest } from '@jest/globals'
 import { ObjectId } from 'mongodb'
 
 import { Context } from '@gwent-oss/graphql-schema/context'
 import { DeckDbObject, GameStatus, UserDbObject } from '@gwent-oss/graphql-schema/database-typings'
 import { MutationSetDeckArgs } from '@gwent-oss/graphql-schema/resolver-typings'
-import Permissions, { GameAndPlayer } from '../../src/graphql/permissions'
-import ResolverUtil from '../../src/graphql/resolvers/resolver-util'
-import SetDeckValidation, { ValidatedSetDeck } from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation'
-import TestUtil from '../util/test-util'
+import Permissions, { GameAndPlayer } from '../../src/graphql/permissions.js'
+import ResolverUtil from '../../src/graphql/resolvers/resolver-util.js'
+import SetDeckValidation, {
+  ValidatedSetDeck,
+} from '../../src/graphql/resolvers/mutations/set-deck/set-deck-validation.js'
+import TestUtil from '../util/test-util.js'
 
 describe('set-deck-validation', () => {
   it('throws error if isAuthenticated throws error', async () => {
@@ -180,16 +183,13 @@ async function testSetDeckValidation({
       isDeckOwnerSpy.mockResolvedValue(isDeckOwnerResponse)
     }
   }
-  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockImplementation()
+  const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
   const validateGameSpy = jest.spyOn(ResolverUtil.prototype, 'validateGame').mockImplementation(() => {
     if (validateGameError) {
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn().mockImplementation()
-  SetDeckValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(SetDeckValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = SetDeckValidation.setDeckValidation(args, context, null as any)
   if (expected instanceof Error) {

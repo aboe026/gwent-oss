@@ -1,20 +1,20 @@
-import { getLogger } from 'log4js'
+import log4js from 'log4js'
 
-import { DeckSetPayload, GameSetPayload } from '../../subscription-resolver'
-import EventManager from '../../../event-manager'
+import { DeckSetPayload, GameSetPayload } from '../../subscription-resolver.js'
+import EventManager from '../../../event-manager.js'
 import { FactionKey, GameDbObject, GameDeckDbObject, GameStatus } from '@gwent-oss/graphql-schema/database-typings'
 import { GameDeck } from '@gwent-oss/graphql-schema/resolver-typings'
-import GameDeckResolver from '../../types/game-deck-resolver'
-import GameResolver from '../../types/game-resolver'
-import PresentableError from '../../../../util/presentable-error'
+import GameDeckResolver from '../../types/game-deck-resolver.js'
+import GameResolver from '../../types/game-resolver.js'
+import PresentableError from '../../../../util/presentable-error.js'
 import { PubSubEvents } from '@gwent-oss/constants'
-import SetGameTurnOrder from '../util/set-game-turn-order'
+import SetGameTurnOrder from '../util/set-game-turn-order.js'
 
 /**
  * A class for resolving the setDeck GraphQL Mutation.
  */
 export default class SetDeckResolution {
-  private static logger = getLogger('SetDeckResolution')
+  private static logger = log4js.getLogger('SetDeckResolution')
 
   /**
    * Resolve a game after a deck has been set for it, passing it back on the request and publishing it for subscriptions.

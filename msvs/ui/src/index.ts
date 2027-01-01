@@ -1,8 +1,8 @@
-import env from './env' // import env first so any dependent packages/code get correct/resolved environment variables
+import env from './env.js' // import env first so any dependent packages/code get correct/resolved environment variables
 
 import log4js from 'log4js'
 
-import Ui from './ui'
+import Ui from './ui.js'
 
 log4js.configure({
   appenders: { out: { type: 'stdout' } },
