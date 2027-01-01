@@ -1,6 +1,6 @@
 import express, { Express } from 'express'
 import log4js from 'log4js'
-import path from 'path'
+import path from 'node:path'
 
 import { AppInfo, fileExists } from '@gwent-oss/node-utils'
 import ClientUtil from './client-util.js'

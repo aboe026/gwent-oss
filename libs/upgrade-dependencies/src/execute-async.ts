@@ -1,4 +1,4 @@
-import { exec, ExecOptions } from 'child_process'
+import { exec, ExecOptions } from 'node:child_process'
 
 /**
  * Executes a command asynchronously in a new child process.

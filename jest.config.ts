@@ -1,5 +1,5 @@
 import type { Config } from 'jest'
-import path from 'path'
+import path from 'node:path'
 
 enum TEST_TYPE {
   Unit = 'unit',

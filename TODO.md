@@ -12,7 +12,7 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
-- prefix node imports with `node:`
+- convert eslint.config.cjs to ESM?
 
 - functional tests for env lib
 - do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?

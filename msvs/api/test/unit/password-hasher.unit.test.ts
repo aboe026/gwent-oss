@@ -1,6 +1,6 @@
-import { BinaryLike } from 'crypto'
+import { BinaryLike } from 'node:crypto'
 import { jest } from '@jest/globals'
-import { scrypt } from 'crypto'
+import { scrypt } from 'node:crypto'
 
 const randomBytesSpy = jest.fn()
 const scryptSpy = jest.fn<typeof scrypt>()

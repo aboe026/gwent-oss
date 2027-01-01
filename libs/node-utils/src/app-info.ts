@@ -1,6 +1,6 @@
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 import log4js from 'log4js'
-import path from 'path'
+import path from 'node:path'
 
 import fileExists from './file-exists.js'
 

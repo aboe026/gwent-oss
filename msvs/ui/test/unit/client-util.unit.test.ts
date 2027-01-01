@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals'
-import path from 'path'
+import path from 'node:path'
 import replaceInFile, { ReplaceInFileConfig, ReplaceResult } from 'replace-in-file'
 
 import type { fileExists } from '@gwent-oss/node-utils'

@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 
 import { fileExists } from '@gwent-oss/node-utils'
 import { sleep } from '@gwent-oss/utils'

@@ -1,5 +1,5 @@
 import log4js from 'log4js'
-import path from 'path'
+import path from 'node:path'
 import rif from 'replace-in-file'
 
 import env from './env.js'

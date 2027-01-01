@@ -1,5 +1,5 @@
 import { createClient } from 'graphql-ws'
-import crypto from 'crypto'
+import crypto from 'node:crypto'
 import { serialize } from 'cookie'
 import urlJoin from 'url-join'
 import WebSocket from 'ws'

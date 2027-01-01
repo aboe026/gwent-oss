@@ -6,7 +6,7 @@
     "moduleResolution": "bundler"
   },
   "extends": "../../../../tsconfig",
-  "include": ["src/**/*", "types"],
+  "include": ["src/**/*", "types", "webpack.config.ts"],
   "references": [
     { "path": "../../../../libs/constants" },
     { "path": "../../../../libs/env" },

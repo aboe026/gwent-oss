@@ -1,6 +1,6 @@
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 import { jest } from '@jest/globals'
-import path from 'path'
+import path from 'node:path'
 
 import type fileExists from '../src/file-exists.js'
 

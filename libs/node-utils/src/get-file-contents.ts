@@ -1,4 +1,4 @@
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 
 import fileExists from './file-exists.js'
 import isDirectory from './is-directory.js'

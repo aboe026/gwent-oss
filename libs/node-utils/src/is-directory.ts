@@ -1,4 +1,4 @@
-import { stat } from 'fs/promises'
+import { stat } from 'node:fs/promises'
 
 /**
  * Determine whether or not a given path on the filesystem is a directory.

@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 
 import getEnv, { bool, NODE_ENV, num, str, url } from '@gwent-oss/env'
 

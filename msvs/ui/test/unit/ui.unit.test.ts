@@ -1,6 +1,6 @@
 import type express from 'express'
 import { jest } from '@jest/globals'
-import path from 'path'
+import path from 'node:path'
 
 import { AppInfo, fileExists } from '@gwent-oss/node-utils'
 import ClientUtil from '../../src/client-util.js'

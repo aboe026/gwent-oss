@@ -1,6 +1,6 @@
-import { access, appendFile, readFile } from 'fs/promises'
+import { access, appendFile, readFile } from 'node:fs/promises'
 import type { AggregatedResult, Config, Reporter } from '@jest/reporters'
-import path from 'path'
+import path from 'node:path'
 
 /**
  * A class defining a custom reporter for Jest in order to add dark mode to lcov HTML files.

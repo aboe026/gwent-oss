@@ -1,8 +1,8 @@
 import { CodegenConfig } from '@graphql-codegen/cli'
 import { DIRECTIVES } from '@graphql-codegen/typescript-mongodb'
-import fs from 'fs'
+import fs from 'node:fs'
 import { makeExecutableSchema } from '@graphql-tools/schema'
-import path from 'path'
+import path from 'node:path'
 import { printSchema } from 'graphql/utilities'
 
 const config: CodegenConfig = {

@@ -1,4 +1,4 @@
-import fs from 'fs/promises'
+import fs from 'node:fs/promises'
 import { jest } from '@jest/globals'
 
 import fileExists from '../src/file-exists.js'

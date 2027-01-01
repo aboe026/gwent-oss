@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals'
-import type { stat } from 'fs/promises'
-import type { Stats } from 'fs'
+import type { stat } from 'node:fs/promises'
+import type { Stats } from 'node:fs'
 
 const statSpy = jest.fn<typeof stat>()
 jest.unstable_mockModule('fs/promises', () => ({

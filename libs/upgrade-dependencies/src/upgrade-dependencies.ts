@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 import rif from 'replace-in-file'
 
 import execa from './execute-async.js'

@@ -1,5 +1,5 @@
 import { Selector, t } from 'testcafe'
-import path from 'path'
+import path from 'node:path'
 
 import E2eUtil from '../util/e2e-util.js'
 import env from '../util/e2e-env.js'

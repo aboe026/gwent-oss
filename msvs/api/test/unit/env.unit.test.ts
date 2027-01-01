@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals'
-import path from 'path'
+import path from 'node:path'
 
 const getEnvSpy = jest.fn()
 jest.unstable_mockModule('@gwent-oss/env', () => ({

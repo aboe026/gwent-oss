@@ -1,4 +1,4 @@
-import { randomBytes, scrypt, timingSafeEqual } from 'crypto'
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 
 /**
  * A class to hash and check passwords.

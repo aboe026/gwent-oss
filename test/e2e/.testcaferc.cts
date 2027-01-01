@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 
 import DbProfiler from '@gwent-oss/db-profiler'
 import type { E2eCtx, E2ETestController } from './src/util/e2e-ctx.js'

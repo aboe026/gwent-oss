@@ -1,5 +1,6 @@
 const eslint = require('@eslint/js') // eslint-disable-line no-undef,@typescript-eslint/no-require-imports
 const jsdoc = require('eslint-plugin-jsdoc') // eslint-disable-line no-undef,@typescript-eslint/no-require-imports
+const node = require('eslint-plugin-n') // eslint-disable-line no-undef,@typescript-eslint/no-require-imports
 const tseslint = require('typescript-eslint') // eslint-disable-line no-undef,@typescript-eslint/no-require-imports
 
 // eslint-disable-next-line no-undef
@@ -23,6 +24,14 @@ module.exports = tseslint.config(
       '**/.env',
       '**/logback.log',
     ],
+  },
+  {
+    plugins: {
+      n: node,
+    },
+    rules: {
+      'n/prefer-node-protocol': 'error',
+    },
   },
   {
     files: ['**/*.ts', '**/*.tsx'],

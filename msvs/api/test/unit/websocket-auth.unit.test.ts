@@ -1,4 +1,4 @@
-import { IncomingMessage } from 'http'
+import { IncomingMessage } from 'node:http'
 import { jest } from '@jest/globals'
 import MongoStore from 'connect-mongo'
 

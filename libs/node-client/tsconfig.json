@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig",
-  "include": ["src/**/*", "generated/**/*"],
+  "include": ["src/**/*", "generated/**/*", "codegen.ts", "scripts/**/*"],
   "references": [{ "path": "../graphql-schema" }, { "path": "../utils" }]
 }
