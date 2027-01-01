@@ -80,10 +80,7 @@ function testAttemptAbility({
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
-  const debugSpy = jest.fn()
-  FactionScoiaTaelAbility['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(FactionScoiaTaelAbility['logger'], 'debug').mockImplementation(() => {})
 
   expect(
     FactionScoiaTaelAbility.attemptAbility({

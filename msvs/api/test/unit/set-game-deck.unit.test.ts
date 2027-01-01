@@ -231,12 +231,8 @@ function testSetGameDeck({
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  SetGameDeck['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-  } as any
+  const errorSpy = jest.spyOn(SetGameDeck['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetGameDeck['logger'], 'debug').mockImplementation(() => {})
   const origGame = deepClone(game)
   const origDeck = deepClone(deck)
 

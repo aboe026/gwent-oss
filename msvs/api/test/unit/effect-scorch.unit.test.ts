@@ -1669,15 +1669,10 @@ function testScorchBattlefield({
   } else {
     scorchPlayerSpy.mockReturnValue([])
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  ScorchBattelfield['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(ScorchBattelfield['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(ScorchBattelfield['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(ScorchBattelfield['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ScorchBattelfield['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const impacts: ImpactDbObject[] = []
   if (scorchPlayerResponses) {
     for (const scorchPlayerResponse of scorchPlayerResponses) {
@@ -1805,10 +1800,7 @@ function testScorchPlayer({
   const strongestUnitIdsOnBattlefield = battlefieldUnits.map((unit) => unit._id.toString())
   const round = 1
   const scorchPlayerpy = jest.spyOn(ScorchBattelfield as any, 'scorchUnitsForPlayer').mockReturnValue(impacts)
-  const traceSpy = jest.fn()
-  ScorchBattelfield['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(ScorchBattelfield['logger'], 'trace').mockImplementation(() => {})
 
   expect(
     ScorchBattelfield['scorchPlayer']({
@@ -1890,13 +1882,9 @@ function testScorchUnitsForPlayer({
       scorchUnitsInRowSpy.mockReturnValueOnce(scorchUnitsInRowResponse)
     }
   }
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  ScorchBattelfield['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(ScorchBattelfield['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(ScorchBattelfield['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ScorchBattelfield['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const origPlayer = deepClone(player)
 
   expect(
@@ -1960,10 +1948,7 @@ function testGetRowsToScorch({
   const addRowToScorchIfEligibleSpy = jest
     .spyOn(ScorchBattelfield as any, 'addRowToScorchIfEligible')
     .mockReturnValue(undefined)
-  const traceSpy = jest.fn()
-  ScorchBattelfield['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(ScorchBattelfield['logger'], 'trace').mockImplementation(() => {})
 
   expect(
     ScorchBattelfield['getRowsToScorch']({
@@ -2034,10 +2019,7 @@ function testAddRowToScorchIfEligible({
   expected: PlayerCombatRowDbObject[]
   traceCalls: string[][]
 }) {
-  const traceSpy = jest.fn()
-  ScorchBattelfield['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(ScorchBattelfield['logger'], 'trace').mockImplementation(() => {})
 
   expect(
     ScorchBattelfield['addRowToScorchIfEligible']({

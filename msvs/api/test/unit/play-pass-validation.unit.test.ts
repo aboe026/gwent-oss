@@ -289,12 +289,8 @@ async function testPlayPassValidation({
     }
   })
   const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
-  const errorSpy = jest.fn()
-  const warnSpy = jest.fn()
-  PlayPassValidation['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-  } as any
+  const errorSpy = jest.spyOn(PlayPassValidation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(PlayPassValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = PlayPassValidation.playPassValidation(args, context, null as any)
   if (error) {

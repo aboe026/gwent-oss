@@ -6,11 +6,7 @@ import UpgradeStore, { LockDbObject, UpgradeDbObject } from '../../src/database/
 describe('upgrade-store', () => {
   describe('addLock', () => {
     it('calls to create method with hard-coded lock _id', async () => {
-      const traceSpy = jest.fn()
-      UpgradeStore['logger'] = {
-        trace: traceSpy,
-        isTraceEnabled: jest.fn().mockReturnValue(true),
-      } as any
+      const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
       const mockedDate = new Date()
       const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => mockedDate)
       const lock = {
@@ -28,11 +24,7 @@ describe('upgrade-store', () => {
   })
   describe('updateLock', () => {
     it('calls to update method with hard-coded lock _id', async () => {
-      const traceSpy = jest.fn()
-      UpgradeStore['logger'] = {
-        trace: traceSpy,
-        isTraceEnabled: jest.fn().mockReturnValue(true),
-      } as any
+      const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
       const mockedDate = new Date()
       const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => mockedDate)
       const lock = {
@@ -89,11 +81,7 @@ describe('upgrade-store', () => {
   })
   describe('deleteLock', () => {
     it('calls to delete method', async () => {
-      const traceSpy = jest.fn()
-      UpgradeStore['logger'] = {
-        trace: traceSpy,
-        isTraceEnabled: jest.fn().mockReturnValue(true),
-      } as any
+      const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
       const lock = {
         _id: UpgradeStore['LOCK_ID'],
         updated: new Date(),
@@ -262,11 +250,8 @@ async function testGetLock({
   traceCalls?: string[][]
   error?: string
 }) {
-  const traceSpy = jest.fn()
-  UpgradeStore['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UpgradeStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const readSpy = jest.spyOn(UpgradeStore as any, 'readOne').mockResolvedValue(lock)
 
   const promise = UpgradeStore.getLock()
@@ -301,11 +286,8 @@ async function testGetCurrentVersion({
   traceCalls?: string[][]
   error?: string
 }) {
-  const traceSpy = jest.fn()
-  UpgradeStore['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UpgradeStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const readSpy = jest.spyOn(UpgradeStore as any, 'readOne').mockResolvedValue(upgrade)
 
   const promise = UpgradeStore.getCurrentVersion()
@@ -346,11 +328,9 @@ async function testAddAttempt({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const traceSpy = jest.fn()
-  UpgradeStore['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UpgradeStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
+
   const attempt = {
     _id: new ObjectId(),
     version,
@@ -384,11 +364,8 @@ async function testAddUpgrade({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const traceSpy = jest.fn()
-  UpgradeStore['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(UpgradeStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UpgradeStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const upgrade = {
     _id: new ObjectId(),
     version,

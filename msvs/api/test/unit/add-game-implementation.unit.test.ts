@@ -22,11 +22,8 @@ async function testAddGameImplementation({ traceEnabled }: { traceEnabled?: bool
   const opponents = [TestUtil.getUser({})]
   const game = TestUtil.getDbGame({})
   const gameStoreAddSpy = jest.spyOn(GameStore, 'add').mockResolvedValue(game)
-  const traceSpy = jest.fn()
-  AddGameImplementation['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AddGameImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddGameImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     AddGameImplementation.AddGameImplementation({

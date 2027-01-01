@@ -693,15 +693,10 @@ function testFilterDeckOwner({
 
   getNestedPropertySpy.mockReturnValue(deck)
 
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SubscriptionResolver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>
@@ -779,15 +774,10 @@ function testFilterPlayerOnGame({
 
   getNestedPropertySpy.mockReturnValue(game)
 
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SubscriptionResolver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>
@@ -854,13 +844,9 @@ function testScopeToUser({
   errorCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SubscriptionResolver['logger'] = {
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(SubscriptionResolver['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SubscriptionResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SubscriptionResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

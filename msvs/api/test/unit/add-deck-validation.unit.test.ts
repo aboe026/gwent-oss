@@ -288,13 +288,9 @@ async function testAddDeckValidation({
     deckUnitsSpy.mockResolvedValue(deckUnits)
   }
   const validateDeckSpy = jest.spyOn(ValidateDeck, 'fromDeckUnits').mockReturnValue(validateDeckResponse)
-  const warnSpy = jest.fn()
-  const traceSpy = jest.fn()
-  AddDeckValidation['logger'] = {
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const warnSpy = jest.spyOn(AddDeckValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddDeckValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddDeckValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AddDeckValidation.addDeckValidation(args, context, null as any)
   if (error) {

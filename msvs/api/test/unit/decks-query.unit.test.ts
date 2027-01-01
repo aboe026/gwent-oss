@@ -52,11 +52,8 @@ async function testDecks({
   })
   const getSpy = jest.spyOn(DeckStore, 'get').mockResolvedValue([deck])
   const deckResolverSpy = jest.spyOn(DeckResolver, 'fromArray').mockResolvedValue([])
-  const traceSpy = jest.fn()
-  DecksQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(DecksQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DecksQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = DecksQuery.decks(context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

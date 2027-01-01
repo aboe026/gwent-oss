@@ -214,7 +214,7 @@ async function testAuthenticate({
   envSpy.mockReturnValue({
     CORS_ORIGIN: corsOriginEnvVar,
     SESSION_COOKIE_NAME: sessionCookieName,
-  } as any)
+  })
   const resolveCorsOriginSpy = jest.spyOn(CorsUtil, 'resolveCorsOrigin').mockReturnValue(corsOrigin)
   const getSessionSecretSpy = jest.spyOn(SessionUtil, 'getSessionSecret').mockResolvedValue('resolvedSessionSecret')
   if (signedCookieResponse !== undefined) {
@@ -230,13 +230,9 @@ async function testAuthenticate({
   const mongoStore = {
     get: mongoStoreGetSpy,
   } as unknown as MongoStore
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  WebSocketAuth['logger'] = {
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(WebSocketAuth['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(WebSocketAuth['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(WebSocketAuth['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     WebSocketAuth.authenticate({

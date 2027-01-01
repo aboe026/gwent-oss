@@ -7,10 +7,7 @@ import UserStore from '../../src/database/stores/user-store.js'
 
 describe('upgrade-3', () => {
   it('calls to create user collection and indexes', async () => {
-    const debugSpy = jest.fn()
-    Upgrade3.logger = {
-      debug: debugSpy,
-    } as any
+    const debugSpy = jest.spyOn(Upgrade3['logger'], 'debug').mockImplementation(() => {})
     const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
     const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({

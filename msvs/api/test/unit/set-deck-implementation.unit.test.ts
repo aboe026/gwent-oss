@@ -94,13 +94,9 @@ async function testSetDeckImplementation({
   const deck = TestUtil.getDbDeck({})
   const setGameDeckSpy = jest.spyOn(SetGameDeck, 'setGameDeck').mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetDeckImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetDeckImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetDeckImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetDeckImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetDeckImplementation.setDeckImplementation({
     deck,

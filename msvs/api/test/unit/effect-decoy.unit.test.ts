@@ -398,10 +398,7 @@ function testDecoyFromBattlefield({
   errorCalls?: any[][]
 }) {
   const decoyFromRowSpy = jest.spyOn(EffectDecoy as any, 'decoyFromRow').mockReturnValueOnce(decoyFromRowResponse)
-  const errorSpy = jest.fn()
-  EffectDecoy['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectDecoy['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

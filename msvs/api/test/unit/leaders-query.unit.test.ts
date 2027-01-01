@@ -124,11 +124,8 @@ async function testLeaders({
   const factionGetSpy = jest.spyOn(FactionStore, 'get').mockResolvedValue(factionGetResponse || [])
   const leaderGetSpy = jest.spyOn(LeaderStore, 'get').mockResolvedValue([leader])
   const leaderResolverSpy = jest.spyOn(LeaderResolver, 'fromArray').mockResolvedValue([resolvedLeader])
-  const traceSpy = jest.fn()
-  LeadersQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(LeadersQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LeadersQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = LeadersQuery.leaders(args, context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

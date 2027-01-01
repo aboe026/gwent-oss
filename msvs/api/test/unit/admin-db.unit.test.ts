@@ -57,11 +57,8 @@ async function testGetDatabaseVersion({ traceEnabled }: { traceEnabled?: boolean
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const traceSpy = jest.fn()
-  AdminDb['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(AdminDb.getDatabaseVersion()).resolves.toEqual(version)
 
@@ -100,11 +97,8 @@ async function testGetFeatureCompatibilityVersion({ traceEnabled }: { traceEnabl
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const traceSpy = jest.fn()
-  AdminDb['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(AdminDb.getFeatureCompatibilityVersion()).resolves.toEqual(version)
 
@@ -152,13 +146,9 @@ async function testSetFeatureCompatibilityVersion({
     db: jest.fn().mockReturnValue(db),
   }
   const getClientSpy = jest.spyOn(DbConnector, 'getClient').mockReturnValue(client as any)
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  AdminDb['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(AdminDb['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AdminDb['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AdminDb['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = AdminDb.setFeatureCompatibilityVersion(version)
   if (error) {

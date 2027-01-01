@@ -11,10 +11,7 @@ import Upgrade1 from '../../src/database/upgrades/upgrade-1.js'
 
 describe('upgrade-1', () => {
   it('calls to create resource collection and indexes', async () => {
-    const debugSpy = jest.fn()
-    Upgrade1.logger = {
-      debug: debugSpy,
-    } as any
+    const debugSpy = jest.spyOn(Upgrade1['logger'], 'debug').mockImplementation(() => {})
     const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
     const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({

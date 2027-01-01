@@ -554,15 +554,10 @@ function testSetNextTurnForCurrentRound({
   traceCalls?: string[][]
 }) {
   const origGame = deepClone(game)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetNextTurnForCurrentRound['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetNextTurnForCurrentRound['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetNextTurnForCurrentRound['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

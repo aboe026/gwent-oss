@@ -2508,10 +2508,7 @@ function testCalculateEffectiveStrengthsForRow({
   } else {
     applyWeathersSpy.mockReturnValue({})
   }
-  const errorSpy = jest.fn()
-  CalculateGameEffectiveStrengths['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(CalculateGameEffectiveStrengths['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

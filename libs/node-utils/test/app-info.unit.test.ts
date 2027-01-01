@@ -155,12 +155,8 @@ function testResolvePath({
   if (cwdResponse) {
     cwdSpy.mockReturnValue(cwdResponse)
   }
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  AppInfo['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(AppInfo['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AppInfo['logger'], 'trace').mockImplementation(() => {})
 
   expect(AppInfo['resolvePath'](appInfoFilePath)).toEqual(expectedPath)
 
@@ -195,13 +191,9 @@ async function testGetBuildNumber({
   } else if (fileContents) {
     readFileSpy.mockResolvedValue(fileContents)
   }
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  AppInfo['logger'] = {
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(AppInfo['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AppInfo['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AppInfo['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(AppInfo.getBuildNumber(appInfoFilePath)).resolves.toEqual(expected)
 

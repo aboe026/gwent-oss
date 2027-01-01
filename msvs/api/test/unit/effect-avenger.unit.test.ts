@@ -1760,15 +1760,10 @@ async function testAvengeRemovedUnits({
   const getEffectWithKeySpy = jest.spyOn(GetEffectWithKey, 'getEffectWithKey').mockReturnValue(getEffectWithKeyResponse)
   getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   const unitStoreGetSpy = jest.spyOn(UnitStore, 'get').mockResolvedValue(unitStoreGetResponse)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectAvenger['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectAvenger['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectAvenger['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectAvenger['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectAvenger['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = EffectAvenger.avengeRemovedUnits({
     battlefieldUnits,

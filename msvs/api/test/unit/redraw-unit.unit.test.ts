@@ -277,15 +277,10 @@ function testRedrawUnit({
   if (getRandomSubsetResponse) {
     getRandomSubsetSpy.mockReturnValue(getRandomSubsetResponse)
   }
-  const errorSpy = jest.fn()
-  const warnSpy = jest.fn()
-  const traceSpy = jest.fn()
-  RedrawUnit['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(RedrawUnit['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(RedrawUnit['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(RedrawUnit['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(RedrawUnit['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const origGame = deepClone(game)
 
   if (expected instanceof Error) {

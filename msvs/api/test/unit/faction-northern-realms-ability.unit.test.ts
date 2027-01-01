@@ -297,15 +297,10 @@ async function testAttemptAbility({
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
   const created = new Date()
   const dateSpy = jest.spyOn(global, 'Date').mockReturnValue(created)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  FactionNorthernRealmsAbility['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(FactionNorthernRealmsAbility['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(FactionNorthernRealmsAbility['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(FactionNorthernRealmsAbility['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(FactionNorthernRealmsAbility['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = FactionNorthernRealmsAbility.attemptAbility({
     game,

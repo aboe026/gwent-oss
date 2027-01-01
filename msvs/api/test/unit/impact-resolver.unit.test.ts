@@ -378,10 +378,7 @@ async function testFromObject({
   if (resolvedGameUnit) {
     gameUnitResolverSpy.mockResolvedValue(resolvedGameUnit)
   }
-  const errorSpy = jest.fn()
-  ImpactResolver['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(ImpactResolver['logger'], 'error').mockImplementation(() => {})
 
   const promise = ImpactResolver.fromObject({
     impact,
@@ -458,11 +455,8 @@ async function testFromArray({
       resolvedImpacts.push(resolvedImpact)
     }
   }
-  const traceSpy = jest.fn()
-  ImpactResolver['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(ImpactResolver['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(ImpactResolver['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     ImpactResolver.fromArray({

@@ -80,14 +80,10 @@ async function testGetDirectory({
 }) {
   envSpy.mockReturnValue({
     CLIENT_DIR: clientDir,
-  } as any)
+  })
   fileExistsSpy.mockResolvedValue(fileExistsResponse)
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  ClientUtil['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(ClientUtil['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(ClientUtil['logger'], 'trace').mockImplementation(() => {})
 
   const promise = ClientUtil.getDirectory()
   if (expected instanceof Error) {
@@ -121,11 +117,8 @@ async function testSetEnvVars({
     EMAIL_ADDRESS: emailAddress,
     GITHUB_LINK: githubLink,
     WEB_SOCKET_PING_INTERVAL_SECONDS: webSocketPingIntervalSeconds,
-  } as any)
-  const traceSpy = jest.fn()
-  ClientUtil['logger'] = {
-    trace: traceSpy,
-  } as any
+  })
+  const traceSpy = jest.spyOn(ClientUtil['logger'], 'trace').mockImplementation(() => {})
   const replaceInFileSpy = jest
     .spyOn(
       replaceInFile as {

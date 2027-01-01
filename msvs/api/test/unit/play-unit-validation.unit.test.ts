@@ -1343,15 +1343,10 @@ async function testPlayUnitValidation({
   })
   const validateSpySpy = jest.spyOn(PlayUnitValidation as any, 'validateSpy').mockReturnValue(validateSpyTargetId)
   const validateMedicSpy = jest.spyOn(PlayUnitValidation as any, 'validateMedic').mockReturnValue(undefined)
-  const errorSpy = jest.fn()
-  const warnSpy = jest.fn()
-  const traceSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(PlayUnitValidation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(PlayUnitValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(PlayUnitValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = PlayUnitValidation.playUnitValidation(args, context, null as any)
   if (expectedError) {
@@ -1549,10 +1544,7 @@ function testValidateCombat({
   expected: Combat | undefined | null | Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>
@@ -1596,10 +1588,7 @@ function testValidateModifier({
   error?: Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
 
   if (error) {
     expect(() =>
@@ -1663,12 +1652,8 @@ async function testValidateDecoy({
   if (getRoundUnitsResponse) {
     getRoundUnitsSpy.mockResolvedValue(getRoundUnitsResponse)
   }
-  const warnSpy = jest.fn()
-  const errorSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(PlayUnitValidation['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = PlayUnitValidation['validateDecoy']({
     combat,
@@ -1736,10 +1721,7 @@ function testValidateSpy({
     logger: PlayUnitValidation['logger'],
     logPrefix,
   })
-  const warnSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>
@@ -1781,10 +1763,7 @@ function testValidateMedic({
   error?: Error
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn()
-  PlayUnitValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(PlayUnitValidation['logger'], 'warn').mockImplementation(() => {})
 
   if (error) {
     expect(() =>

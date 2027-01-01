@@ -245,10 +245,7 @@ function testGetWeatherUnitsForRow({
   expected: PlayerWeatherUnit[] | Error
   errorCalls?: string[][]
 }) {
-  const errorSpy = jest.fn()
-  GetWeatherUnitsForRow['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(GetWeatherUnitsForRow['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

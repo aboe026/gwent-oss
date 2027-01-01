@@ -49,10 +49,7 @@ function testLogoutImplementation({
   expected: boolean
 }) {
   const logPrefix = 'log-prefix'
-  const debugSpy = jest.fn()
-  LogoutImplementation['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(LogoutImplementation['logger'], 'debug').mockImplementation(() => {})
 
   expect(
     LogoutImplementation.logoutImplementation({

@@ -414,13 +414,9 @@ function testApplyHorn({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectHorn['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(EffectHorn['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectHorn['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectHorn['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectHorn.applyHorn({

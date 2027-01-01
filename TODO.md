@@ -12,26 +12,10 @@ A list of things to be done in the future.
 
 Existing problems in the codebase that need to be fixed.
 
-- add testconfig.test.json to every "package" that has tests
-  - update root jest to use that for typescript, relative to {configDir}?
-- fix app-info.unit.ts VSCode type checking
-  -
-  ```
-    import type fileExists from '../src/file-exists.js'
-    const fileExistsSpy = jest.fn<typeof fileExists>()
-  ```
-  - propogate `yarn g:typecheck-tests` (make sure adding `g:typecheck` to `yarn g:lint` didn't break any places which called it without a `tsconfig.json`)
-- search for any multi-lineimports like:
-  `} from '../../src/graphql/resolvers/fields/impact-fields.js'`
-  that do not have relative import extension
-- tsc --noEmit to lint typescript files?
-  - need a "second pass" for test files?
 - prefix node imports with `node:`
-- eliminate use of `as any` for logging mocks. Just override props like `Class['logger'].debug = debugSpy`?
-- functional tests for env lib
 
+- functional tests for env lib
 - do subscription (i.e. `EventManager.pubsub.publish`) calls need to be `await`-ed?
-- ensure test files are getting linted properly (also regular files dont seem to error on typescript errors?)
 - fix occurrences for some cards to be correct
 - update text on abilities to be clearer
 - Medic sometimes does not show all cards that can be revived?
@@ -163,6 +147,7 @@ Existing problems in the codebase that need to be fixed.
 - split builds from tests (e2e, unit/func?). Shortens builds time and allows for easier e2e re-run if flaky
   - how to "pass" images from main build to e2e job? Just save it in local docker registry, and not push it to the private one?
   - multiple checks in GitHub PR
+- try to remove as many `as any` type casts as possible
 - why does jest have delay now? new tsconfig.test.json?
 
 ## Features

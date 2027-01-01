@@ -146,17 +146,11 @@ async function testAdd({
     createSpy.mockResolvedValue(deck)
   }
   const isMongoErrorSpy = jest.spyOn(DeckStore, 'isMongoError').mockReturnValue(isMongoError)
-  const errorSpy = jest.fn()
-  const warnSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  DeckStore['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(DeckStore['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(DeckStore['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DeckStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DeckStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DeckStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = DeckStore.add({
     factionId: deck.faction.toString(),
@@ -244,13 +238,9 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(DeckStore as any, 'readMany').mockResolvedValue(deckReadResponse)
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  DeckStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(DeckStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DeckStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DeckStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(DeckStore.get(userId)).resolves.toEqual(deckReadResponse)
 
@@ -293,15 +283,10 @@ async function testGetById({
   traceEnabled?: boolean
 }) {
   const deckReadSpy = jest.spyOn(DeckStore as any, 'readOne').mockResolvedValue(readOneResponse)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  DeckStore['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(DeckStore['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DeckStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DeckStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DeckStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = DeckStore.getById({
     id,

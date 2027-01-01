@@ -7,10 +7,7 @@ import Upgrade5 from '../../src/database/upgrades/upgrade-5.js'
 
 describe('upgrade-5', () => {
   it('calls to create game collections and indexes', async () => {
-    const debugSpy = jest.fn()
-    Upgrade5.logger = {
-      debug: debugSpy,
-    } as any
+    const debugSpy = jest.spyOn(Upgrade5['logger'], 'debug').mockImplementation(() => {})
     const createCollectionSpy = jest.fn<Db['createCollection']>().mockResolvedValue(undefined as unknown as Collection)
     const createIndexSpy = jest.fn<Db['createIndex']>().mockResolvedValue('')
     jest.spyOn(DbConnector, 'connect').mockResolvedValue({

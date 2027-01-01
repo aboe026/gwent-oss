@@ -118,13 +118,9 @@ function testGetEffectWithKey({
   errorCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  GetEffectWithKey['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(GetEffectWithKey['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GetEffectWithKey['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GetEffectWithKey['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (error) {
     expect(() =>

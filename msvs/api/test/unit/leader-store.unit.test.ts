@@ -216,13 +216,9 @@ async function testAdd({ dlc = null, traceEnabled }: { dlc?: ObjectId | string |
   }
   const createSpy = jest.spyOn(LeaderStore as any, 'create').mockResolvedValue(expected)
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  LeaderStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(LeaderStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(LeaderStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LeaderStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     LeaderStore.add({
@@ -273,14 +269,10 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(LeaderStore as any, 'readMany').mockResolvedValue([])
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  LeaderStore['logger'] = {
-    isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(LeaderStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(LeaderStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LeaderStore['logger'], 'isDebugEnabled').mockReturnValue(Boolean(debugEnabled))
+  jest.spyOn(LeaderStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const options: FindOptions = {
     collation: {
       locale: 'en',
@@ -330,13 +322,9 @@ async function testGetById({
 }) {
   const getSpy = jest.spyOn(LeaderStore, 'get').mockResolvedValue(leaderGetResponse)
 
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  LeaderStore['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(LeaderStore['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(LeaderStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(LeaderStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = LeaderStore.getById({
     id,

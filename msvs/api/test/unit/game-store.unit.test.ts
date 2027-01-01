@@ -113,13 +113,9 @@ async function testAddGame({
     ),
     updated: created,
   })
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  GameStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(GameStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GameStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GameStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
   const createSpy = jest.spyOn(GameStore as any, 'create').mockResolvedValue(expected)
 
@@ -161,15 +157,10 @@ async function testGetById({
     id = new ObjectId()
   }
   const readSpy = jest.spyOn(GameStore as any, 'readOne').mockResolvedValue(readOneResponse)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  GameStore['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(GameStore['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(GameStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GameStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GameStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = GameStore.getById({
     id,
@@ -207,13 +198,9 @@ async function testGetById({
 async function testGetByUserId({ userId, traceEnabled }: { userId: ObjectId | string; traceEnabled?: boolean }) {
   const game = TestUtil.getDbGame({})
   const readSpy = jest.spyOn(GameStore as any, 'readMany').mockResolvedValue([game])
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  GameStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(GameStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(GameStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GameStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const filter: Filter<Document> = {
     'players.user': new ObjectId(userId),
   }
@@ -240,11 +227,8 @@ async function testSave({ traceEnabled }: { traceEnabled?: boolean }) {
     ...game,
     updated,
   }
-  const traceSpy = jest.fn()
-  GameStore['logger'] = {
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(GameStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GameStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => updated)
   const updateSpy = jest.spyOn(GameStore as any, 'update').mockResolvedValue(udatedGame)
   const filter: Filter<Document> = {

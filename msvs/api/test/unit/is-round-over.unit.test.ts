@@ -143,12 +143,8 @@ function testIsRoundOver({
   debugCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  IsRoundOver['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(IsRoundOver['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(IsRoundOver['logger'], 'trace').mockImplementation(() => {})
 
   expect(
     IsRoundOver.isRoundOver({

@@ -169,10 +169,7 @@ async function testAddUserValidation({
     password,
   }
   const logRequestInfoSpy = jest.spyOn(ResolverUtil.prototype, 'logRequestInfo').mockReturnValue()
-  const warnSpy = jest.fn()
-  AddUserValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(AddUserValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = AddUserValidation.addUserValidation(args, null as any)
   if (expected instanceof Error) {

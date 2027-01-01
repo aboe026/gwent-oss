@@ -57,12 +57,9 @@ function testSettings({
   })
   envSpy.mockReturnValue({
     SESSION_TIMEOUT_SECONDS: sessionTimeout,
-  } as any)
-  const traceSpy = jest.fn()
-  SettingsQuery['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  })
+  const traceSpy = jest.spyOn(SettingsQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SettingsQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (isAuthenticatedResponse instanceof Error) {
     expect(() => SettingsQuery.settings(context, null as any)).toThrow(isAuthenticatedResponse)

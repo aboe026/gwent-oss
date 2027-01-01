@@ -88,11 +88,8 @@ async function testPlayUnitResolution({
     .mockResolvedValueOnce(resolvedDiscarded)
     .mockResolvedValueOnce(resolvedUndiscarded)
   const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
-  const traceSpy = jest.fn()
-  PlayUnitResolution['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(PlayUnitResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(PlayUnitResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     PlayUnitResolution.playUnitResolution({

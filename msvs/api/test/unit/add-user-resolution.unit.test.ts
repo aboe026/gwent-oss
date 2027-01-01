@@ -20,11 +20,8 @@ function testAddUserResolution({ traceEnabled }: { traceEnabled?: boolean }) {
   const user = TestUtil.getDbUser({})
   const resolvedUser = TestUtil.getUserFromDbUser(user)
   const userResolverFromObjectSpy = jest.spyOn(UserResolver, 'fromObject').mockReturnValue(resolvedUser)
-  const traceSpy = jest.fn()
-  AddUserResolution['logger'] = {
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(AddUserResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddUserResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     AddUserResolution.addUserResolution({

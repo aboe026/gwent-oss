@@ -650,13 +650,9 @@ async function testPlayUnitImplementation({
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
     .mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  PlayUnitImplementation['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(PlayUnitImplementation['logger'], 'error').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(PlayUnitImplementation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(PlayUnitImplementation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = PlayUnitImplementation.playUnitImplementation({
     combat,

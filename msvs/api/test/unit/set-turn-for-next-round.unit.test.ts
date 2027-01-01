@@ -193,13 +193,9 @@ function testSetTurnForNextRound({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetTurnForNextRound['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(SetTurnForNextRound['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetTurnForNextRound['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetTurnForNextRound['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     SetTurnForNextRound.setTurnForNextRound({

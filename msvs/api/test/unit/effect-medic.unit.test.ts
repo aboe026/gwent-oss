@@ -738,10 +738,7 @@ async function testDeployMedicOrReviveUnit({
   if (unitGetResponse) {
     unitGetSpy.mockResolvedValue(unitGetResponse)
   }
-  const errorSpy = jest.fn()
-  EffectMedic['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectMedic['logger'], 'error').mockImplementation(() => {})
 
   const promise = EffectMedic.deployMedicOrReviveUnit({
     game,
@@ -811,10 +808,7 @@ async function testUpdateLastMoveImpactWithUnit({
   errorCalls?: string[][]
 }) {
   const getFieldUnitSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValue(getFieldUnitResponse || undefined)
-  const errorSpy = jest.fn()
-  EffectMedic['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectMedic['logger'], 'error').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

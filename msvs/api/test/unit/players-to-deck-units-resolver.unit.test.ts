@@ -146,10 +146,7 @@ async function testFromObject({
   if (deckUnitsResponse) {
     deckUnitsSpy.mockResolvedValue(deckUnitsResponse)
   }
-  const errorSpy = jest.fn()
-  PlayersToDeckUnitsResolver['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(PlayersToDeckUnitsResolver['logger'], 'error').mockImplementation(() => {})
 
   const promise = PlayersToDeckUnitsResolver.fromObject(playersToDeckUnitsDbObjects)
   if (expected instanceof Error) {

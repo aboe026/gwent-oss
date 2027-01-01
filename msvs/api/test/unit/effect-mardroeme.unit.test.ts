@@ -1804,15 +1804,10 @@ async function testTransformBerserkers({
   if (replaceBerserkersWithVildkaarlResponse) {
     replaceBerserkersWithVildkaarlSpy.mockReturnValue(replaceBerserkersWithVildkaarlResponse)
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectMardroeme['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMardroeme['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMardroeme['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMardroeme['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMardroeme['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     EffectMardroeme.transformBerserkers({

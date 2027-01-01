@@ -170,14 +170,9 @@ function testGetMongoUrl({
 
 async function testInitialize() {
   const disconnectReason = 'connection pool closed'
-  const debugSpy = jest.fn()
-  const infoSpy = jest.fn()
-  const warnSpy = jest.fn()
-  DbConnector['logger'] = {
-    debug: debugSpy,
-    info: infoSpy,
-    warn: warnSpy,
-  } as any
+  const infoSpy = jest.spyOn(DbConnector['logger'], 'info').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(DbConnector['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DbConnector['logger'], 'debug').mockImplementation(() => {})
   type ConnectionClosedListener = (event: ConnectionClosedEvent) => void
   const onSpy = jest.fn<(eventName: string, listener: ConnectionClosedListener) => MongoClient>()
   const connectSpy = jest.spyOn(MongoClient, 'connect').mockResolvedValue({
@@ -222,13 +217,9 @@ async function testConnect({
   traceEnabled: boolean
   initializeCalled: boolean
 }) {
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  DbConnector['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(DbConnector['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DbConnector['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DbConnector['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const db = { hello: 'world' } as unknown as Db
   const dbSpy = jest.fn<MongoClient['db']>().mockReturnValue(db)
   if (client) {
@@ -266,10 +257,7 @@ async function testDisconnect({
   client: boolean | undefined
   info: string | undefined
 }) {
-  const infoSpy = jest.fn()
-  DbConnector['logger'] = {
-    info: infoSpy,
-  } as any
+  const infoSpy = jest.spyOn(DbConnector['logger'], 'info').mockImplementation(() => {})
   const closeSpy = jest.fn().mockImplementation(() => Promise.resolve())
   if (client) {
     DbConnector['client'] = {

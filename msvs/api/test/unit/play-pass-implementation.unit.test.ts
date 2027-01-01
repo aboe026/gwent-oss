@@ -235,10 +235,7 @@ async function testPlayPassImplementation({
     .spyOn(SetNextTurnForCurrentRound, 'setNextTurnForCurrentRound')
     .mockReturnValue()
   const gameStoreSaveSpy = jest.spyOn(GameStore, 'save').mockResolvedValue(updatedGame)
-  const errorSpy = jest.fn()
-  PlayPassImplementation['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(PlayPassImplementation['logger'], 'error').mockImplementation(() => {})
 
   const promise = PlayPassImplementation.playPassImplementation({
     game,

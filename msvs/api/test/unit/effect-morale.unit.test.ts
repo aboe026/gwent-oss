@@ -783,13 +783,9 @@ function testApplyMorales({
   traceEnabled?: boolean
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectMorale['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(EffectMorale['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMorale['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMorale['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectMorale.applyMorales({

@@ -142,13 +142,9 @@ async function testAddGameValidation({
       userResolverFromObjectSpy.mockReturnValueOnce(resolvedOpponent)
     }
   }
-  const warnSpy = jest.fn()
-  const traceSpy = jest.fn()
-  AddGameValidation['logger'] = {
-    warn: warnSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const warnSpy = jest.spyOn(AddGameValidation['logger'], 'warn').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(AddGameValidation['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(AddGameValidation['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   let error = expectedError
   if (!error && isAuthenticatedResponse instanceof Error) {

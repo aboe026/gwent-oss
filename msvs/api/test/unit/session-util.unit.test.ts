@@ -49,14 +49,10 @@ async function testGetSessionSecret({
   envSpy.mockReturnValue({
     SESSION_SECRET: envResponse,
     SESSION_SECRET_FILE: sessionSecretFile,
-  } as any)
+  })
   getFileContentsSpy.mockResolvedValue(getFileContentsResponse)
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SessionUtil['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(SessionUtil['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SessionUtil['logger'], 'trace').mockImplementation(() => {})
 
   await expect(SessionUtil.getSessionSecret()).resolves.toEqual(expected)
 

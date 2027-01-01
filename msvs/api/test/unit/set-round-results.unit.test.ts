@@ -445,12 +445,8 @@ function testSetRoundWinners({
   debugCalls: string[][]
   traceCalls: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetRoundResults['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(SetRoundResults['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetRoundResults['logger'], 'trace').mockImplementation(() => {})
   const origGame = deepClone(game)
 
   expect(

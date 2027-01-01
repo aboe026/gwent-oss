@@ -209,10 +209,7 @@ async function testRedrawValidation({
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn()
-  RedrawValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(RedrawValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = RedrawValidation.redrawValidation(args, context, null as any)
   if (expected instanceof Error) {

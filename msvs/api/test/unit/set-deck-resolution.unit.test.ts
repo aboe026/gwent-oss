@@ -87,15 +87,10 @@ async function testSetDeckResolution({
   } else {
     setGameTurnOrderSpy.mockResolvedValue(TestUtil.getGame({}))
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetDeckResolution['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetDeckResolution['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetDeckResolution['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetDeckResolution['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetDeckResolution['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetDeckResolution.setDeckResolution({
     game,

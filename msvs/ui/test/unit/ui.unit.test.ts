@@ -58,15 +58,10 @@ describe('ui', () => {
         APP_INFO_FILE_PATH: appInfoFilePath,
         NODE_ENV: nodeEnv,
         LOG_LEVEL: logLevel,
-      } as any)
-      const infoSpy = jest.fn()
-      const debugSpy = jest.fn()
-      const traceSpy = jest.fn()
-      Ui['logger'] = {
-        info: infoSpy,
-        debug: debugSpy,
-        trace: traceSpy,
-      } as any
+      })
+      const infoSpy = jest.spyOn(Ui['logger'], 'info').mockImplementation(() => {})
+      const debugSpy = jest.spyOn(Ui['logger'], 'debug').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
 
       await expect(Ui['printStartupInfo']()).resolves.toEqual(undefined)
 
@@ -141,16 +136,12 @@ describe('ui', () => {
         get: getSpy,
         listen: listenSpy,
       } as any
-      const infoSpy = jest.fn()
-      const traceSpy = jest.fn()
-      Ui['logger'] = {
-        info: infoSpy,
-        trace: traceSpy,
-      } as any
+      const infoSpy = jest.spyOn(Ui['logger'], 'info').mockImplementation(() => {})
+      const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
       const port = 3000
       envSpy.mockReturnValue({
         PORT: port,
-      } as any)
+      })
       const resolvedPath = 'resolved/path'
       const resolveSpy = jest.spyOn(path, 'resolve').mockReturnValue(resolvedPath)
 
@@ -190,7 +181,7 @@ async function testConfigureImages({
   const imagesPath = imagesDir
   envSpy.mockReturnValue({
     IMAGES_DIR: imagesDir,
-  } as any)
+  })
   fileExistsSpy.mockResolvedValue(fileExistsResponse)
   const staticResult = jest.fn() as jest.MockedFunction<ReturnType<typeof express.static>>
   staticSpy.mockReturnValue(staticResult)
@@ -198,10 +189,7 @@ async function testConfigureImages({
   Ui['app'] = {
     use: useSpy,
   } as any
-  const traceSpy = jest.fn()
-  Ui['logger'] = {
-    trace: traceSpy,
-  } as any
+  const traceSpy = jest.spyOn(Ui['logger'], 'trace').mockImplementation(() => {})
 
   const promise = Ui['configureImages']()
   if (error) {

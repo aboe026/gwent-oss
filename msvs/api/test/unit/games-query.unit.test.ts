@@ -64,13 +64,8 @@ async function testGames({
   })
   const getByUserIdSpy = jest.spyOn(GameStore, 'getByUserId').mockResolvedValue([game1, game2])
   const fromArraySpy = jest.spyOn(GameResolver, 'fromArray').mockResolvedValue([resolvedGame1, resolvedGame2])
-  const errorSpy = jest.fn()
-  const traceSpy = jest.fn()
-  GamesQuery['logger'] = {
-    error: errorSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const traceSpy = jest.spyOn(GamesQuery['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(GamesQuery['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = GamesQuery.games(context, null as any)
   if (isAuthenticatedResponse instanceof Error) {

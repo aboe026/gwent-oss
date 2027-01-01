@@ -3984,15 +3984,10 @@ async function testMusterBattlefield({
   for (const getMusterImpactResponse of getMusterImpactResponses) {
     getMusterImpactSpy.mockReturnValueOnce(getMusterImpactResponse)
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectMuster['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMuster['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMuster['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMuster['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMuster['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = EffectMuster.musterBattlefield({
     battlefieldUnits,
@@ -4050,15 +4045,10 @@ function testgetMusterImpact({
   traceCalls?: string[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectMuster['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectMuster['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectMuster['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectMuster['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectMuster['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   if (expected instanceof Error) {
     expect(() =>

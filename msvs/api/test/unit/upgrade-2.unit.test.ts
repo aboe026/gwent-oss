@@ -1485,13 +1485,9 @@ async function testCreateUnits({
   const normalizeUnitCalls: any[][] = []
   const addSpy = jest.spyOn(UnitStore, 'add')
   const addCalls: any[][] = []
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding units']]
   for (const unit of units) {
     validatePositiveIntegerCalls.push([
@@ -1588,13 +1584,9 @@ async function testCreateLeaders({
   const normalizeLeaderCalls: any[][] = []
   const addSpy = jest.spyOn(LeaderStore, 'add')
   const addCalls: any[][] = []
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding leaders']]
 
   for (const leader of leaders) {
@@ -1656,13 +1648,9 @@ async function testCreateFactions({ factions, traceEnabled }: { factions: Factio
   const addCalls: any[][] = []
   const factionDocs: FactionDbObject[] = []
   const factionMap: KeyIdMap = {}
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding factions']]
 
   for (const faction of factions) {
@@ -1730,13 +1718,9 @@ async function testCreateEffects({ effects, traceEnabled }: { effects: EffectJso
   const addCalls: any[][] = []
   const effectDocs: EffectDbObject[] = []
   const effectMap: KeyIdMap = {}
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding effects']]
 
   for (const effect of effects) {
@@ -1795,13 +1779,9 @@ async function testCreateDlcs({ dlcs, traceEnabled }: { dlcs: DlcJson[]; traceEn
   const addCalls: any[][] = []
   const dlcDocs: DlcDbObject[] = []
   const dlcMap: KeyIdMap = {}
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  Upgrade2.logger = {
-    trace: traceSpy,
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(Upgrade2['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade2['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(Upgrade2['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const debugCalls: string[][] = [['Adding dlcs']]
 
   for (const dlc of dlcs) {

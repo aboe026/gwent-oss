@@ -910,15 +910,10 @@ async function testAttemptAbility({
       dateSpy.mockImplementationOnce(() => date)
     }
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  FactionMonstersAbility['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(FactionMonstersAbility['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(FactionMonstersAbility['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(FactionMonstersAbility['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(FactionMonstersAbility['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = FactionMonstersAbility.attemptAbility({
     game,

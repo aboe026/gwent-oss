@@ -578,17 +578,11 @@ async function testSetGameTurnOrder({
     resolveGameSpy.mockResolvedValue(resolvedGame)
   }
   const publishSpy = jest.spyOn(EventManager.pubsub, 'publish').mockResolvedValue()
-  const errorSpy = jest.fn()
-  const warnSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetGameTurnOrder['logger'] = {
-    error: errorSpy,
-    warn: warnSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(SetGameTurnOrder['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(SetGameTurnOrder['logger'], 'warn').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(SetGameTurnOrder['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetGameTurnOrder['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(SetGameTurnOrder['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = SetGameTurnOrder.setGameTurnOrder({
     game,

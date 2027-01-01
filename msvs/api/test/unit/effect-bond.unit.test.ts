@@ -783,13 +783,9 @@ function testGetUnitsWithBond({
   traceCalls?: any[][]
   traceEnabled?: boolean
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectBond['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const debugSpy = jest.spyOn(EffectBond['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectBond['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectBond['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectBond.getUnitsWithBond({
@@ -841,15 +837,10 @@ function testApplyBonds({
   traceCalls?: any[][]
   traceEnabled?: boolean
 }) {
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectBond['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-  } as any
+  const errorSpy = jest.spyOn(EffectBond['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectBond['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectBond['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectBond['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const ogRowFieldUnit = deepClone(rowFieldUnit)
 
   if (expected instanceof Error) {

@@ -509,7 +509,7 @@ describe('db-upgrader', () => {
           [`Attempt "2" to aquire lock`],
           [`Lock aquired in "3" second(s)`],
         ],
-        isTraceEnabled: true,
+        traceEnabled: true,
         traceCalls: [
           [
             `err: "${JSON.stringify({
@@ -1034,14 +1034,9 @@ async function testRun({
     keepLockUpdatedSpy.mockImplementation(() => keepLockUpdated)
   }
   const deleteLockSpy = jest.spyOn(UpgradeStore, 'deleteLock').mockResolvedValue(lock)
-  const errorSpy = jest.fn()
-  const infoSpy = jest.fn()
-  const debugSpy = jest.fn()
-  DbUpgrader['logger'] = {
-    error: errorSpy,
-    info: infoSpy,
-    debug: debugSpy,
-  } as any
+  const errorSpy = jest.spyOn(DbUpgrader['logger'], 'error').mockImplementation(() => {})
+  const infoSpy = jest.spyOn(DbUpgrader['logger'], 'info').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DbUpgrader['logger'], 'debug').mockImplementation(() => {})
 
   const promise = upgrader.run({
     upgrades: upgrades || [],
@@ -1076,7 +1071,7 @@ async function testAquireLock({
   infoCalls = [],
   errorCalls = [],
   traceCalls = [],
-  isTraceEnabled = false,
+  traceEnabled = false,
 }: {
   dates?: number[]
   addLockResponses?: any[]
@@ -1090,7 +1085,7 @@ async function testAquireLock({
   infoCalls?: string[][]
   errorCalls?: string[][]
   traceCalls?: string[][]
-  isTraceEnabled?: boolean
+  traceEnabled?: boolean
 }) {
   const upgrader = new DbUpgrader({})
   const dateSpy = jest.spyOn(Date, 'now')
@@ -1113,17 +1108,11 @@ async function testAquireLock({
   for (const deleteLockResponse of deleteLockResponses) {
     deleteLockSpy.mockImplementationOnce(deleteLockResponse)
   }
-  const traceSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const infoSpy = jest.fn()
-  const errorSpy = jest.fn()
-  DbUpgrader['logger'] = {
-    debug: debugSpy,
-    info: infoSpy,
-    error: errorSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(isTraceEnabled),
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(DbUpgrader['logger'], 'error').mockImplementation(() => {})
+  const infoSpy = jest.spyOn(DbUpgrader['logger'], 'info').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DbUpgrader['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DbUpgrader['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(DbUpgrader['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   const promise = upgrader['aquireLock']()
   if (error) {
@@ -1212,14 +1201,9 @@ async function testExecute({
     })
   }
   upgrader['finished'] = false
-  const infoSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const errorSpy = jest.fn()
-  DbUpgrader['logger'] = {
-    info: infoSpy,
-    debug: debugSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(DbUpgrader['logger'], 'error').mockImplementation(() => {})
+  const infoSpy = jest.spyOn(DbUpgrader['logger'], 'info').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DbUpgrader['logger'], 'debug').mockImplementation(() => {})
 
   const promise = upgrader['execute']({
     current,
@@ -1289,14 +1273,9 @@ async function testKeepLockUpdated({
       )
     }
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  DbUpgrader['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(DbUpgrader['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(DbUpgrader['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(DbUpgrader['logger'], 'trace').mockImplementation(() => {})
 
   const promise = upgrader['keepLockUpdated'](started)
   if (error) {
@@ -1330,10 +1309,7 @@ function testIsStillRunning({
   const upgrader = new DbUpgrader({})
   upgrader['finished'] = finished
   upgrader['start'] = start
-  const debugSpy = jest.fn()
-  DbUpgrader['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(DbUpgrader['logger'], 'debug').mockImplementation(() => {})
 
   expect(upgrader['isStillRunning'](started)).toEqual(expected)
 

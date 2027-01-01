@@ -1279,12 +1279,8 @@ function testSpyBattlefield({
       getRandomNumberSpy.mockReturnValueOnce(getRandomNumberResponse)
     }
   }
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  EffectSpy['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-  } as any
+  const errorSpy = jest.spyOn(EffectSpy['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(EffectSpy['logger'], 'debug').mockImplementation(() => {})
 
   if (expected instanceof Error) {
     expect(() =>

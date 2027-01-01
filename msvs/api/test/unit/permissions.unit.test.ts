@@ -238,10 +238,7 @@ function testIsAuthenticated({
   expected: UserDbObject | PresentableError
   warnCalls?: string[][]
 }) {
-  const warnSpy = jest.fn()
-  Permissions['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   if (expected instanceof PresentableError) {
     expect(() =>
@@ -287,12 +284,8 @@ async function testIsGamePlayer({
   } else {
     gameByIdSpy.mockResolvedValue(gameByIdResponse)
   }
-  const warnSpy = jest.fn()
-  const errorSpy = jest.fn()
-  Permissions['logger'] = {
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(Permissions['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   const promise = Permissions.isGamePlayer({
     gameId,
@@ -345,12 +338,8 @@ async function testIsDeckOwner({
   } else {
     deckByIdSpy.mockResolvedValue(deckByIdResponse)
   }
-  const warnSpy = jest.fn()
-  const errorSpy = jest.fn()
-  Permissions['logger'] = {
-    warn: warnSpy,
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(Permissions['logger'], 'error').mockImplementation(() => {})
+  const warnSpy = jest.spyOn(Permissions['logger'], 'warn').mockImplementation(() => {})
 
   const promise = Permissions.isDeckOwner({
     deckId,

@@ -60,7 +60,7 @@ async function testRun({
   const desiredFcv = '9.0'
   envSpy.mockReturnValue({
     SYNC_FCV: syncFcv,
-  } as any)
+  })
   const connectSpy = jest.spyOn(DbConnector, 'connect').mockResolvedValue(undefined as unknown as Db)
   const getFcvSpy = jest.spyOn(AdminDb, 'getFeatureCompatibilityVersion')
   if (currentFcv) {
@@ -71,14 +71,9 @@ async function testRun({
     getDbVersionSpy.mockResolvedValue(currentDbVersion)
   }
   const setFcvSpy = jest.spyOn(AdminDb, 'setFeatureCompatibilityVersion').mockResolvedValue(undefined)
-  const errorSpy = jest.fn()
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  Upgrade6['logger'] = {
-    error: errorSpy,
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const errorSpy = jest.spyOn(Upgrade6['logger'], 'error').mockImplementation(() => {})
+  const debugSpy = jest.spyOn(Upgrade6['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(Upgrade6['logger'], 'trace').mockImplementation(() => {})
 
   const promise = new Upgrade6().run()
   if (expected instanceof Error) {

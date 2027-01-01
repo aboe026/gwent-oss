@@ -978,10 +978,7 @@ function testWeatherBattlefield({
   expected: ImpactsByUnitId
   debugCalls?: string[][]
 }) {
-  const debugSpy = jest.fn()
-  EffectWeather['logger'] = {
-    debug: debugSpy,
-  } as any
+  const debugSpy = jest.spyOn(EffectWeather['logger'], 'debug').mockImplementation(() => {})
 
   expect(
     EffectWeather.weatherBattlefield({
@@ -1025,13 +1022,9 @@ function testWeatherScores({
   debugCalls?: string[][]
   traceCalls?: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  EffectWeather['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(EffectWeather['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(EffectWeather['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(EffectWeather['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   expect(
     EffectWeather.weatherScores({

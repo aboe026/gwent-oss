@@ -316,13 +316,9 @@ async function testAdd({ dlc, traceEnabled }: { dlc?: boolean; traceEnabled?: bo
   }
   const createSpy = jest.spyOn(UnitStore as any, 'create').mockResolvedValue(expected)
   const dateSpy = jest.spyOn(global, 'Date').mockImplementation(() => created)
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  UnitStore['logger'] = {
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(UnitStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UnitStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UnitStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
 
   await expect(
     UnitStore.add({
@@ -410,14 +406,10 @@ async function testGet({
   traceEnabled?: boolean
 }) {
   const readSpy = jest.spyOn(UnitStore as any, 'readMany').mockResolvedValue([])
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  UnitStore['logger'] = {
-    isDebugEnabled: jest.fn().mockReturnValue(debugEnabled),
-    debug: debugSpy,
-    isTraceEnabled: jest.fn().mockReturnValue(traceEnabled),
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(UnitStore['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(UnitStore['logger'], 'trace').mockImplementation(() => {})
+  jest.spyOn(UnitStore['logger'], 'isDebugEnabled').mockReturnValue(Boolean(debugEnabled))
+  jest.spyOn(UnitStore['logger'], 'isTraceEnabled').mockReturnValue(Boolean(traceEnabled))
   const options: FindOptions = {
     collation: {
       locale: 'en',

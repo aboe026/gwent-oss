@@ -1816,10 +1816,7 @@ function testNewUnitDeployed({
     }
   }
 
-  const errorSpy = jest.fn()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>
@@ -1968,10 +1965,7 @@ function testNewUnitIndirect({
 }) {
   const getFieldUnitDbObjectSpy = jest.spyOn(GetFieldUnits, 'getFieldUnit').mockReturnValue(getFieldUnitResponse)
   const addMoveToPlayerSpy = jest.spyOn(UpdateHistory, 'addMoveToPlayer').mockReturnValue()
-  const errorSpy = jest.fn()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>
@@ -2064,10 +2058,7 @@ function testAddMoveToPlayer({
   error?: Error
   errorCalls?: string[][]
 }) {
-  const errorSpy = jest.fn()
-  UpdateHistory['logger'] = {
-    error: errorSpy,
-  } as any
+  const errorSpy = jest.spyOn(UpdateHistory['logger'], 'error').mockImplementation(() => {})
 
   if (error) {
     expect(() =>

@@ -419,12 +419,8 @@ function testSetGameVictors({
   expected: ObjectId[]
   traceCalls: string[][]
 }) {
-  const debugSpy = jest.fn()
-  const traceSpy = jest.fn()
-  SetGameVictors['logger'] = {
-    debug: debugSpy,
-    trace: traceSpy,
-  } as any
+  const debugSpy = jest.spyOn(SetGameVictors['logger'], 'debug').mockImplementation(() => {})
+  const traceSpy = jest.spyOn(SetGameVictors['logger'], 'trace').mockImplementation(() => {})
   const origGame = deepClone(game)
 
   expect(

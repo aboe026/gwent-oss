@@ -189,10 +189,7 @@ async function testSetDeckValidation({
       throw validateGameError
     }
   })
-  const warnSpy = jest.fn()
-  SetDeckValidation['logger'] = {
-    warn: warnSpy,
-  } as any
+  const warnSpy = jest.spyOn(SetDeckValidation['logger'], 'warn').mockImplementation(() => {})
 
   const promise = SetDeckValidation.setDeckValidation(args, context, null as any)
   if (expected instanceof Error) {
